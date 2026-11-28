@@ -9,7 +9,15 @@
   html,body{width:100%;height:100%;overflow:hidden;background:#05050a;font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;user-select:none}
   canvas{display:block}
   #hud{position:fixed;inset:0;pointer-events:none;color:#eee;z-index:5}
-  .topbar{position:absolute;top:18px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:flex-start}
+  .topbar{position:absolute;top:56px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:flex-start}
+  @media (max-width:820px){
+    .topbar{top:58px;left:16px;right:60px}
+    .hpwrap,.xpwrap{width:170px}
+    #time{font-size:20px}
+    #kills,#lvl{font-size:10px}
+    .bbhome{font-size:9.5px;padding:4px 10px}
+    .bbgear{width:30px;height:30px;font-size:13px;right:16px;top:14px}
+  }
   .label{font-size:10px;letter-spacing:4px;opacity:.5}
   .hpwrap{width:250px;height:11px;background:rgba(255,255,255,.07);border:1px solid rgba(255,70,70,.35);border-radius:6px;overflow:hidden;margin-top:7px}
   #hp{height:100%;width:100%;background:linear-gradient(90deg,#8a0f16,#ff2d2d 60%,#ff8a3d);transition:width .12s;box-shadow:0 0 14px rgba(255,45,45,.9)}
@@ -45,11 +53,21 @@
   #upTitle{font-size:26px;letter-spacing:8px;color:#ffc9c9;margin-bottom:4px}
   #upSub{font-size:11px;letter-spacing:5px;opacity:.45;margin-bottom:18px}
   #wlist{position:absolute;left:22px;bottom:20px;font-size:11px;letter-spacing:2px;opacity:.55;line-height:1.9}
-  .bbhome{position:fixed;left:22px;top:16px;z-index:12;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  .bbhome{position:fixed;left:20px;top:14px;z-index:12;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
     font-size:10.5px;letter-spacing:.22em;color:rgba(255,190,190,.5);text-decoration:none;pointer-events:auto;
     border:1px solid rgba(255,90,90,.22);border-radius:999px;padding:5px 12px;transition:.2s;background:rgba(0,0,0,.25)}
   .bbhome:hover{color:#ffb3b3;border-color:rgba(255,90,90,.55)}
-  .bbgear{position:fixed;right:22px;top:16px;z-index:12;width:34px;height:34px;border-radius:10px;pointer-events:auto;
+  .joy{position:fixed;left:20px;bottom:20px;width:132px;height:132px;border-radius:50%;z-index:11;
+  border:1px solid rgba(255,90,90,.28);background:radial-gradient(circle at 50% 50%,rgba(255,60,60,.07),rgba(0,0,0,.35) 70%);
+  touch-action:none;display:none;pointer-events:auto}
+.joy.on{display:block}
+.joy .knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;
+  background:radial-gradient(circle at 40% 34%,rgba(255,140,140,.95),rgba(180,30,40,.9) 62%,rgba(90,10,16,.9));
+  border:1px solid rgba(255,180,180,.55);box-shadow:0 8px 20px rgba(0,0,0,.5),inset 0 2px 6px rgba(255,200,200,.35);
+  transition:transform .05s linear}
+.joy .ring{position:absolute;inset:16px;border-radius:50%;border:1px dashed rgba(255,90,90,.18)}
+@media (pointer:coarse), (max-width:820px){ .joy{display:none} .joy.on{display:block} }
+.bbgear{position:fixed;right:22px;top:16px;z-index:12;width:34px;height:34px;padding:0;box-sizing:border-box;border-radius:10px;pointer-events:auto;
     background:rgba(0,0,0,.28);border:1px solid rgba(255,90,90,.25);color:rgba(255,190,190,.75);font-size:14px;
     cursor:pointer;font-family:inherit;transition:.2s}
   .bbgear:hover{border-color:rgba(255,90,90,.6);color:#ffb3b3}
@@ -101,6 +119,7 @@
 </head>
 <body>
 <a class="bbhome" href="./index.html">← JOHN LEE</a>
+<div class="joy" id="joy"><div class="ring"></div><div class="knob" id="joyKnob"></div></div>
 <button class="bbgear" id="bbGear" title="设置">⚙</button>
 <div id="hud">
   <div class="topbar">
@@ -695,6 +714,7 @@ function setVolume(v){
 }
 function showPause(){
   S.mode = 'paused';
+  setJoy(false);
   const wcards = S.weapons.map(w => {
     const d = WEAPON_DEFS[w.id];
     return `<div class="wcard"><div class="wic">${d.icon}</div><div><div class="wnm">${d.name} <span class="wlv">Lv${w.level}</span></div><div class="wds">${d.desc}</div></div></div>`;
@@ -778,13 +798,20 @@ if (location.search.includes('bbpause')) setTimeout(()=>{ try{ startGame(); show
 function hidePause(){
   overlay.classList.add('hidden');
   S.mode = 'playing';
+  setJoy(true);
 }
 
 // ===================== 流程 =====================
+function setJoy(v){
+  const el = window.__joyEl;
+  if (!el) return;
+  el.classList.toggle('on', !!v && !!window.__joyTouch);
+}
 function startGame(){
   initAudio();
   startMusic();
   S.mode = 'playing';
+  setJoy(true);
   S.t = 0; S.kills = 0; S.level = 1; S.xp = 0; S.xpNext = 6;
   S.maxHp = 120; S.hp = 120;
   S.speed = 6.4; S.damage = 12; S.attackSpeed = 1.35;
@@ -813,6 +840,40 @@ addEventListener('keydown', e => {
   }
 });
 addEventListener('keyup', e => { keys[e.code] = false; });
+
+/* 左下虚拟摇杆（触屏） */
+const JOY = { x:0, y:0, active:false };
+(function(){
+  const el = document.getElementById('joy'), knob = document.getElementById('joyKnob');
+  if (!el || !knob) return;
+  const isTouch = matchMedia('(pointer:coarse)').matches || innerWidth <= 820;
+  window.__joyEl = el; window.__joyTouch = isTouch;
+  let id = null, cx = 0, cy = 0, R = 46;
+  const setKnob = (dx, dy) => { knob.style.transform = `translate(${dx}px,${dy}px)`; };
+  const start = e => {
+    if (id !== null) return;
+    id = e.pointerId; JOY.active = true; el.setPointerCapture(id);
+    const r = el.getBoundingClientRect(); cx = r.left + r.width/2; cy = r.top + r.height/2; R = r.width*0.36;
+    move(e);
+  };
+  const move = e => {
+    if (id === null || e.pointerId !== id) return;
+    let dx = e.clientX - cx, dy = e.clientY - cy;
+    const d = Math.hypot(dx, dy);
+    if (d > R){ dx = dx/d*R; dy = dy/d*R; }
+    setKnob(dx, dy);
+    JOY.x = dx / R; JOY.y = dy / R;
+  };
+  const end = e => {
+    if (id === null || (e && e.pointerId !== id)) return;
+    id = null; JOY.active = false; JOY.x = 0; JOY.y = 0; setKnob(0,0);
+  };
+  el.addEventListener('pointerdown', start);
+  el.addEventListener('pointermove', move);
+  el.addEventListener('pointerup', end);
+  el.addEventListener('pointercancel', end);
+  el.addEventListener('pointerleave', end);
+})();
 addEventListener('resize', () => {
   camera.aspect = innerWidth/innerHeight;
   camera.updateProjectionMatrix();
@@ -986,6 +1047,10 @@ function update(dt){
     if (keys['KeyS'] || keys['ArrowDown']) moveDir.z += 1;
     if (keys['KeyA'] || keys['ArrowLeft']) moveDir.x -= 1;
     if (keys['KeyD'] || keys['ArrowRight']) moveDir.x += 1;
+    if (JOY.active){
+      if (Math.abs(JOY.x) > 0.18) moveDir.x += JOY.x;
+      if (Math.abs(JOY.y) > 0.18) moveDir.z += JOY.y;
+    }
     if (moveDir.lengthSq() > 0){
       moveDir.normalize();
       player.position.addScaledVector(moveDir, S.speed*dt);
