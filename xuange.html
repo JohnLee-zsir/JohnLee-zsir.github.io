@@ -1,0 +1,3669 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>玄学阁 v1.26</title>
+<style>
+:root{
+  --bg:#07070a; --bg2:#12111a; --ink:#efeade; --dim:#918b99;
+  --gold:#c9a86a; --line:rgba(201,168,106,.2); --paper:#f4eee0; --ptxt:#1e1912; --pdim:rgba(30,25,18,.38);
+  --glow:rgba(201,168,106,.16); --card:rgba(255,255,255,.04); --card2:rgba(255,255,255,.07);
+  --cardInk:#1e1912; --cardInk2:#4a4238; --cardLine:rgba(30,25,18,.18);
+}
+[data-theme="paper"]{
+  --bg:#e8dfcc; --bg2:#d7cab3; --ink:#2a2318; --dim:#7a7162;
+  --gold:#8f6a33; --line:rgba(143,106,51,.24); --paper:#fdf9f0; --ptxt:#2a2318; --pdim:rgba(42,35,24,.4);
+  --glow:rgba(143,106,51,.12); --card:rgba(255,255,255,.42); --card2:rgba(255,255,255,.62);
+  --cardInk:#2a2318; --cardInk2:#5a5040; --cardLine:rgba(42,35,24,.2);
+}
+[data-theme="cyber"]{
+  --bg:#04060d; --bg2:#0a1526; --ink:#d6f4ff; --dim:#6b8ba1;
+  --gold:#39dcff; --line:rgba(57,220,255,.22); --paper:#061320; --ptxt:#d6f4ff; --pdim:rgba(214,244,255,.4);
+  --glow:rgba(57,220,255,.16); --card:rgba(57,220,255,.05); --card2:rgba(57,220,255,.11);
+  --cardInk:#d6f4ff; --cardInk2:#9dc2d4; --cardLine:rgba(214,244,255,.2);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:radial-gradient(130% 100% at 50% -10%, var(--bg2), var(--bg) 70%);color:var(--ink);
+  font-family:"Songti SC","STSong","Noto Serif SC",serif;overflow:hidden;transition:background .6s,color .6s}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(120% 90% at 50% 42%, transparent 38%, rgba(0,0,0,.3) 100%)}
+
+.bar{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;padding:0 12px;z-index:60;gap:7px}
+.bar .back{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);
+  font-size:15px;cursor:pointer;display:none;place-items:center}
+.bar.inmod .back{display:grid}
+.bar .brand{font-size:12px;letter-spacing:.32em;color:var(--dim);font-family:ui-monospace,monospace;text-indent:.32em}
+.bar.inmod .brand{opacity:0}
+.bar .ver{font-size:9px;color:var(--dim);font-family:ui-monospace,monospace;letter-spacing:.06em;
+  border:1px solid var(--line);border-radius:99px;padding:2px 7px;opacity:.8}
+.bar .sp{flex:1}
+.gear{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--dim);
+  cursor:pointer;font-size:13px;display:grid;place-items:center;transition:.2s;margin-left:2px}
+.gear:hover{color:var(--gold);border-color:var(--gold)}
+.dot{width:17px;height:17px;border-radius:50%;border:1px solid var(--line);cursor:pointer;transition:.25s}
+.dot.d1{background:linear-gradient(135deg,#1a1a22,#2c2635)}
+.dot.d2{background:linear-gradient(135deg,#f4eee0,#d9cdb6)}
+.dot.d3{background:linear-gradient(135deg,#0a1526,#0f3b52)}
+.dot.on{box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--gold)}
+
+/* ===== 三面体 ===== */
+.splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(80% 60% at 50% 38%, #171420, #06050a 72%);transition:opacity .8s, transform .8s}
+.splash.out{opacity:0;transform:scale(1.06);pointer-events:none}
+.sp-bg{position:absolute;inset:-20%;background:
+  radial-gradient(closest-side, rgba(201,168,106,.16), transparent 70%) 50% 42%/40% 40% no-repeat,
+  radial-gradient(closest-side, rgba(120,90,200,.14), transparent 70%) 20% 80%/50% 50% no-repeat;
+  animation:breathe 7s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+.sp-ring{position:absolute;border-radius:50%;border:1px solid rgba(201,168,106,.22);pointer-events:none}
+.sp-ring.r1{width:min(78vw,420px);aspect-ratio:1;border-style:dashed;
+  animation:spin 46s linear infinite}
+.sp-ring.r2{width:min(60vw,320px);aspect-ratio:1;border-color:rgba(201,168,106,.14);
+  animation:spin 32s linear infinite reverse}
+.sp-ring.r3{width:min(92vw,520px);aspect-ratio:1;border-color:rgba(201,168,106,.08);
+  animation:spin 70s linear infinite}
+.sp-core{position:relative;text-align:center;z-index:2;padding:0 24px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center}
+.sp-trigram{position:absolute;left:0;right:0;bottom:-64px;display:flex;justify-content:center;gap:14px;
+  font-size:15px;color:rgba(201,168,106,.22);font-family:"Segoe UI Symbol",serif;letter-spacing:.1em}
+.sp-ver{position:absolute;left:0;right:0;bottom:-96px;font-size:9px;letter-spacing:.3em;
+  color:rgba(240,232,214,.22);font-family:ui-monospace,monospace}
+.sp-mark{font-size:34px;color:var(--gold);opacity:.85;line-height:1;
+  animation:breathe 4.5s ease-in-out infinite}
+.sp-core h1{margin-top:16px;font-size:clamp(28px,8vw,42px);letter-spacing:.34em;text-indent:.34em;
+  font-weight:500;color:#f0e8d6;text-shadow:0 0 30px rgba(201,168,106,.35)}
+.sp-sub{margin-top:12px;font-size:11px;letter-spacing:.42em;text-indent:.42em;color:rgba(240,232,214,.5);
+  font-family:ui-monospace,monospace}
+.sp-enter{position:relative;margin-top:42px;width:96px;height:96px;border-radius:50%;cursor:pointer;
+  border:1px solid rgba(201,168,106,.55);color:var(--gold);font-family:inherit;
+  background:radial-gradient(circle at 50% 42%, rgba(201,168,106,.22), rgba(201,168,106,.04) 68%, transparent);
+  box-shadow:0 0 40px rgba(201,168,106,.22), inset 0 0 30px rgba(201,168,106,.12);
+  transition:.25s;display:grid;place-items:center}
+.sp-enter b{font-size:26px;letter-spacing:0;font-weight:500}
+.sp-enter:hover{transform:scale(1.04);box-shadow:0 0 60px rgba(201,168,106,.38)}
+.sp-enter:active{transform:scale(.97)}
+.sp-ripple{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(201,168,106,.45);
+  animation:spPulse 2.6s ease-out infinite}
+@keyframes spPulse{0%{transform:scale(1);opacity:.7}70%{transform:scale(1.6);opacity:0}100%{opacity:0}}
+.sp-birth{width:min(260px,72vw);margin:22px auto 0}
+.sp-birth label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+  font-size:10.5px;letter-spacing:.12em;color:rgba(240,232,214,.55);font-family:ui-monospace,monospace}
+.sp-birth label span{font-size:9px;letter-spacing:.05em;color:rgba(240,232,214,.32)}
+.sp-birth input{width:100%;margin-top:7px;padding:10px 12px;border-radius:12px;text-align:center;
+  background:rgba(0,0,0,.42);border:1px solid rgba(201,168,106,.35);color:#f0e8d6;
+  font-size:13px;font-family:inherit;outline:none;color-scheme:dark}
+.sp-birth input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,106,.14)}
+.sp-consent{display:flex;gap:9px;align-items:flex-start;max-width:300px;margin:26px auto 0;text-align:left;
+  font-size:11px;line-height:1.75;color:rgba(240,232,214,.55);cursor:pointer;user-select:none}
+.sp-consent input{width:16px;height:16px;accent-color:var(--gold);margin-top:2px;flex:0 0 auto;cursor:pointer}
+.sp-consent b{color:rgba(240,232,214,.82);font-weight:600}
+.sp-enter.off{opacity:.35;filter:grayscale(.5);pointer-events:none}
+.sp-hint{margin-top:26px;font-size:10.5px;letter-spacing:.24em;color:rgba(240,232,214,.38);
+  font-family:ui-monospace,monospace}
+.stage{position:fixed;inset:52px 0 0;z-index:10;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;perspective:1600px;overflow:hidden;padding-bottom:8px}
+.stage.hide{display:none}
+.prism{position:relative;width:min(84vw,380px);height:min(72vh,540px);transform-style:preserve-3d;
+  transition:transform .85s cubic-bezier(.2,.85,.2,1);cursor:grab;user-select:none}
+.prism:active{cursor:grabbing}
+.pface .sweep{position:absolute;left:0;right:0;top:0;height:2px;overflow:hidden;border-radius:14px 14px 0 0;
+  pointer-events:none;z-index:4}
+.pface .sweep::after{content:"";position:absolute;top:0;height:2px;width:45%;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  filter:blur(.4px);animation:sweep 6.5s ease-in-out infinite}
+@keyframes sweep{0%,72%{left:-45%;opacity:0}76%{opacity:.9}92%{opacity:.9}100%{left:100%;opacity:0}}
+.pface::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;border-radius:14px 0 0 14px;
+  background:linear-gradient(90deg,rgba(0,0,0,.35),transparent);pointer-events:none}
+.pface::after{content:"";position:absolute;right:0;top:0;bottom:0;width:10px;border-radius:0 14px 14px 0;
+  background:linear-gradient(270deg,rgba(0,0,0,.3),transparent);pointer-events:none}
+.pface{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;
+  padding:18px 14px;border-radius:14px;border:1px solid var(--line);box-shadow:0 26px 60px rgba(0,0,0,.5);
+  background:
+    radial-gradient(120% 70% at 50% -10%, color-mix(in srgb, var(--fc,#c9a86a) 13%, transparent), transparent 62%),
+    linear-gradient(170deg,var(--card2),var(--card))}
+.pface h2{font-size:17px;letter-spacing:.3em;font-weight:600;text-align:center}
+.pface .sub{font-size:9px;letter-spacing:.3em;color:var(--dim);text-align:center;margin-top:6px;
+  font-family:ui-monospace,monospace}
+.pface .rule{width:34px;height:1px;background:var(--gold);opacity:.6;margin:10px auto 14px}
+.plist{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-right:2px;padding-bottom:6px;
+  mask-image:linear-gradient(#000 88%, transparent)}
+.plist::-webkit-scrollbar{width:0}
+.pitem{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:9px;
+  border:1px solid var(--line);background:rgba(0,0,0,.12);cursor:pointer;transition:.2s;text-align:left;
+  color:var(--ink);font-family:inherit}
+.pitem:hover{border-color:var(--gold);background:var(--card2);transform:translateX(2px)}
+.pitem .n{font-size:10px;color:var(--dim);font-family:ui-monospace,monospace;width:16px}
+.pitem .pi{width:26px;height:26px;flex:none;border-radius:8px;display:grid;place-items:center;color:var(--gold);
+  background:rgba(201,168,106,.10);border:1px solid rgba(201,168,106,.22)}
+.pitem .pi svg{width:15px;height:15px}
+.pitem:hover .pi{background:rgba(201,168,106,.18)}
+.pitem b{font-size:13px;font-weight:600;letter-spacing:.04em}
+.pitem .t{margin-left:auto;font-size:9px;color:var(--dim);font-family:ui-monospace,monospace;letter-spacing:.08em}
+.pitem.soon{opacity:.45;cursor:default}
+.pitem.soon:hover{transform:none;border-color:var(--line);background:rgba(0,0,0,.12)}
+
+.peek{position:absolute;right:-13px;top:22px;bottom:22px;width:15px;border-radius:0 8px 8px 0;
+  background:linear-gradient(90deg,rgba(255,255,255,.10),rgba(0,0,0,.42));
+  border:1px solid var(--line);border-left:0;display:grid;place-items:center;overflow:hidden;pointer-events:none}
+.peek span{writing-mode:vertical-rl;font-size:9px;letter-spacing:.2em;color:var(--dim);opacity:.9;
+  font-family:ui-monospace,monospace}
+.finalbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:61;cursor:pointer;
+  height:30px;padding:0 16px;border-radius:999px;font-family:inherit;font-size:12px;letter-spacing:.2em;
+  text-indent:.2em;white-space:nowrap;border:1px solid transparent;
+  background-image:linear-gradient(var(--bg),var(--bg)),
+    linear-gradient(90deg,#c9a86a,#e29aa8,#8fa8d6,#6fbfa8,#c9a86a);
+  background-origin:border-box;background-clip:padding-box,border-box;
+  background-size:100% 100%,300% 100%;
+  animation:flowBorder 6s linear infinite;
+  box-shadow:0 4px 16px rgba(0,0,0,.45), 0 0 18px rgba(201,168,106,.24)}
+.finalbtn span{background:linear-gradient(90deg,#f3d67a,#e8a3b2,#a9c0e8,#8fd8c4,#f3d67a);
+  background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:flowText 6s linear infinite}
+@keyframes flowBorder{0%{background-position:0 0,0% 50%}100%{background-position:0 0,300% 50%}}
+@keyframes flowText{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+.finalbtn:hover{box-shadow:0 6px 20px rgba(0,0,0,.5), 0 0 30px rgba(201,168,106,.45)}
+.finalbtn:active{transform:translate(-50%,-50%) scale(.97)}
+@media (max-width:430px){
+  .finalbtn{font-size:11px;padding:0 12px;letter-spacing:.14em;text-indent:.14em}
+  .bar .brand{font-size:11px}
+  .bar .ver{display:none}
+}
+.faceNav{display:flex;gap:16px;align-items:center;margin-top:16px;z-index:20}
+.navbtn{width:52px;height:52px;border-radius:50%;border:1px solid rgba(201,168,106,.45);
+  background:radial-gradient(120% 120% at 30% 20%, rgba(201,168,106,.16), rgba(201,168,106,.03));
+  color:var(--gold);cursor:pointer;font-size:24px;line-height:1;display:grid;place-items:center;
+  box-shadow:0 8px 22px rgba(0,0,0,.35);transition:.2s}
+.navbtn:hover{background:rgba(201,168,106,.2);transform:translateY(-1px)}
+.navbtn:active{transform:scale(.95)}
+.facetabs{display:flex;gap:6px;padding:5px;border-radius:14px;border:1px solid var(--line);
+  background:rgba(0,0,0,.28)}
+.facetabs button{min-width:52px;height:38px;padding:0 14px;border-radius:10px;border:0;background:none;
+  color:var(--dim);font-size:13px;letter-spacing:.14em;cursor:pointer;font-family:inherit;transition:.2s}
+.facetabs button.on{background:linear-gradient(180deg, color-mix(in srgb, var(--fc,#c9a86a) 70%, #fff),
+  var(--fc,#c9a86a));color:#151009;font-weight:700;
+  box-shadow:0 6px 16px color-mix(in srgb, var(--fc,#c9a86a) 32%, transparent)}
+.swnav{margin-top:10px;font-size:10.5px;letter-spacing:.2em;color:var(--dim);opacity:.7;
+  font-family:ui-monospace,monospace}
+
+/* ===== 模块视图 ===== */
+.view{position:fixed;inset:52px 0 0;overflow-y:auto;overflow-x:hidden;z-index:20;display:none;-webkit-overflow-scrolling:touch}
+.view.on{display:block}
+.view::-webkit-scrollbar{width:0}
+.view::after{content:"";position:fixed;left:0;right:0;top:0;height:46vh;pointer-events:none;z-index:-2;
+  background:radial-gradient(70% 100% at 50% 0%, color-mix(in srgb, var(--gold) 16%, transparent), transparent 70%)}
+.view::before{content:var(--deco, "");position:fixed;right:-8%;top:26%;font-size:min(52vw,340px);
+  line-height:1;color:rgba(201,168,106,.04);pointer-events:none;z-index:-1;font-weight:600}
+.mod{padding:4px 18px 26px;max-width:640px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+.mhead{padding:10px 2px 10px;flex:none;display:flex;align-items:center;gap:13px}
+.emblem{width:54px;height:54px;flex:none;border-radius:16px;display:grid;place-items:center;
+  color:var(--gold);border:1px solid rgba(201,168,106,.32);
+  background:radial-gradient(120% 120% at 30% 20%, rgba(201,168,106,.18), rgba(201,168,106,.03));
+  box-shadow:0 0 0 1px rgba(0,0,0,.4) inset, 0 10px 26px rgba(0,0,0,.35)}
+.emblem svg{width:27px;height:27px}
+.mheadText{min-width:0;flex:1}
+.mheadText h2{font-size:19px;letter-spacing:.1em;font-weight:600;line-height:1.3}
+.mheadText p{margin-top:5px;font-size:11.5px;color:var(--dim);line-height:1.75}
+.mhead::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:linear-gradient(90deg, color-mix(in srgb, var(--gold) 45%, transparent), transparent 70%)}
+.mhead{position:relative}
+.mhead h2{font-size:18px;letter-spacing:.18em;font-weight:600}
+.mhead p{margin-top:6px;font-size:11.5px;color:var(--dim);line-height:1.85}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.act{position:sticky;bottom:0;padding:12px 0 max(14px,env(safe-area-inset-bottom));display:flex;
+  flex-direction:column;align-items:center;gap:9px;background:linear-gradient(transparent,var(--bg) 34%)}
+.mainbtn{width:100%;max-width:360px;height:54px;padding:0 20px;border-radius:16px;border:1px solid rgba(255,255,255,.18);
+  background:linear-gradient(180deg,#e2c68c,var(--gold) 62%,#a98a52);color:#1b1409;
+  font-size:15px;letter-spacing:.16em;cursor:pointer;font-family:inherit;font-weight:700;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  box-shadow:0 12px 26px rgba(201,168,106,.24), inset 0 1px 0 rgba(255,255,255,.45);
+  transition:transform .15s,filter .2s,box-shadow .2s}
+.mainbtn .bi,.ghostbtn .bi,.subbtn .bi{display:inline-flex;width:15px;height:15px;opacity:.85}
+.mainbtn .bi svg,.ghostbtn .bi svg,.subbtn .bi svg{width:15px;height:15px}
+.mainbtn:hover{filter:brightness(1.05)}
+.mainbtn:active{transform:translateY(1px) scale(.995);box-shadow:0 6px 14px rgba(201,168,106,.2)}
+.btnrow{display:flex;gap:9px;width:100%;max-width:360px}
+.btnrow .mainbtn{flex:1.6;max-width:none;letter-spacing:.1em}
+.ghostbtn{flex:1;height:54px;border-radius:16px;border:1px solid var(--line2);background:rgba(255,255,255,.03);
+  color:var(--ink);font-size:13.5px;letter-spacing:.06em;cursor:pointer;font-family:inherit;
+  display:flex;align-items:center;justify-content:center;gap:6px;transition:.2s}
+.ghostbtn:hover{border-color:var(--gold);color:var(--gold)}
+.mainbtn:hover{filter:brightness(1.08)} .mainbtn:active{transform:scale(.985)} .mainbtn:disabled{opacity:.45}
+.subbtn{height:42px;min-width:150px;padding:0 18px;font-size:12.5px;color:var(--dim);letter-spacing:.1em;
+  background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:13px;cursor:pointer;
+  font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.2s}
+.subbtn:hover{color:var(--gold)}
+.hintline{display:inline-flex;align-items:center;gap:7px;padding:7px 15px;border-radius:999px;
+  border:1px solid rgba(201,168,106,.3);background:rgba(201,168,106,.10);color:var(--ink);
+  font-size:11.5px;letter-spacing:.08em;font-family:inherit;text-align:center;line-height:1.5}
+.hintline::before{content:"✧";color:var(--gold);font-size:11px}
+.inp{width:100%;max-width:360px;background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:12px 14px;color:var(--ink);font-size:14px;font-family:inherit;outline:none;text-align:center}
+.inp:focus{border-color:var(--gold)}
+.row{display:flex;gap:8px;width:100%;max-width:360px;justify-content:center;flex-wrap:wrap}
+.pillbtn{font-size:12.5px;min-height:38px;padding:0 16px;border-radius:12px;border:1px solid var(--line);
+  background:rgba(255,255,255,.03);color:var(--dim);cursor:pointer;font-family:inherit;transition:.2s;
+  display:inline-flex;align-items:center;justify-content:center}
+.pillbtn.on{color:var(--gold);border-color:var(--gold)}
+
+/* 答案之书 */
+.bookwrap{flex:1;display:grid;place-items:center;perspective:1500px;padding:6px 0 8px}
+.book{position:relative;width:min(64vw,280px);aspect-ratio:.7;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.22,.9,.2,1)}
+.face2{position:absolute;inset:0;border-radius:3px 10px 10px 3px;backface-visibility:hidden;display:flex;
+  flex-direction:column;overflow:hidden}
+.cover{background:linear-gradient(100deg,rgba(255,255,255,.07),transparent 34%),linear-gradient(165deg,var(--bg2),var(--bg));
+  border:1px solid var(--line);align-items:center;justify-content:center;padding:22px;text-align:center;z-index:3;cursor:pointer;
+  box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.cover .seal{width:42px;height:42px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-size:15px}
+.cover .r{width:34px;height:1px;background:var(--gold);opacity:.7;margin:11px 0}
+.cover h2{font-size:clamp(19px,5.6vw,25px);letter-spacing:.34em;text-indent:.34em;font-weight:500}
+.cover .en{margin-top:11px;font-size:7.5px;letter-spacing:.34em;color:var(--dim);font-family:ui-monospace,monospace;text-indent:.34em}
+.page2{background:var(--paper);color:var(--ptxt);transform:rotateY(180deg);z-index:2;justify-content:center;
+  align-items:center;text-align:center;padding:22px 18px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.page2 .ans{font-size:clamp(16px,4.8vw,22px);line-height:1.85;font-weight:600}
+.page2 .tag{margin-top:14px;font-size:8.5px;letter-spacing:.24em;color:var(--pdim);font-family:ui-monospace,monospace}
+
+/* 掷筊 */
+.jiao-stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.blocks{display:flex;gap:28px;perspective:900px;height:140px;align-items:center;position:relative}
+.blocks::after{content:"";position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);width:180px;height:20px;
+  border-radius:50%;z-index:-1;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%)}
+.block{width:54px;height:108px;position:relative;cursor:pointer;transform-style:preserve-3d;
+  transition:transform .6s cubic-bezier(.2,.9,.2,1)}
+.block .side{position:absolute;inset:0;border-radius:27px 27px 22px 22px;backface-visibility:hidden;
+  display:grid;place-items:center;font-size:15px;letter-spacing:.05em}
+/* 平面（阳）：象牙白，中间一道刻槽 */
+.block .flat{background:linear-gradient(160deg,#f2e7cd,#cfb785 70%,#b49a6b);
+  border:1px solid rgba(90,70,30,.35);
+  box-shadow:inset 0 2px 6px rgba(255,255,255,.6), inset 0 -6px 14px rgba(120,90,40,.35),
+    0 12px 22px rgba(0,0,0,.4);color:rgba(90,66,24,.55)}
+.block .flat::after{content:"";position:absolute;left:22%;right:22%;top:50%;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,rgba(120,90,40,.55),transparent)}
+/* 凸面（阴）：深铜色，鼓起来的高光 */
+.block .round{transform:rotateX(180deg);
+  background:radial-gradient(60% 46% at 42% 26%, #f7e6b6, #b98f3f 46%, #6d5220 88%);
+  border:1px solid rgba(40,28,8,.6);
+  box-shadow:inset -8px -10px 20px rgba(30,20,5,.6), inset 6px 6px 14px rgba(255,235,180,.35),
+    0 12px 22px rgba(0,0,0,.45);color:rgba(60,42,10,.5)}
+.block.up{transform:rotateX(0) translateY(-4px)}
+.block.down{transform:rotateX(178deg) translateY(-4px)}
+.block.throw{animation:throw .85s cubic-bezier(.3,.8,.3,1)}
+@keyframes throw{0%{transform:translateY(0) rotateX(0)}35%{transform:translateY(-88px) rotateX(220deg)}
+ 70%{transform:translateY(-24px) rotateX(340deg)}100%{transform:translateY(0) rotateX(360deg)}}
+.sidelabel{display:flex;gap:56px;margin-top:10px;font-size:11px;color:var(--dim);letter-spacing:.2em;
+  font-family:ui-monospace,monospace}
+.sidelabel b{color:var(--gold);font-weight:600}
+.result{text-align:center;min-height:88px;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.result b{font-size:clamp(19px,5.4vw,25px);letter-spacing:.16em;color:var(--gold);font-family:"PingFang SC",system-ui,sans-serif;opacity:0;transition:.4s}
+.result p{font-size:12.5px;color:var(--dim);line-height:1.9;max-width:330px;margin:0 auto;opacity:0;transition:.4s .1s}
+.result.on b,.result.on p{opacity:1}
+.count{font-size:10px;color:var(--dim);font-family:ui-monospace,monospace;letter-spacing:.1em;text-align:center}
+
+/* 灵签 */
+.steps{display:flex;align-items:center;gap:7px;font-size:10.5px;color:var(--dim);font-family:ui-monospace,monospace}
+.steps span.on{color:var(--gold)} .steps i{width:14px;height:1px;background:var(--line)}
+.tube{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.tube-body{width:116px;height:172px;border-radius:8px 8px 14px 14px;position:relative;overflow:hidden;cursor:pointer;
+  background:linear-gradient(160deg,#3a2a1c,#1d150e);border:1px solid rgba(201,168,106,.35);
+  box-shadow:0 24px 50px rgba(0,0,0,.5),inset 0 0 40px rgba(0,0,0,.5)}
+.stick{position:absolute;bottom:0;width:8px;border-radius:3px;background:linear-gradient(180deg,#e8dcc2,#b99f6f);
+  transition:transform .8s cubic-bezier(.2,.9,.2,1)}
+.tube-body.shake{animation:tsh .6s}
+@keyframes tsh{0%,100%{transform:rotate(0)}20%{transform:rotate(-5deg)}45%{transform:rotate(5deg)}70%{transform:rotate(-3deg)}}
+.ticket{position:relative;width:100%;max-width:352px;padding:0;border-radius:12px;overflow:hidden;
+  background:var(--paper);color:var(--ptxt);box-shadow:0 22px 48px rgba(0,0,0,.55);
+  animation:slipIn .5s}
+.ticket::before,.ticket::after{content:"";position:absolute;left:0;right:0;height:9px;pointer-events:none;z-index:3;
+  background-image:radial-gradient(circle at 6px 4.5px, var(--bg) 0 3.2px, transparent 3.5px);
+  background-size:12px 9px;background-repeat:repeat-x;opacity:.95}
+.ticket::before{top:-1px}
+.ticket::after{bottom:-1px;transform:rotate(180deg)}
+.tk-band{display:flex;align-items:baseline;gap:8px;background:linear-gradient(90deg,#6f1a26,#b23840 45%,#7e1f2a);
+  color:#ffe9c4;padding:7px 12px;margin:2px 10px 0;border-radius:5px}
+.tk-band b{font-size:13.5px;letter-spacing:3px}
+.tk-band span{font-size:9px;letter-spacing:1.5px;opacity:.85}
+.tk-band i{margin-left:auto;font-style:normal;font-size:9px;letter-spacing:3px;opacity:.62}
+.tk-body{padding:12px 16px 10px;position:relative}
+.tk-wm{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;
+  font-size:clamp(30px,10vw,46px);letter-spacing:10px;font-weight:900;color:rgba(120,90,40,.09)}
+.tk-no{font-size:9.5px;letter-spacing:.28em;color:var(--pdim);font-family:ui-monospace,monospace}
+.tk-poem{margin:9px 0;font-size:15px;line-height:2.05;letter-spacing:.12em;white-space:pre-line;position:relative}
+.tk-jie{font-size:12.5px;line-height:1.9;color:rgba(30,25,18,.78);border-top:1px dashed rgba(30,25,18,.2);padding-top:9px;position:relative}
+.tk-topic{margin-top:6px;font-size:12px;color:rgba(30,25,18,.66);position:relative}
+.tk-foot{display:flex;align-items:flex-end;gap:10px;padding:9px 16px 14px;border-top:1px dashed rgba(30,25,18,.2)}
+.tk-serial{flex:1;font-size:8px;color:rgba(30,25,18,.45);letter-spacing:.4px;
+  font-family:ui-monospace,monospace;line-height:1.7;padding-bottom:2px}
+.tk-bar{flex:0 0 96px;height:24px;opacity:.72;border-radius:2px;
+  background:repeating-linear-gradient(90deg,#2a2114 0 1px,transparent 1px 3px,#2a2114 3px 5px,transparent 5px 7px,#2a2114 7px 8px,transparent 8px 11px,#2a2114 11px 14px,transparent 14px 16px)}
+.slip{background:var(--paper);color:var(--ptxt);border-radius:10px;padding:18px 16px;width:100%;max-width:350px;
+  box-shadow:0 20px 44px rgba(0,0,0,.45);position:relative;animation:slipIn .5s}
+@keyframes slipIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.slip .lvl{position:absolute;right:12px;top:12px;font-size:9.5px;padding:2px 8px;border-radius:99px;
+  border:1px solid rgba(180,40,40,.45);color:rgba(180,40,40,.9);font-family:ui-monospace,monospace}
+.slip .no{font-size:10px;letter-spacing:.28em;color:var(--pdim);font-family:ui-monospace,monospace}
+.slip .poem{margin:11px 0;font-size:15.5px;line-height:2.05;letter-spacing:.12em;white-space:pre-line}
+.slip .jie{font-size:12.5px;line-height:1.9;color:var(--cardInk2);border-top:1px dashed var(--cardLine);padding-top:10px}
+
+/* 卦 */
+.gua{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.lines{display:flex;flex-direction:column-reverse;gap:7px;width:150px}
+.line{height:11px;display:flex;justify-content:space-between;align-items:center}
+.line i{width:100%;height:100%;background:var(--gold);border-radius:2px;opacity:.08;transition:opacity .3s}
+.line.on i{opacity:1}
+.line.on i:first-child{animation:yaoIn .38s cubic-bezier(.2,.9,.2,1)}
+@keyframes yaoIn{from{transform:scaleX(.2);opacity:.2}to{transform:scaleX(1);opacity:1}}
+@keyframes movingPulse{0%,100%{filter:drop-shadow(0 0 5px var(--gold))}50%{filter:drop-shadow(0 0 12px var(--gold))}}
+/* 阴爻：两段，中间留空 */
+.line.yin i{width:42%}
+.line.yin i:first-child{transform-origin:left}
+.line.yin i:last-child{transform-origin:right}
+.coins{display:flex;gap:18px;height:64px;align-items:center}
+.coin{width:54px;height:54px;border-radius:50%;position:relative;cursor:pointer;
+  background:radial-gradient(circle at 34% 30%,#f0e2b8,#b8963f 62%,#8a6c24);border:1px solid rgba(0,0,0,.28);
+  box-shadow:0 10px 18px rgba(0,0,0,.4)}
+.coin::after{content:"通";position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:rgba(70,50,10,.75)}
+.coin.flip{animation:cflip .7s cubic-bezier(.3,.8,.3,1)}
+@keyframes cflip{0%{transform:translateY(0) rotateY(0)}50%{transform:translateY(-36px) rotateY(540deg)}100%{transform:translateY(0) rotateY(1080deg)}}
+.gua-name{text-align:center;min-height:76px}
+.gua-name b{font-size:16px;letter-spacing:.14em;color:var(--gold);font-weight:600}
+.gua-name p{font-size:12px;color:var(--dim);line-height:1.9;margin-top:7px;max-width:340px}
+
+/* 塔罗 */
+.tarot{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.deck{display:flex;gap:9px}
+.tcard{width:74px;height:122px;border-radius:8px;position:relative;cursor:pointer;
+  background:linear-gradient(165deg, color-mix(in srgb, var(--gold) 14%, #12101c), #0d0b14);
+  border:1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  box-shadow:0 14px 28px rgba(0,0,0,.45);transition:.3s;display:flex;align-items:center;justify-content:center;font-size:20px}
+.tcard::before{content:"✧";position:absolute;inset:5px;border-radius:5px;display:grid;place-items:center;
+  font-size:16px;color:color-mix(in srgb, var(--gold) 55%, transparent);
+  border:1px solid color-mix(in srgb, var(--gold) 20%, transparent)}
+.tcard .num{position:absolute;bottom:5px;left:0;right:0;text-align:center;font-size:8px;letter-spacing:.1em;font-family:ui-monospace,monospace}
+.tcard.picked{transform:translateY(-7px);border-color:var(--gold)} .tcard.done{opacity:.4}
+.tread{width:100%;max-width:360px;background:var(--paper);color:var(--ptxt);border-radius:10px;padding:14px 15px;
+  margin-bottom:7px;animation:slipIn .5s}
+.tread .pos{font-size:9px;letter-spacing:.2em;color:var(--pdim);font-family:ui-monospace,monospace}
+.tread h4{font-size:15px;margin:4px 0 6px}
+.tread p{font-size:12px;line-height:1.8;color:var(--cardInk2)}
+
+/* 转盘 */
+.wheel-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.wheel{width:min(64vw,250px);aspect-ratio:1;position:relative}
+.wheel .disc{width:100%;height:100%;border-radius:50%;border:1px solid var(--line);
+  transition:transform 3.6s cubic-bezier(.15,.9,.1,1);position:relative;overflow:hidden}
+.wheel .pointer{position:absolute;top:-11px;left:50%;transform:translateX(-50%);width:0;height:0;
+  border-left:8px solid transparent;border-right:8px solid transparent;border-top:14px solid var(--gold);z-index:3}
+.wheel .hub{position:absolute;inset:0;margin:auto;width:46px;height:46px;border-radius:50%;background:var(--bg2);
+  border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-size:12px;z-index:2}
+.optlist{width:100%;max-width:340px;display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.optrow{display:flex;gap:7px;align-items:center}
+.optrow input{flex:1;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:9px 11px;
+  color:var(--ink);font-size:13px;font-family:inherit;outline:none}
+.optrow button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--dim);cursor:pointer}
+.wresult{font-size:clamp(16px,4.6vw,22px);color:var(--gold);letter-spacing:.1em;min-height:1.4em;text-align:center;
+  font-weight:600;font-family:"PingFang SC",system-ui,sans-serif}
+
+/* 硬币 */
+.coinbox{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;perspective:800px}
+.bigcoin{width:118px;height:118px;border-radius:50%;position:relative;transform-style:preserve-3d;
+  transition:transform 1.2s cubic-bezier(.2,.9,.2,1);cursor:pointer;
+  background:radial-gradient(circle at 34% 30%,#f2e6c2,#c8a548 60%,#8f6f26);border:2px solid rgba(0,0,0,.2);
+  box-shadow:0 18px 34px rgba(0,0,0,.45),inset 0 0 20px rgba(255,255,255,.25)}
+.bigcoin::after{content:"乾";position:absolute;inset:0;display:grid;place-items:center;font-size:34px;color:rgba(70,50,10,.7)}
+.bigcoin.flip{animation:coinf .95s cubic-bezier(.3,.8,.3,1)}
+@keyframes coinf{0%{transform:rotateY(0)}50%{transform:translateY(-46px) rotateY(720deg)}100%{transform:rotateY(1440deg)}}
+.coinres{font-size:clamp(18px,5vw,24px);color:var(--gold);letter-spacing:.16em;min-height:1.5em;
+  font-family:"PingFang SC",system-ui,sans-serif;font-weight:600;text-align:center}
+
+/* 通用结果卡 */
+.rescard{background:var(--paper);color:var(--ptxt);border-radius:14px;padding:18px 16px 16px;width:100%;max-width:360px;
+  box-shadow:0 20px 44px rgba(0,0,0,.4);animation:slipIn .5s;position:relative;overflow:hidden}
+.rescard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--gold),rgba(201,168,106,.25))}
+.rescard h3{font-size:16px;letter-spacing:.1em;margin-bottom:10px}
+.rescard .kv{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;
+  border-bottom:1px dashed var(--cardLine)}
+.rescard .kv:last-child{border-bottom:0}
+.rescard .kv b{font-weight:600}
+.glyph{font-family:"Segoe UI Symbol","DejaVu Sans","Noto Sans Symbols2",serif;font-size:18px;color:var(--gold);line-height:1}
+.rescard p{font-size:12.5px;line-height:1.9;color:var(--cardInk2);margin-top:8px}
+
+/* 表单 */
+.form{width:100%;max-width:360px;display:flex;flex-direction:column;gap:9px}
+.form label{font-size:11px;color:var(--dim);letter-spacing:.14em;font-family:ui-monospace,monospace}
+
+.helpbtn{width:20px;height:20px;border-radius:50%;border:1px solid var(--line);background:none;
+  color:var(--dim);font-size:11px;line-height:1;cursor:pointer;margin-left:8px;vertical-align:2px;
+  font-family:ui-monospace,monospace;transition:.2s}
+.helpbtn:hover{color:var(--gold);border-color:var(--gold)}
+.sheet{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;justify-content:center;
+  background:rgba(0,0,0,.55);backdrop-filter:blur(3px)}
+.sheet.on{display:flex}
+.sheet .inner{width:min(560px,100%);max-height:82vh;overflow:auto;background:var(--bg2);
+  border:1px solid var(--line);border-radius:18px 18px 0 0;padding:18px 18px 24px;color:var(--ink)}
+.sheet h3{font-size:15px;letter-spacing:.16em;color:var(--gold);margin-bottom:12px;font-weight:600}
+.sheet h4{font-size:11px;letter-spacing:.2em;color:var(--dim);margin:14px 0 6px;
+  font-family:ui-monospace,monospace}
+.sheet p,.sheet li{font-size:13px;line-height:1.9;color:var(--ink);opacity:.88}
+.sheet li{margin-left:16px;list-style:disc}
+.sheet .close{width:100%;margin-top:18px;padding:12px;border-radius:12px;border:1px solid var(--gold);
+  background:transparent;color:var(--gold);font-size:13.5px;letter-spacing:.2em;cursor:pointer;font-family:inherit}
+.settings-page{--s-panel1:var(--card2);--s-panel2:var(--card);
+  --s-gold:var(--gold);--s-goldl:color-mix(in srgb,var(--gold) 62%,#fff);
+  --s-goldd:color-mix(in srgb,var(--gold) 68%,#000);
+  --s-ink:var(--ink);--s-muted:var(--dim);--s-dim:var(--dim);
+  --s-line:var(--line);--s-line2:var(--line);
+  --s-serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC",serif;
+  padding:2px 16px 26px}
+.settings-page .s-sec{margin:16px 0 0;padding:14px 15px;border-radius:16px;
+  background:linear-gradient(180deg,var(--s-panel1),var(--s-panel2));
+  border:1px solid var(--s-line);box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 0 26px var(--glow)}
+.settings-page .s-title{font-family:var(--s-serif);font-size:13px;letter-spacing:3px;color:var(--gold);
+  padding-bottom:8px;margin-bottom:4px;border-bottom:1px solid var(--s-line2);display:flex;align-items:center;gap:8px}
+.settings-page .s-title::before{content:"";width:3px;height:13px;border-radius:2px;
+  background:linear-gradient(180deg,var(--s-goldl),var(--s-goldd))}
+.settings-page .s-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;font-size:13px;color:var(--s-ink)}
+.settings-page .s-row+.s-row{border-top:1px dashed var(--s-line2)}
+.settings-page .s-row>b{color:var(--s-goldl);font-weight:700;font-size:12.5px}
+.settings-page .s-note{font-size:11px;line-height:1.85;color:var(--s-dim);margin-top:6px}
+.settings-page .s-pill{padding:7px 14px;border-radius:999px;border:1px solid var(--s-line);cursor:pointer;
+  background:rgba(0,0,0,.4);color:var(--s-muted);font-size:12px;font-family:inherit;transition:.16s;white-space:nowrap}
+.settings-page .s-pill:hover{border-color:var(--s-gold);color:var(--s-goldl)}
+.settings-page .s-pill.on{background:linear-gradient(180deg,var(--s-goldl),var(--s-gold) 55%,var(--s-goldd));
+  color:#2b2100;border-color:transparent;font-weight:800;box-shadow:0 4px 14px rgba(212,175,55,.32)}
+.settings-page .s-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.settings-page .s-card{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:11px;cursor:pointer;
+  border:1px solid var(--s-line2);background:rgba(0,0,0,.3);color:var(--s-ink);text-align:left;
+  font-family:inherit;transition:.16s}
+.settings-page .s-card:hover{border-color:var(--s-gold)}
+.settings-page .s-card.on{border-color:var(--s-gold);box-shadow:0 0 0 1px var(--s-gold) inset;background:rgba(212,175,55,.08)}
+.settings-page .s-card i{width:26px;height:26px;border-radius:8px;flex:0 0 auto;border:1px solid rgba(255,255,255,.22);display:block}
+.settings-page .s-card b{display:block;font-size:12px;line-height:1.2}
+.settings-page .s-card span{display:block;font-size:9.5px;color:var(--s-dim);margin-top:2px}
+.settings-page .sw{position:relative;width:54px;height:28px;border-radius:999px;flex:0 0 auto;
+  border:1px solid rgba(0,0,0,.35);padding:0;cursor:pointer;background:linear-gradient(180deg,#7a2a2a,#481313);
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.5);transition:.28s}
+.settings-page .sw i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;
+  background:linear-gradient(180deg,#fff,#cfc7b6);box-shadow:0 2px 5px rgba(0,0,0,.45);transition:left .28s}
+.settings-page .sw::after{content:'关';position:absolute;right:7px;top:50%;transform:translateY(-50%);
+  font-size:9px;color:#ffc0c0;font-weight:700}
+.settings-page .sw.on{background:linear-gradient(180deg,#3ecf74,#1e8a4a);box-shadow:inset 0 2px 6px rgba(0,0,0,.22),0 0 12px rgba(74,222,128,.35)}
+.settings-page .sw.on i{left:29px}
+.settings-page .sw.on::after{content:'开';right:auto;left:8px;color:#eaffe9}
+.settings-page .s-ver{display:flex;flex-direction:column;gap:9px;margin-top:6px}
+.settings-page .s-vitem{border:1px solid var(--s-line2);border-radius:12px;padding:10px 12px;background:rgba(0,0,0,.22)}
+.settings-page .s-vhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.settings-page .s-vhead b{color:var(--s-goldl);font-size:12.5px;letter-spacing:.5px}
+.settings-page .s-vhead span{font-size:10px;color:var(--s-dim);font-family:ui-monospace,monospace}
+.settings-page .s-vitem ul{margin:6px 0 0;padding-left:16px}
+.settings-page .s-vitem li{font-size:11.5px;color:var(--dim);line-height:1.7}
+.settings-page .s-cred{text-align:center;padding:4px 0}
+.settings-page .s-cred .ct{font-family:var(--s-serif);font-size:20px;letter-spacing:5px;color:var(--s-goldl);
+  text-shadow:0 0 18px rgba(212,175,55,.45)}
+.settings-page .s-cred .cs{font-size:9px;letter-spacing:4px;color:var(--s-dim);margin:5px 0 14px}
+.settings-page .s-crole{display:flex;justify-content:space-between;gap:14px;text-align:left;font-size:12px;
+  color:var(--dim);padding:7px 2px;border-bottom:1px dashed var(--s-line2)}
+.settings-page .s-crole:last-of-type{border-bottom:0}
+.settings-page .s-crole b{color:var(--s-goldl);letter-spacing:1px}
+.settings-page .s-copy{font-size:9.5px;color:var(--s-dim);letter-spacing:1px;margin-top:10px}
+.settings-page .s-consent{max-height:none;font-size:11.5px;line-height:1.95;color:var(--dim);margin-top:4px}
+.settings-page .s-consent b{color:var(--s-goldl)}
+.settings-page .s-consent h4{font-size:12px;color:var(--s-gold);margin:10px 0 4px;letter-spacing:1px}
+.settings-page .s-main{width:100%;padding:13px;border-radius:999px;border:0;cursor:pointer;
+  background:linear-gradient(180deg,var(--s-goldl),var(--s-gold) 55%,var(--s-goldd));color:#2b2100;
+  font-size:14px;font-weight:800;letter-spacing:3px;font-family:inherit;
+  box-shadow:0 6px 20px rgba(212,175,55,.35),inset 0 1px 0 rgba(255,255,255,.55)}
+.setgroup{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025);
+  padding:12px 14px;max-width:360px;width:100%}
+.settitle{font-size:10.5px;letter-spacing:.24em;color:var(--gold);opacity:.9;margin-bottom:8px;
+  font-family:ui-monospace,monospace}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;font-size:13px}
+.setrow>span{white-space:nowrap;flex:0 0 auto}
+.setrow>.row{flex:1;justify-content:flex-end;max-width:none}
+.setrow+.setrow{border-top:1px dashed var(--cardLine)}
+.setrow b{font-weight:600;color:var(--ink);opacity:.92;font-size:12.5px}
+.setnote{font-size:11.5px;line-height:1.85;color:var(--dim);margin-top:6px}
+.tipcard{margin-top:14px;padding:13px 15px;border-radius:14px;border:1px dashed rgba(201,168,106,.22);
+  background:rgba(201,168,106,.045);display:flex;gap:11px;align-items:flex-start;max-width:360px;width:100%}
+.tipcard .ti{color:var(--gold);font-size:13px;line-height:1.5;flex:none}
+.tipcard p{font-size:12px;line-height:1.8;color:var(--dim);margin:0}
+.tipcard button{margin-left:auto;flex:none;font-size:11px;color:var(--gold);background:none;border:0;
+  cursor:pointer;font-family:inherit;text-decoration:underline;text-underline-offset:3px}
+.finalpage .body{justify-content:flex-start}
+.timenotice{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;
+  border:1px dashed rgba(201,168,106,.42);background:rgba(201,168,106,.06);font-size:11.5px;
+  line-height:1.6;color:var(--dim);margin-bottom:4px}
+.timenotice b{color:var(--gold);font-weight:600}
+.timenotice button{margin-left:auto;flex:none;padding:6px 12px;border-radius:999px;
+  border:1px solid var(--gold);background:transparent;color:var(--gold);font-family:inherit;
+  font-size:11.5px;cursor:pointer}
+.fnotice{display:flex;gap:12px;align-items:center;padding:13px 14px;border-radius:14px;margin-bottom:10px;
+  border:1px dashed rgba(201,168,106,.45);background:rgba(201,168,106,.07)}
+.fnotice b{font-size:13px;color:var(--gold);letter-spacing:.06em}
+.fnotice p{font-size:11.5px;line-height:1.75;color:var(--dim);margin-top:4px}
+.fnotice div{flex:1;min-width:0}
+.fnotice button{flex:none;padding:8px 14px;border-radius:999px;border:1px solid var(--gold);cursor:pointer;
+  background:transparent;color:var(--gold);font-family:inherit;font-size:12px;letter-spacing:.08em}
+.finalpage .fcard{display:flex;gap:12px;padding:14px 14px 13px;margin-bottom:10px;border-radius:14px;
+  background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+  box-shadow:0 10px 26px rgba(0,0,0,.35);animation:slipIn .38s}
+.finalpage .fc-tag{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;
+  font-size:14px;color:var(--gold);border:1px solid rgba(201,168,106,.35);
+  background:radial-gradient(120% 120% at 30% 20%, rgba(201,168,106,.2), rgba(201,168,106,.03))}
+.finalpage .fc-body{min-width:0;flex:1}
+.finalpage .fc-t{font-size:10.5px;letter-spacing:.2em;color:var(--dim);font-family:ui-monospace,monospace}
+.finalpage .fc-m{font-size:15px;letter-spacing:.06em;color:var(--gold);margin-top:4px;font-weight:600;line-height:1.6}
+.finalpage .fc-s{font-size:12px;color:var(--ink);opacity:.8;margin-top:4px;line-height:1.7}
+.finalpage .fc-n{font-size:11.5px;color:var(--dim);margin-top:5px;line-height:1.75}
+.finalcard{margin-top:6px;border-radius:18px;padding:18px 16px 14px;position:relative;overflow:hidden;
+  background:linear-gradient(180deg,var(--paper),color-mix(in srgb,var(--paper) 88%,#000));
+  color:var(--cardInk);box-shadow:0 22px 50px rgba(0,0,0,.5);animation:slipIn .5s}
+.finalcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:linear-gradient(180deg,var(--gold),transparent)}
+.fc-head{display:flex;align-items:center;gap:12px}
+.finalcard .fc-seal{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;
+  font-size:19px;font-weight:700;color:#ffe9c4;letter-spacing:0;border:1px solid rgba(255,233,196,.45);background:linear-gradient(145deg,#b23840,#7e1f2a);
+  box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.fc-head b{font-size:16px;letter-spacing:.2em;display:block}
+.fc-head span{font-size:10.5px;letter-spacing:.12em;color:var(--cardInk2);display:block;margin-top:3px}
+.fc-verdict{margin:12px 0 4px;font-size:17px;line-height:1.7;font-weight:700;letter-spacing:.04em;
+  font-family:var(--serif)}
+.fc-sec{margin-top:14px;font-size:10.5px;letter-spacing:.22em;color:var(--cardInk2);
+  border-top:1px dashed var(--cardLine);padding-top:8px}
+.fc-line{display:flex;gap:8px;font-size:12.5px;line-height:1.8;margin-top:6px;color:var(--cardInk)}
+.fc-line i{font-style:normal;color:var(--gold);font-weight:700;flex:none;width:14px}
+.fc-quote{margin-top:6px;font-size:14px;line-height:1.8;font-weight:600;color:var(--cardInk)}
+.fc-foot{margin-top:14px;font-size:9.5px;letter-spacing:.14em;color:var(--cardInk2);text-align:center}
+.fxtag{position:fixed;left:50%;top:42%;z-index:90;pointer-events:none;transform:translate(-50%,-50%);
+  font-size:clamp(26px,8vw,36px);font-weight:900;letter-spacing:.16em;padding:10px 26px;border-radius:14px;
+  background:rgba(0,0,0,.82);border:2px solid currentColor;font-family:var(--serif);
+  animation:fxtag 1.15s ease-out forwards}
+@keyframes fxtag{0%{transform:translate(-50%,-50%) scale(.55);opacity:0}
+ 18%{transform:translate(-50%,-50%) scale(1.12);opacity:1}
+ 32%{transform:translate(-50%,-50%) scale(1)}
+ 75%{transform:translate(-50%,-50%) scale(1);opacity:1}
+ 100%{transform:translate(-50%,-62%) scale(.96);opacity:0}}
+.fxtag.gold{color:#f3d67a;box-shadow:0 0 34px rgba(243,214,122,.55)}
+.fxtag.green{color:#8ef0b4;box-shadow:0 0 34px rgba(90,240,150,.5)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(8px);background:var(--gold);
+  color:var(--bg);padding:8px 18px;border-radius:999px;font-size:12px;opacity:0;transition:.3s;z-index:90;
+  pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (min-width:700px){ .prism{width:min(60vw,420px)} }
+@media (max-height:700px){
+  .prism{height:min(70vh,440px)} .book{width:min(48vw,220px)} .blocks{height:112px} .block{width:46px;height:92px}
+  .tube-body{height:136px;width:100px} .tcard{width:62px;height:102px} .wheel{width:min(52vw,190px)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="bar" id="bar">
+  <button class="back" id="back">←</button>
+  <span class="brand">玄学阁</span>
+  <span class="ver" id="ver">v1.26</span>
+  <button class="finalbtn" id="finalBtn"><span>万 法 归 宗</span></button>
+  <span class="sp"></span>
+  <span class="dot d1" data-theme="dark"></span>
+  <span class="dot d2" data-theme="paper"></span>
+  <span class="dot d3" data-theme="cyber"></span>
+  <button class="gear" id="gear" title="个人资料">⚙</button>
+</div>
+
+<div class="splash" id="splash">
+  <div class="sp-bg"></div>
+  <div class="sp-ring r1"></div>
+  <div class="sp-ring r2"></div>
+  <div class="sp-ring r3"></div>
+  <div class="sp-core">
+    <div class="sp-mark">☯</div>
+    <h1>玄 學 閣</h1>
+    <p class="sp-sub">问 一 事 · 得 一 句</p>
+    <button class="sp-enter" id="enterBtn">
+      <span class="sp-ripple"></span>
+      <b>入</b>
+    </button>
+    <div class="sp-birth">
+      <label for="spDate">出生日期<span>填了更准，也可以先跳过</span></label>
+      <input type="date" id="spDate">
+    </div>
+    <label class="sp-consent" id="spConsent">
+      <input type="checkbox" id="agreeBox">
+      <span>我已了解：本应用为<b>传统数术与娱乐性演绎</b>，不构成任何专业建议；数据仅存本机，不上传。</span>
+    </label>
+    <p class="sp-hint" id="spHint">勾选后轻点入阁 · 声音随之而起</p>
+    <div class="sp-trigram">☰ ☱ ☲ ☳ ☴ ☵ ☶ ☷</div>
+    <div class="sp-ver">v1.26 · 玄学阁</div>
+  </div>
+</div>
+
+<div class="stage" id="stage">
+  <div class="prism" id="prism">
+    <!-- 三面由脚本填充 -->
+  </div>
+  <div class="faceNav">
+    <button id="prev" class="navbtn" aria-label="上一面">‹</button>
+    <div class="facetabs" id="facetabs">
+      <button data-face="0" class="on">中</button>
+      <button data-face="1">西</button>
+      <button data-face="2">娱</button>
+    </div>
+    <button id="next" class="navbtn" aria-label="下一面">›</button>
+  </div>
+  <div class="swnav">左右滑动换面</div>
+</div>
+
+<div class="view" id="view"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= 基础 ================= */
+const $ = s => document.querySelector(s);
+const VERSION = '1.26';
+const LS = {
+  get(k,d){ try{ const v=localStorage.getItem('xg_'+k); return v?JSON.parse(v):d; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem('xg_'+k, JSON.stringify(v)); }catch(e){} }
+};
+const rnd = n => { const a=new Uint32Array(1); crypto.getRandomValues(a); return a[0]%n; };
+const pick = a => a[rnd(a.length)];
+function toast(m){ const el=$('#toast'); el.textContent=m; el.classList.add('on');
+  clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('on'),1500); }
+function fxTag(text, tone){
+  const el = document.createElement('div');
+  el.className = 'fxtag ' + (tone || 'gold');
+  el.textContent = text;
+  document.body.appendChild(el);
+  setTimeout(()=>{ if(el.parentNode) el.remove(); }, 1250);
+}
+/* 尽量不重复地抽一条 */
+function freshPick(arr, key, avoid){
+  if(!arr || !arr.length) return '';
+  avoid = avoid || 5;
+  const k = 'recent_' + key;
+  let recent = LS.get(k, []);
+  if(!Array.isArray(recent)) recent = [];
+  if(arr.length <= recent.length) recent = [];
+  let idx = rnd(arr.length), guard = 0;
+  while(recent.includes(idx) && guard++ < 60) idx = rnd(arr.length);
+  recent.push(idx);
+  LS.set(k, recent.slice(-avoid));
+  return arr[idx];
+}
+function pushRec(kind, title, text){
+  const h = LS.get('hist', []); h.unshift({kind,title,text,at:Date.now()});
+  LS.set('hist', h.slice(0,60));
+}
+let ac=null, sndOn = LS.get('sound',true);
+const actx = ()=> ac || (ac = new (window.AudioContext||window.webkitAudioContext)());
+function sfx(kind){
+  if(!sndOn) return;
+  try{
+    const c=actx(), t=c.currentTime;
+    if(kind==='paper'||kind==='throw'||kind==='coin'){
+      const len=kind==='coin'?0.35:0.2;
+      const b=c.createBuffer(1,c.sampleRate*len,c.sampleRate), d=b.getChannelData(0);
+      for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2.4)*.26;
+      const s=c.createBufferSource(); s.buffer=b;
+      const f=c.createBiquadFilter(); f.type='bandpass';
+      f.frequency.value = kind==='throw'?800:(kind==='coin'?3600:2400); f.Q.value=.9;
+      const g=c.createGain(); g.gain.setValueAtTime(.5,t); g.gain.exponentialRampToValueAtTime(.001,t+len);
+      s.connect(f); f.connect(g); g.connect(c.destination); s.start(t);
+    } else {
+      const o=c.createOscillator(), g=c.createGain();
+      o.type='sine'; o.frequency.setValueAtTime(kind==='ok'?520:380,t);
+      o.frequency.exponentialRampToValueAtTime(kind==='ok'?780:300,t+.3);
+      g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.001+.12,t+.04);
+      g.gain.exponentialRampToValueAtTime(.0001,t+.55);
+      o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+.6);
+    }
+  }catch(e){}
+}
+let theme = LS.get('theme','dark');
+function applyTheme(){
+  document.documentElement.dataset.theme = theme;
+  document.querySelectorAll('.dot').forEach(d=>d.classList.toggle('on', d.dataset.theme===theme));
+}
+document.querySelectorAll('.dot').forEach(d=>{
+  d.onclick = ()=>{ theme=d.dataset.theme; LS.set('theme',theme); applyTheme(); };
+});
+
+
+/* ================= 手绘 SVG 图标 ================= */
+const S = (d, extra='') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+  stroke-linecap="round" stroke-linejoin="round" ${extra}>${d}</svg>`;
+const ICONS = {
+  book:  S('<path d="M5 4.5h9a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M5 16.5a3 3 0 0 1 3-3h9"/><path d="M9 8h5"/>'),
+  jiao:  S('<path d="M8 4.5c2.2 0 3.6 1.8 3.6 4.2S10.2 17 8 17s-3.6-2.1-3.6-8.3C4.4 6.3 5.8 4.5 8 4.5z"/><path d="M16 4.5c2.2 0 3.6 1.8 3.6 4.2S18.2 17 16 17s-3.6-2.1-3.6-8.3c0-2.4 1.4-4.2 3.6-4.2z"/><path d="M4.6 12h6.8M12.6 12h6.8"/>'),
+  qian:  S('<path d="M7 8h10v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/><path d="M9 8V4m3 4V3m3 5V4.5"/><path d="M9 12h6"/>'),
+  gua:   S('<path d="M4 6h6M14 6h6M4 10h16M4 14h6M14 14h6M4 18h16"/>'),
+  huangli:S('<rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 9.5h16M8 3.5v3M16 3.5v3"/><path d="M8.5 13h2M13.5 13h2M8.5 16.5h2M13.5 16.5h2"/>'),
+  name5: S('<rect x="4" y="4" width="7" height="7" rx="1.2"/><rect x="13" y="4" width="7" height="7" rx="1.2"/><rect x="4" y="13" width="7" height="7" rx="1.2"/><path d="M13 16.5h7M16.5 13v7"/>'),
+  chenggu:S('<path d="M7 9.5a2.5 2.5 0 1 1 3.5 2.3l3 3a2.5 2.5 0 1 0 3.5-3.5l-3-3A2.5 2.5 0 1 1 10.5 6"/><path d="M6 17.5l1 1M17 6.5l1-1"/>'),
+  shengxiao:S('<circle cx="12" cy="12" r="7.5"/><path d="M12 4.5v3M12 16.5v3M4.5 12h3M16.5 12h3"/><circle cx="12" cy="12" r="2"/>'),
+  dream: S('<path d="M17 8.5a4.5 4.5 0 0 1 0 9H7a3.5 3.5 0 0 1-.6-6.95A4.5 4.5 0 0 1 15 8.2"/><path d="M15.5 4.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z"/>'),
+  fortune:S('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1"/>'),
+  tarot: S('<rect x="6" y="3.5" width="12" height="17" rx="2"/><path d="M12 8l1.2 2.6 2.8.3-2 1.9.5 2.8-2.5-1.4-2.5 1.4.5-2.8-2-1.9 2.8-.3z"/>'),
+  zodiac:S('<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2"/><path d="M12 7.5l1.4 3 3.1.4-2.3 2.1.6 3.1-2.8-1.6-2.8 1.6.6-3.1-2.3-2.1 3.1-.4z"/>'),
+  numer: S('<path d="M8 7l2-1v12"/><path d="M14.5 8.5a2.5 2.5 0 1 1 3.5 3l-3.5 4h4"/>'),
+  dailytarot:S('<rect x="7" y="4" width="10" height="16" rx="1.8"/><path d="M10 8h4M10 11h4M10 14h2"/>'),
+  wheel: S('<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17M6 6l12 12M18 6L6 18"/>'),
+  coin:  S('<circle cx="12" cy="12" r="8"/><rect x="9.5" y="9.5" width="5" height="5" rx="0.6"/>'),
+  lucky: S('<circle cx="9" cy="9" r="3"/><circle cx="15" cy="9" r="3"/><circle cx="9" cy="15" r="3"/><circle cx="15" cy="15" r="3"/>'),
+  pastlife:S('<path d="M4 12s3-5 8-5 8 5 8 5-3 5-8 5-8-5-8-5z"/><circle cx="12" cy="12" r="2.4"/>'),
+  profile:S('<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>'),
+  reset: S('<path d="M4.5 12a7.5 7.5 0 1 0 2.6-5.7"/><path d="M4 4.5V10h5.5"/>'),
+  play:  S('<path d="M8 5.5l10 6.5-10 6.5z"/>'),
+  help:  S('<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.4 2.4 0 0 1 4.7.6c0 1.6-2.3 1.7-2.3 3.4"/><path d="M12 17h.01"/>'),
+  plus:  S('<path d="M12 5v14M5 12h14"/>'),
+  spin:  S('<path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/>')
+};
+
+/* ================= 每个模块的说明 ================= */
+const HELP = {
+settings:{t:'设置',what:'主题、声音、个人档案、数据与版本记录。',
+  how:['主题三选一，立刻生效','音效与主题音乐各一个开关','「清全部数据」会把生日、记录一起清掉'],
+  read:'数据都只存在这台设备。',limit:'清掉就找不回来，自己确认。'},
+final:{t:'万法归宗',what:'一次把八种算法算完，汇总成一份总断。',
+  how:['点三面体上方的「万法归宗」','八法依次起：签、卦、塔罗、星盘、生肖称骨、灵数、幸运、答案','最下方出总评与三条建议'],
+  read:'总评 0–16 分，越高越顺。判词与建议每次都换。',
+  limit:'八法合参仍是娱乐，不同体系本来互相矛盾，看个整体气势就好。'},
+book:{t:'答案之书',what:'抽一句短话，给你一个不看场合的回应。',
+  how:['心里想一件事，长按封面或点「翻开」','答案随机出，一个字一个字打出来','点书页可以合上，再抽一次'],
+  read:'它是给态度，不是给方案——话糙但通常点到你要面对的那一点。',limit:'随机生成，重复抽没有意义。'},
+jiao:{t:'掷筊',what:'问神明的老办法，用两片筊问「可不可以」。',
+  how:['一次只问一件事，把问题在心里说清楚','点「掷一次」或点筊片','连得三次圣杯才算允诺'],
+  read:'一平一凸＝圣杯（允）；两平＝笑杯（没答清）；两凸＝阴杯（暂不）；立杯极罕见。',
+  limit:'概率按传统五成/两成五/两成五推，不含任何通灵。'},
+qian:{t:'灵签',what:'抽签的老流程，先问筊再摇签。签文是本应用自撰的，不是庙里原签。',
+  how:['选签种：观音／月老／关帝','选问什么：事业／姻缘／财运','先掷筊问「可否求签」，得圣杯才摇签'],
+  read:'签分上上到下次，先读诗，再看解，最后看「问某事的落点」。',
+  limit:'签文是自撰的，格式学传统，别当成观音/月老原签。'},
+gua:{t:'六十四卦',what:'三枚铜钱摇六次，成一卦。',
+  how:['点「摇第一爻」，自下而上共六次','一背少阳、二背少阴、三背老阳、无背老阴','老阳老阴是动爻，会变出第二卦'],
+  read:'看本卦说当下，看变卦说走向，动爻是转折点。',limit:'用真铜钱法，但解卦只有一句白话。'},
+huangli:{t:'黄历',what:'当天的日柱、建除、冲煞、宜忌、吉时。',
+  how:['打开就是今天，不用填','点「复制今天」可以发出去'],
+  read:'日柱用儒略日算，准确；宜忌按建除十二神推，也是传统路数。',
+  limit:'没排真农历，吉时是按日期推的；当节奏参考，别当通书。'},
+chenggu:{t:'称骨算命',what:'袁天罡那套，把年月日时各一个「骨重」加起来。按公历月日粗算，不是农历。',
+  how:['填生日、选时辰','点「称一称」看总重'],
+  read:'骨轻早年多劳，骨重担当大；只是大意，不解细节。',limit:'歌诀版本多，这里不抄原歌，只给总重与判断。'},
+shengxiao:{t:'生肖运程',what:'按出生年看今年的走势与冲。',
+  how:['填出生年份','点「看今年」'],
+  read:'冲的生肖今年宜缓，别硬来。',limit:'一年的运程一段话，难免笼统。'},
+dream:{t:'解梦',what:'梦里见到什么，就查哪个。八十条，分七类。',
+  how:['上面搜索框打关键字','或者直接点下面的词'],
+  read:'梦多半是情绪的投影，不是预言。',limit:'词库有限，查不到就搜相近的。'},
+fortune:{t:'今日运势',what:'按生日和日期推的综合、恋爱、事业、金钱。',
+  how:['先填生日（填过会自己带）','切今天／明天'],
+  read:'看分数不如看每段那句建议——那才是能用的。',limit:'同一天同一个人固定，不预测命运。'},
+tarot:{t:'塔罗',what:'三张牌：过去、现在、未来。',
+  how:['心里默念问题','点牌或点按钮洗牌','抽完可以再抽一次'],
+  read:'正位是力量在正常发挥，逆位是被卡住或反过来用。',limit:'只用 22 张大阿卡纳。'},
+zodiac:{t:'星盘',what:'太阳、月亮、水星、金星。不上不下四颗，都跟地点无关。',
+  how:['填生日和出生时间（存过一次就自动带）','点「排我的盘」'],
+  read:'太阳是底色，月亮是私下的你，水星是说话，金星是喜欢人。',
+  limit:'太阳月亮低精度（误差约1°），水星金星用轨道近似。上升要出生地，老娘不糊弄，去掉了。'},
+numer:{t:'生命灵数',what:'生日数字相加，得一个一位数。',
+  how:['填生日','点「算一算」'],
+  read:'1-9 各是一种底色，11 和 22 是特殊数。',limit:'只算灵数，不算姓名数。'},
+dailytarot:{t:'每日一牌',what:'一天一张，当天只看这一张。',
+  how:['点「抽今日一牌」','抽完锁住，明天自动换'],
+  read:'看正逆位，再看建议。',limit:'一天只能抽一次，是故意的。'},
+wheel:{t:'命运转盘',what:'自己写选项，转盘替你选。',
+  how:['在下面改选项，可加可删（2-8 项）','点「转一次」'],
+  read:'转盘不给理由，只给结果。',limit:'选项是你自己写的，别把重要决定交给它。'},
+coin:{t:'是或否硬币',what:'只能答是／否的问题。',
+  how:['心里问一句','点硬币或按钮'],
+  read:'正面为是，反面为否。',limit:'三成把握的事，抛硬币也没用。'},
+lucky:{t:'幸运数字与色',what:'按生日和今天推，一天一变。',
+  how:['填生日','点「查今天」'],
+  read:'幸运色可以穿，数字可以记住，图个顺心。',limit:'纯随机推演，没有依据。'},
+pastlife:{t:'前世身份',what:'随机生成一个前世。',
+  how:['点「抽一个前世」','不满意可以再抽'],
+  read:'纯娱乐，别当真。',limit:'没有依据，就是图一乐。'},
+profile:{t:'个人资料',what:'填一次，之后各模块自动带上。',
+  how:['填生日、出生时间','点保存'],
+  read:'存在本机，不上传。',limit:'换设备或清浏览器数据要重填。'}
+};
+
+const ACCENT = {
+  final:'#e0c07a',
+  book:'#c9a86a', jiao:'#d1603f', qian:'#d3563f', gua:'#6fbfa8',
+  huangli:'#c9a86a', chenggu:'#b98cd8', shengxiao:'#e0913f', dream:'#8fa8d6',
+  fortune:'#e0a13f', tarot:'#a98cd8', zodiac:'#6fa8dc', numer:'#5fc9b0', dailytarot:'#d98fb0',
+  wheel:'#e0913f', coin:'#c9c25a', lucky:'#d9739b', pastlife:'#8f8fd8', profile:'#9aa6bb'
+};
+const EMBLEM = {final:'断', settings:'設', book:'書',jiao:'筊',qian:'籤',gua:'卦',huangli:'曆',name5:'名',chenggu:'骨',shengxiao:'肖',
+  dream:'夢',fortune:'運',tarot:'塔',zodiac:'盤',numer:'數',dailytarot:'牌',wheel:'輪',coin:'幣',lucky:'吉',
+  pastlife:'世',profile:'我',settings:'設',final:'断'};
+function decorate(id){
+  const mh = document.querySelector('.mhead');
+  if(mh && !mh.querySelector('.mheadText')){
+    const box = document.createElement('div'); box.className='mheadText';
+    [...mh.children].forEach(c=>{ if(!c.classList.contains('emblem')) box.appendChild(c); });
+    mh.appendChild(box);
+  }
+  if(mh && !mh.querySelector('.emblem')){
+    const e = document.createElement('div');
+    e.className='emblem'; e.innerHTML = ICONS[id] || ICONS.help;
+    mh.prepend(e);
+  }
+  const btnIcon = {'book':ICONS.play,'jiao':ICONS.jiao,'qian':ICONS.qian,'gua':ICONS.gua,'huangli':ICONS.reset,
+    'chenggu':ICONS.chenggu,'shengxiao':ICONS.shengxiao,'dream':ICONS.dream,
+    'fortune':ICONS.fortune,'tarot':ICONS.tarot,'zodiac':ICONS.zodiac,'numer':ICONS.numer,
+    'dailytarot':ICONS.dailytarot,'wheel':ICONS.spin,'coin':ICONS.coin,'lucky':ICONS.lucky,
+    'pastlife':ICONS.pastlife,'profile':ICONS.profile,'settings':ICONS.help,'final':ICONS.gua}[id] || ICONS.play;
+  document.querySelectorAll('.mainbtn').forEach(b=>{
+    if(!b.querySelector('.bi')){ const s=document.createElement('span'); s.className='bi'; s.innerHTML=btnIcon; b.prepend(s); }
+  });
+  document.querySelectorAll('.ghostbtn, .subbtn').forEach(b=>{
+    if(!b.querySelector('.bi')){
+      const isDaily = /今日|明天/.test(b.textContent);
+      const s=document.createElement('span'); s.className='bi';
+      s.innerHTML = isDaily ? ICONS.fortune : ICONS.reset; b.prepend(s);
+    } });
+  const v = document.querySelector('#view');
+  if(v) v.style.setProperty('--deco', `"${EMBLEM[id]||'問'}"`);
+  // 底部提示卡：填空间 + 指路
+  const body = document.querySelector('.body');
+  if(body && HELP[id] && !body.querySelector('.tipcard')){
+    const tip = document.createElement('div');
+    tip.className='tipcard';
+    tip.innerHTML = `<span class="ti">✧</span><p>${HELP[id].read||''}</p>
+      <button type="button">说明</button>`;
+    tip.querySelector('button').onclick = ()=> showHelp(id);
+    body.appendChild(tip);
+  }
+}
+
+function attachHelp(id){
+  const h = document.querySelector('.mhead h2');
+  if(!h || h.querySelector('.helpbtn') || !HELP[id]) return;
+  const b = document.createElement('button');
+  b.className='helpbtn'; b.textContent='?';
+  b.onclick = e=>{ e.stopPropagation(); showHelp(id); };
+  h.appendChild(b);
+}
+function showHelp(id){
+  const d = HELP[id]; if(!d) return;
+  let el = document.querySelector('#helpSheet');
+  if(!el){
+    el = document.createElement('div');
+    el.className='sheet'; el.id='helpSheet';
+    document.body.appendChild(el);
+    el.addEventListener('click', e=>{ if(e.target===el) el.classList.remove('on'); });
+  }
+  el.innerHTML = `<div class="inner">
+    <h3>${d.t} · 说明</h3>
+    <p>${d.what||''}</p>
+    <h4>怎么用</h4>
+    <ul>${(d.how||[]).map(x=>`<li>${x}</li>`).join('')}</ul>
+    <h4>怎么读</h4>
+    <p>${d.read||''}</p>
+    <h4>局限</h4>
+    <p>${d.limit||''}</p>
+    <button class="close" id="helpClose">知 道 了</button>
+  </div>`;
+  el.classList.add('on');
+  el.querySelector('#helpClose').onclick = ()=> el.classList.remove('on');
+}
+
+/* ================= 个人档案（存一次，到处用） ================= */
+const CITIES = [['昆明',102.71,25.04],['北京',116.41,39.90],['上海',121.47,31.23],['广州',113.26,23.13],
+  ['成都',104.07,30.57],['西安',108.95,34.27],['武汉',114.31,30.59],['哈尔滨',126.64,45.75]];
+function getProfile(){ return LS.get('profile', {}); }
+function saveProfile(patch){ const p = Object.assign(getProfile(), patch); LS.set('profile', p); return p; }
+function prefillDate(sel){ const p=getProfile(); const el=$(sel); if(el && p.date && !el.value) el.value = p.date; }
+function prefillTime(sel){ const p=getProfile(); const el=$(sel); if(el && p.time && !el.value) el.value = p.time; }
+
+/* ================= 数据 ================= */
+const ANSWERS = ['问得挺好，下次别问了','你已经在做了，只是没承认','先睡，明天你会自己给出答案','有，代价是今晚十点以后',
+'答案在你相册第三张','你妈会点头，但不会高兴','三天内会有个人替你决定','去，但别发朋友圈','不，你只是想听我说可以',
+'会的，比你想的早','不会，比你想的晚','等你不再问这句话的时候','九成行，剩下一成看天气','先干五分钟，剩下的交给惯性',
+'你缺的不是决定，是睡够','改成明天，你会更像个人','去问那个你最不想问的人','答案在你那次说随便的时候',
+'会成，但你得先承认自己怕','别急，这事有第二次机会','没你想的严重，也没你想的轻','去做，反正你也会后悔没做',
+'先吃饭','抽到这条就是答案，别翻第二次','不会，但你会因此变好','会，然后你会想要更多','把万一换成那就','明早八点再说',
+'你其实想问的不是这个','问第三遍的时候答案会变','行，但你得先删掉那条消息','不该问的人已经知道了','成，条件是别再解释',
+'这事要一个外人点头','往下走，别回头','等你手里有钱的时候','等你不再需要它的时候','会的，在你不催它的时候','别赌，但可以试一次',
+'先承认你不想','你比答案更清楚','换个人问，答案一样','这问题有保质期，三天','有信号，但很弱','先破再立','等一场雨',
+'背完再说','先把它做完，再看它值不值','你心里那条路更近','要问的是钱，不是心','会有人不同意，但没人拦得住','这不是运气问题',
+'你在等一个允许','那就别等了','今天不行，明天也别指望','行，但你一个人扛不住','先做那个最丑的版本','先问价钱','这次不算数',
+'下次算','答案写在你的月考成绩里','去，但要早回','你只是累了，不是错了','换个说法，答案就变了','不，别自我感动了',
+'会，在你放下手机之后','先洗个头','有人会帮你，但不是那个人','你问的是别人，想的是自己','慢一步刚好','早一步就废',
+'这事和你没关系了','跟它对峙一次，就一次','现在做，晚点做梦','先把桌上的垃圾扔了','会的，在你不再检查的时候',
+'不会，在你一直检查的时候','三成把握，够了','十成把握，假的','看你敢不敢把话说完整','先写下来，你就知道',
+'不说破，还能成','说破了，就散了','你还有一次机会，别浪费在犹豫上','这次你没错','这次你错了，但不严重',
+'别拿别人的尺子量','先承认你想要','要，但换个买法','不要，你只是怕错过','会，但会很慢','以你的性格，你早就决定了',
+'等你不怕被看见的时候','去做，但别说出去','先把标准降低一档','机会在下一班车','这趟车已经走了','没关系，路很长',
+'别问值不值，问你想不想','想清楚了就别回头','想不清楚就先做','有人在等你开口','那个人不是她','今晚别做决定',
+'三天后再问我','你已经有答案了','答案在你不看它的时候出现','先把它扔了','会好，但要到明年','不会好，但你能习惯',
+'这次是真的最后一次','换个方向试试','原路返回也行','过了这一关，还有一关','先歇一周','你的直觉是对的','你的直觉在骗你',
+'先把电话打出去','别发那条消息','会有人在意的','没人会记得','你高估了别人的注意力','你低估了自己的运气','先攒够再谈',
+'够用了','不需要那么多','现在就要','再等等会更便宜','再等就没了','问问你爸','别问家里','这回轮到你说话',
+'这回轮到你闭嘴','先承认你也想赢','赢了也没意思','输了才刚开始','先去做，别预测','预测对了一半','一半都算多的',
+'先把今天过完','明天再说一遍','说三遍就会成真','说三遍也没用','这事天知道','天也不知道','看你怎么走下一步','走一步算一步',
+'别急，这事有第二次机会','先做了再说，做了才知道','你怕的那个，八成不会来','今天的答案比明天便宜',
+'问得越细，答得越准','换个问法，答案就变了','你心里有数，只是想有人点头','这次别听别人的',
+'先把床单换了','去洗个澡再想','吃顿好的，问题会变小','别在半夜做决定','把手机调静音',
+'这不是你的错','这也不算你的功劳','有人在帮你，你不知道','有人想帮你，但你没开口',
+'先认输，再翻盘','赢不赢无所谓，别输掉自己','花掉的钱会回来，花掉的时间不会','该省的地方省，该花的地方别抠',
+'明天太阳照样升起，但你别熬夜等','先把它写成一句话','说不出口的，写下来','你要的不是答案，是许可',
+'许可你自己给','这事你早想好了','别问天，问你妈','问了也白问','问对了对象，答案自然来',
+'别在这棵树上吊','换个场子，你更值钱','你缺的是睡一觉','你缺的是把话说清','你缺的是钱，不是运气',
+'运气在，你没伸手','伸了手也没用，时候不到','再等两周','这周就会动','不会超过一个月',
+'今年之内有结果','三年后再看，都值','这事拖不得','这事急不得','别催，越催越慢',
+'催一下也行，但别催第二次','你已经在正确的路上','你走反了，掉头','慢慢走也是走',
+'停一下，路自己会显出来','有人在路口等你','那个人不会等你太久','先把手上的事做完',
+'做完了再问，答案会变','不做完，问也没用','这次听直觉','这次别听直觉','直觉对了一半',
+'你想得太多，做得太少','你做得多，想得少','把话咽回去一次','把那句话说出来，就一次',
+'你不需要被理解','你需要的只是开始','开始比准备好更重要','准备到死也不会周全',
+'别把小事拖成大事','别把大事看成小事','该断的就断','断了会疼，不疼没完',
+'这次是真的','这次是假的','别当真，也别全不信','信一半就够','全信你会后悔',
+'全不信，你也别问了','答案在你手上','答案在你脚下','答案在你昨天那句没说的话里',
+'回头看一眼','往前看，别回头','两边都看一遍','看清楚了再动','动了就别回头看',
+'你值得更好的','你配得上，但你得去拿','拿了就别嫌重','不拿也没事，日子照过',
+'这事成了，你也未必开心','这事不成，你反而轻松','别把成败看得太重','看重一点也没关系',
+'先取悦自己','先照顾别人也行，但别丢自己','今天适合一个人待着','今天适合出去见人',
+'见人比独处好','独处比见人好','说一句真话','说一句好话','今天少说一句',
+'今天多说一句','该道谢的道谢','该道歉的道歉','道了歉也别指望原谅','原谅不等于和好',
+'和好不等于如初','如初是假的，往前才是真的','别回头找旧人','旧人会来找你','来了也别急着开门',
+'开门前先想清楚','想清楚了就别犹豫','犹豫也没事，别拖太久','拖太久就没了','没了也别慌',
+'还有下一个','下一个不一定更好','但你会更清楚','清楚比运气值钱','值钱的东西都要时间',
+'时间会给你答案，但不会给免费','免费的最贵','贵的东西不一定好','好的是你用得上的',
+'用不上的，再好也是负担','把负担放下','放下之后手就空了','空手才能接新的','新的正在路上',
+'路上有坑，绕一下','绕不过就跳','跳不过就等','等的时候别闲','闲下来容易想太多',
+'想太多会误事','误了事也来得及补','补得好不如一开始就慢','慢半拍刚刚好',
+'快一步就过了','过了这个村，还有下个店','店是同一个，人不是','人换了，事就变了',
+'变了就别拿旧尺子量','量不准的，别量','别称重，先尝一口','尝了不合口就放下',
+'放下不代表失败','失败也不代表结束','结束是另一件事的开始','开始了就别停',
+'停下来也没关系，歇够了再走','走不动就爬','爬也是往前','往前就行，别管多慢',
+'先做三分钟，剩下的交给惯性',
+'你问的不是这个',
+'别问了，你早就想好了',
+'这次别让步',
+'你以为的稳妥，其实是拖着',
+'不用解释，走就对了',
+'说了也没用，不如做了',
+'先把自己摘出来',
+'等你想通，黄花菜都凉了',
+'这事不值当',
+'别拿别人的错惩罚自己',
+'你没错，但你会输',
+'该翻脸就翻脸',
+'撕破脸未必是坏事',
+'别在烂人身上讲道理',
+'讲道理的人先吃亏',
+'先把话说死，再谈回旋',
+'不是所有关系都值得救',
+'救回来也变味了',
+'拉黑是种效率',
+'有些人不配你反复解释',
+'解释一次就够',
+'第二次是自取其辱',
+'别拿热脸贴冷屁股',
+'热脸贴多了会凉',
+'你凉了才看清',
+'看清了就别回头',
+'回头路最长',
+'往前走，别数走了几步',
+'你走得比想的远',
+'只是你自己不知道',
+'回头看会腿软，别回头',
+'今天的难，明年是笑话',
+'今年过不去的，明年也想不起来',
+'熬过去就是资历',
+'没熬过去也是经验',
+'经验比运气值钱',
+'运气会走，本事不跑',
+'先练本事，别等运气',
+'本事够了，运气才来',
+'你现在缺的是一次失败',
+'失败早来比晚来好',
+'早点认清，早点省事',
+'省下来的时间是你的',
+'别把时间花在证明自己',
+'证明给谁看',
+'没人真在看',
+'大家都很忙，包括你恨的人',
+'你恨的人过得挺好',
+'这不是公平问题',
+'这是注意力问题',
+'你盯谁，你就输给谁',
+'别盯了，干自己的',
+'干着干着就不恨了',
+'恨也是种投入',
+'投入要有回报，恨没有',
+'把劲用在能长出来的地方',
+'长不出来的，别浇',
+'浇多了会烂根',
+'根烂了要换土',
+'换土很贵，但值得',
+'值得的事都不便宜',
+'便宜的都不长久',
+'长久的都得熬',
+'熬得住的人少',
+'你就是那个少的',
+'别自我感动，但也别自我否定',
+'客观一点看自己',
+'你比你以为的强',
+'也比你以为的懒',
+'懒不是病，是没动机',
+'动机来自具体的下一步',
+'下一步就一步，别规划十年',
+'十年太长，先做三个月',
+'三个月足够看出行不行',
+'不行就换，别硬撑',
+'硬撑的人最后都恨自己',
+'恨自己比恨别人伤',
+'先原谅自己一次',
+'原谅不是放弃',
+'放弃要有仪式感',
+'说一句"到此为止"',
+'然后该干嘛干嘛',
+'别回头整理残局',
+'残局留给时间',
+'时间不理你，你就得理自己',
+'理自己从睡觉开始',
+'睡够了再谈人生',
+'人生不缺这一天',
+'这一天也不缺你',
+'但你的家人缺',
+'别把自己想得太不重要',
+'也别把自己想得太重要',
+'中间那个位置最舒服',
+'舒服了才做得久',
+'做得久才有复利',
+'复利是唯一的好运气',
+'运气来了要接得住',
+'接不住就是别人的',
+'别羡慕接住的人',
+'他练了很久，你没看见',
+'看见的都是结果',
+'过程没人拍',
+'所以别比结果',
+'比过程你未必输',
+'比结果你肯定输',
+'换个赛道比',
+'挑你擅长的比',
+'不比也行，日子照过',
+'过得去就是赢',
+'赢在能睡着',
+'睡不着就是输',
+'先把睡眠修好',
+'睡眠修好，一半问题自己消失',
+'剩下的一半，明天再说',
+'明天的问题明天烦',
+'今天只烦今天',
+'烦完了就放下',
+'放下不是忘，是不占地方',
+'腾出地方给新的',
+'新的会来，别急',
+'来的不一定是你想要的',
+'但一定是你需要的',
+'需要和想要差很远',
+'想要的会骗你',
+'需要的不会',
+'跟着需要走',
+'想要的自然会跟上',
+'跟不上的就放掉',
+'放掉之后轻',
+'轻了才能跑',
+'跑起来就不想了',
+'想是最没用的动作',
+'动起来才会有信息',
+'信息比判断可靠',
+'判断会错，信息不会',
+'先拿信息，再下判断',
+'判断下早了会后悔',
+'后悔是最贵的情绪',
+'贵在你付不起第二次',
+'第二次机会很少',
+'很少不代表没有',
+'有了要抓住',
+'抓住的意思是当场决定',
+'当场决定，事后别改',
+'改了就是白决定',
+'决定了就往前走',
+'走着走着路就清楚了',
+'路是走出来的，不是想出来的',
+'想出来的都是别人的',
+'照抄会翻车',
+'翻车了别怪路',
+'怪自己选错了',
+'选错可以重选',
+'重选不丢人',
+'丢人的是明知错了还硬走',
+'硬走到底的少数',
+'多数半路就散了',
+'散了也别慌',
+'散了就散了吧',
+'该聚的会聚',
+'不该聚的，散了正好',
+'正好腾出位置',
+'位置留给对的人',
+'对的人不会让你猜',
+'让你猜的都不对',
+'不对就别耗',
+'耗到最后两头空',
+'空着手出来，反而轻松',
+'轻松了才看得见机会',
+'机会藏在你不注意的地方',
+'注意到了就抓住',
+'抓不住就记下来',
+'下次还会来',
+'来了你要认得',
+'认得靠练，不靠等',
+'等的人等不到',
+'练的人练得到',
+'练到就是你的',
+'你的东西别人抢不走',
+'抢得走的本来就不是你的',
+'别心疼',
+'心疼一会儿就够',
+'够了就起身',
+'起身去做下一件',
+'下一件永远比上一件重要',
+'上一件只是引子',
+'引子演完就该进场',
+'进场要快',
+'快不是急',
+'急会乱，快不会',
+'乱的人输在细节',
+'细节决定成败是废话',
+'但废话往往是真话',
+'真话都不好听',
+'好听的多半是哄',
+'哄你一次是善意',
+'哄你两次是敷衍',
+'第三次就是骗',
+'骗你的人你早就知道',
+'知道就别装不知道',
+'装久了会真信',
+'信了就被拿捏',
+'拿捏你的都是熟人',
+'熟人才知道你的软肋',
+'软肋要藏',
+'但藏久了会硬',
+'硬了会断',
+'断一次就够了',
+'够你记一辈子',
+'记着不是为了恨',
+'是为了下次不再',
+'下次别再这样',
+'这样不好',
+'好不好的标准你自己定',
+'定完就照做',
+'照做比想明白重要',
+'明白是后来的事',
+'先做，明白会追上来',
+'追不上也没关系',
+'没关系，世界很大',
+'大到容得下你的错',
+'错一次不算什么',
+'算什么的是你不敢再试',
+'再试一次，就一次',
+'这一次别带上次的怕',
+'怕会传染给结果',
+'结果怕什么就来什么',
+'来什么接什么',
+'接不住就躲',
+'躲开也是本事',
+'本事不分高低',
+'分高低的是心态',
+'心态崩了全崩',
+'先把心态扶起来',
+'扶起来就能走',
+'走一步看一步',
+'看一步走一步',
+'别一次想三步',
+'三步之外都是猜',
+'猜对了是运气',
+'猜错了是常态',
+'常态里活着不丢人',
+'丢人的是装',
+'装出来的都会露',
+'露了更难看',
+'不如一开始就实在',
+'实在的人走不远也走不歪',
+'走歪了要回来',
+'回来的路比去的长',
+'所以一开始就别歪',
+'别歪的秘诀是慢一点',
+'慢一点不吃亏',
+'吃亏的是抢',
+'抢来的都要还',
+'还的时候加倍',
+'加倍的东西别碰',
+'碰了就要认',
+'认了就翻篇',
+'翻篇是成年人的基本功',
+'基本功不扎实，走哪都摔',
+'摔了别怪地',
+'地不长眼睛',
+'你有',
+'眼睛用来看着路，也用来看着自己',
+'看着自己别太狠',
+'狠过头会崩',
+'崩了要很久才能修',
+'修的时候别催',
+'催出来的都是假好',
+'假好比不好更麻烦',
+'麻烦都是自己找的',
+'找点别的事做',
+'做着做着就好了',
+'好起来是慢慢来的',
+'慢慢来才稳',
+'稳的人后来都赢了',
+'赢在没散架',
+'散架的人赢过也没用',
+'有用的是还在走',
+'走慢点没事',
+'别停就行',
+'停一下也行',
+'别一停就是三年',
+'三年很长，也很短',
+'看你用来干什么',
+'干什么都比干等着强',
+'等着的人最容易被忘',
+'被忘不是坏事',
+'没人惦记你才自由',
+'自由了别乱用',
+'用在能留下东西的事上',
+'先睡一觉，明天再当英雄',
+'你不需要英雄，你需要帮手',
+'开口求助不丢人',
+'丢人的是硬扛到崩',
+'崩之前会有信号',
+'信号是烦躁和失眠',
+'烦躁的时候别做决定',
+'失眠的时候别想人生',
+'人生不是想出来的',
+'是一天天过出来的',
+'过好这一天',
+'一天一天就是一辈子',
+'这辈子还长',
+'长到可以重来',
+'重来不靠运气',
+'靠你今天做的这一件小事'];
+
+/* 灵签：三种 */
+const QIAN = {
+  guanyin: {name:'观音签·简', list:[
+    {no:'第一签',lvl:'上上',poem:'云开见月正当空\n旧事随风去无踪\n所求之事皆如意\n不必回头问西东',jie:'问事多顺，心中所想可成。'},
+    {no:'第二签',lvl:'中平',poem:'石上清泉细细流\n一时不见涨潮头\n莫嫌此处源头小\n流到前村自可舟',jie:'眼下不起眼，但方向是对的。'},
+    {no:'第三签',lvl:'中上',poem:'孤舟夜泊待潮生\n静看星移水面平\n但得天时风一转\n千帆过尽到前程',jie:'时机未到，静待即好。'},
+    {no:'第四签',lvl:'下下',poem:'灯盏将残油已干\n强留一寸也难全\n不如早些添新火\n再点一盏照人还',jie:'撑不住了，先补自己。'},
+    {no:'第五签',lvl:'上吉',poem:'春来枯木自抽芽\n不费工夫开满花\n贵人只在身边坐\n何须远路问仙家',jie:'帮手就在近处，开口便得。'},
+    {no:'第六签',lvl:'中吉',poem:'半山亭上歇一程\n来时路远未须惊\n前头尚有高峰在\n一步踏实一步行',jie:'路远，一步一步来。'},
+    {no:'第七签',lvl:'中平',poem:'路有荆棘也有花\n心急反倒落人家\n退让三分留余地\n来年再战不迟些',jie:'此时宜退不宜进。'},
+    {no:'第八签',lvl:'上上',poem:'一颗明珠落尘埃\n不会久埋在泥中\n有缘路过识宝人\n擦干净了放光华',jie:'你被低估了，但不会久了。'},
+    {no:'第九签',lvl:'中下',poem:'雨中行路无伞遮\n衣衫湿透到人家\n莫怪天公不作美\n此身原欠一场雨',jie:'眼下有难，是自己的功课。'},
+    {no:'第十签',lvl:'上吉',poem:'久雨初晴土正软\n正好下种莫迟疑\n天时地利都齐了\n只差你弯腰那一把',jie:'条件都有了，缺你动手。'},
+    {no:'十一签',lvl:'中吉',poem:'一碗清水照面容\n镜里镜外都是你\n不必羡慕他家人\n你自有你的缘法',jie:'别拿别人的尺子量自己。'},
+    {no:'十二签',lvl:'上上',poem:'此心安处是吾乡\n何必东问又西查\n你已走到该到地\n抬头就是你要的山',jie:'答案已经在你脚下。'},
+    {no:'十三签',lvl:'中吉',poem:'灯下读书夜已深\n明朝试手见分晓\n莫问得失先问心\n此心安定事自成',jie:'先把心定住。'},
+    {no:'十四签',lvl:'中上',poem:'一阵风来一阵雨\n雨过天青路自开\n莫在中途先说弃\n半程之后有安排',jie:'别在半路认输。'},
+    {no:'十五签',lvl:'中下',poem:'欲渡长河舟已朽\n岸边芦草正逢秋\n若问此行何所获\n不如归去待春流',jie:'此路不通，换条路。'},
+    {no:'十六签',lvl:'上吉',poem:'三年不鸣一鸣惊\n此日开腔满座春\n莫笑从前架子小\n一朝展翅过云门',jie:'积累够了，一响就响。'},
+    {no:'十七签',lvl:'中平',poem:'门前流水向西流\n不按常理也成舟\n若问此路通何处\n绕过青山见平畴',jie:'不合常规，但能通。'},
+    {no:'十八签',lvl:'上上',poem:'月到中秋分外明\n人间好事自分明\n所求不在一朝得\n得时自然满堂红',jie:'会成，但要等到时候。'},
+    {no:'十九签',lvl:'中吉',poem:'山中石上种荷花\n本是痴想也开花\n有人说你太执拗\n执拗到底也是法',jie:'认死理的人，往往成。'},
+    {no:'二十签',lvl:'中平',poem:'冬去春来又一年\n旧账未清莫开篇\n先把前头了结净\n新的自会到门前',jie:'旧的不清，新的不来。'}
+  ]},
+  yuelao: {name:'月老签·简', list:[
+    {no:'月老一签',lvl:'上上',poem:'红线早系在指间\n只待抬头那一面\n莫向远处寻旧梦\n眼前之人最是缘',jie:'缘分不远，就在身边。'},
+    {no:'月老二签',lvl:'中平',poem:'隔岸看花看不真\n渡船未到莫心急\n一日风平水静了\n自然有人摆渡来',jie:'中间隔着什么，先别急。'},
+    {no:'月老三签',lvl:'中上',poem:'花开花落自有时\n强摘一朵必先萎\n心中若有真意思\n不如等他自己来',jie:'不必主动追，等对方走近。'},
+    {no:'月老四签',lvl:'下下',poem:'旧线已断不成结\n手里还攥半截绳\n放下之后手空了\n空手才可牵新人',jie:'旧的放了，新的才来。'},
+    {no:'月老五签',lvl:'上吉',poem:'一壶酒对两个人\n话到深处夜已深\n不必许下天长地\n此刻真心即良缘',jie:'真诚比承诺管用。'},
+    {no:'月老六签',lvl:'中吉',poem:'朋友做成三五年\n忽然一日看对眼\n缘分不怕来得慢\n怕的是你不敢说',jie:'旧识里可能有戏，你敢开口吗。'},
+    {no:'月老七签',lvl:'中平',poem:'一边热来一边冷\n热的那边先别停\n冷了久了会回暖\n只是需要些时辰',jie:'一头热，还不到放弃的时候。'},
+    {no:'月老八签',lvl:'下下',poem:'他心已在他处留\n你还站在门口等\n门不会自己开\n你该走了',jie:'对方心思不在这里，收手吧。'},
+    {no:'月老九签',lvl:'上上',poem:'春雨落在旧屋檐\n滴水正好落窗前\n几年前的错过事\n绕了一圈又回来',jie:'错过的，有回来的可能。'},
+    {no:'月老十签',lvl:'中吉',poem:'两个人隔一张桌\n话不多却都懂\n有些情分不用说\n说破反而不成',jie:'说破了反而散。'},
+    {no:'月老十一签',lvl:'中下',poem:'手里握沙越握紧\n指缝漏得越干净\n松松手放着看\n剩下的才是你的',jie:'抓太紧，人会跑。'},
+    {no:'月老十二签',lvl:'上吉',poem:'灯下有人等你回\n锅里留着热饭水\n世上最长的情分\n是这样过了一年又一年',jie:'长的不是热烈，是日常。'},
+    {no:'月老十三签',lvl:'中平',poem:'他说的话要打折\n你也不必全当真\n看着做事不看嘴\n日久自然见人心',jie:'看行动，别听嘴。'},
+    {no:'月老十四签',lvl:'中上',poem:'秋天的风一阵凉\n有人递来一件衫\n不必是他最会说\n是他记得你怕冷',jie:'记得你细节的人才是。'},
+    {no:'月老十五签',lvl:'下下',poem:'你把心事说了尽\n他只听了个开头\n不是你不够坦诚\n是他没打算听',jie:'不必再解释第三遍。'},
+    {no:'月老十六签',lvl:'上上',poem:'两个人在人海里\n偏偏同时抬起头\n世上没有那么多巧合\n多半是有人先等过',jie:'有戏，对方也在看。'},
+    {no:'月老十七签',lvl:'中吉',poem:'一处风景两个人\n各说各的都高兴\n合不合适看这条\n话说不完就是合',jie:'聊不完，就是合适。'},
+    {no:'月老十八签',lvl:'中平',poem:'旧照片压在箱底\n翻出来也不必晾\n记得就够了\n不必再去问后来',jie:'回忆可以留，别再联系。'},
+    {no:'月老十九签',lvl:'上吉',poem:'你先把自己过好\n日子过成有光的样子\n该来的人不瞎\n他会自己找上门',jie:'先过好自己。'},
+    {no:'月老二十签',lvl:'中下',poem:'他答得太快太好\n反而让人心里空\n真话从不会那么顺\n慢一点才肯认真',jie:'太顺利的回应要留个心眼。'}
+  ]},
+  guandi: {name:'关帝签·简', list:[
+    {no:'关帝一签',lvl:'上上',poem:'单刀赴会胆气豪\n千军不惧一人高\n心中无怯事自成\n何须问卜问明朝',jie:'胆气够，事就成了一半。'},
+    {no:'关帝二签',lvl:'中上',poem:'过五关斩六将\n一步一步往前闯\n莫问前头还有几\n过了再说下一场',jie:'别算还剩几关，先过眼前这道。'},
+    {no:'关帝三签',lvl:'中平',poem:'屯兵城外待时机\n粮草先要备得齐\n此时不战非怯战\n等的是那一阵风',jie:'此时宜守，先备粮草。'},
+    {no:'关帝四签',lvl:'下下',poem:'大意失却荆州城\n回头已是满江风\n此败非因敌太强\n只因心中少根弦',jie:'输在疏忽，先补漏洞。'},
+    {no:'关帝五签',lvl:'上吉',poem:'桃园一拜结同心\n三人成众力千斤\n单打独斗终有尽\n找对同伴事方成',jie:'需要盟友，别一个人扛。'},
+    {no:'关帝六签',lvl:'中吉',poem:'青龙偃月刀虽利\n也要看准再落刀\n一刀不中收势难\n先看清了再动手',jie:'出手前先看清形势。'},
+    {no:'关帝七签',lvl:'中平',poem:'身在曹营心在汉\n两头顾着两头难\n早晚要选一边站\n拖久了更难收场',jie:'两头都要，早晚得选。'},
+    {no:'关帝八签',lvl:'上上',poem:'败走麦城非末路\n重整旗鼓再出山\n一时输赢不算数\n活得久者笑最后',jie:'输一次不算完。'},
+    {no:'关帝九签',lvl:'中上',poem:'军中无戏言一句\n说了就要担到底\n话出口前先想清\n想清了就别再改',jie:'先想清楚，说了就别改。'},
+    {no:'关帝十签',lvl:'中下',poem:'城墙上箭已射尽\n援兵还在路上行\n此时最忌开城门\n守住就是赢',jie:'守住就是赢。'},
+    {no:'关帝十一签',lvl:'上吉',poem:'千军易得一将难\n你缺的是那个人\n不是本事不够用\n是身边没人接手',jie:'缺的不是能力，是搭子。'},
+    {no:'关帝十二签',lvl:'中吉',poem:'领兵先要领人心\n赏罚分明士自亲\n若只凭着一股气\n气散了人就散',jie:'带人靠规矩，不靠吼。'},
+    {no:'关帝十三签',lvl:'中平',poem:'一路顺风莫轻敌\n最险常在坦途里\n马快时更要看清\n前头有没有沟',jie:'顺的时候最容易翻车。'},
+    {no:'关帝十四签',lvl:'上上',poem:'守得住才攻得出\n沉住气再动干戈\n今日按兵不动者\n明日一鼓可破城',jie:'先稳住，再出手。'},
+    {no:'关帝十五签',lvl:'下下',poem:'孤军深入无退路\n回头已是敌人营\n此局本不该开局\n及早抽身还来得及',jie:'这局别硬打，抽身。'},
+    {no:'关帝十六签',lvl:'中吉',poem:'旧部来投旧主营\n一杯酒罢说从前\n人情这东西最硬\n关键时能挡一刀',jie:'旧关系关键时刻有用。'},
+    {no:'关帝十七签',lvl:'上吉',poem:'磨刀不误砍柴工\n磨得锋利一场空\n今日磨的是本事\n明日砍的是难关',jie:'先把本事磨出来。'},
+    {no:'关帝十八签',lvl:'中平',poem:'两军对垒不轻动\n先看粮草再看人\n算得清楚再开战\n算不清就别硬撑',jie:'算清楚再动。'},
+    {no:'关帝十九签',lvl:'中上',poem:'兵马未动先行文\n话说在前少纷争\n丑话讲在开头上\n后头反而好做兄弟',jie:'先把丑话说前面。'},
+    {no:'关帝二十签',lvl:'上上',poem:'一将功成万骨枯\n不如收兵护无辜\n能进能退方为将\n该收手时就收手',jie:'会退的人，才走得远。'}
+  ]}
+};
+
+/* 六十四卦 */
+const GUA_TABLE = {
+'乾':{'乾':'乾','兑':'履','离':'同人','震':'无妄','巽':'姤','坎':'讼','艮':'遁','坤':'否'},
+'兑':{'乾':'夬','兑':'兑','离':'革','震':'随','巽':'大过','坎':'困','艮':'咸','坤':'萃'},
+'离':{'乾':'大有','兑':'睽','离':'离','震':'噬嗑','巽':'鼎','坎':'未济','艮':'旅','坤':'晋'},
+'震':{'乾':'大壮','兑':'归妹','离':'丰','震':'震','巽':'恒','坎':'解','艮':'小过','坤':'豫'},
+'巽':{'乾':'小畜','兑':'中孚','离':'家人','震':'益','巽':'巽','坎':'涣','艮':'渐','坤':'观'},
+'坎':{'乾':'需','兑':'节','离':'既济','震':'屯','巽':'井','坎':'坎','艮':'蹇','坤':'比'},
+'艮':{'乾':'大畜','兑':'损','离':'贲','震':'颐','巽':'蛊','坎':'蒙','艮':'艮','坤':'剥'},
+'坤':{'乾':'泰','兑':'临','离':'明夷','震':'复','巽':'升','坎':'师','艮':'谦','坤':'坤'}
+};
+﻿const GUA_TEXT = {
+'乾':'刚健有力，是往前推的时候。|但别把劲用死，留三分余地给自己。',
+'坤':'柔顺承载，宜守成。|跟着对的人走，比自己带路省力。',
+'屯':'开头难，乱是正常的。|别急着出成果，先把人和事理顺。',
+'蒙':'不懂就问，先把基础补上。|别装懂，装到后面更贵。',
+'需':'等一等，时候未到。|该备的备齐，等的是那个开关。',
+'讼':'有争，退一步比赢一步划算。|真要走程序，先把证据留好。',
+'师':'需要组织与纪律。|一个人干不成，先定谁说了算。',
+'比':'找对同伴，事情就成一半。|主动去靠近，别等人来找你。',
+'小畜':'小有积累，还不够大动。|先存着，别急着花出去。',
+'履':'小心脚下，按规矩走。|规矩不是束缚，是这阵子的护栏。',
+'泰':'顺，通，可以推进。|但别在顺的时候松手。',
+'否':'堵，先停，别硬顶。|停下来不是输，是等它过去。',
+'同人':'要和别人一起做。|找那个跟你目标一致的人。',
+'大有':'丰收在望，别挥霍。|收进来的先存一半，剩下一半再说。',
+'谦':'低姿态反而得利。|少说两句，多得三分。',
+'豫':'可以准备动了。|先做小规模试一次，再放大。',
+'随':'顺着来，别逞强。|跟对人比做对事重要，这一阵。',
+'蛊':'有旧账要清。|先修旧的，再谈新的。',
+'临':'机会来了，主动一点。|但别一次押上全部。',
+'观':'先看清楚，别急着选边。|多看两周，局面自己会显形。',
+'噬嗑':'有障碍要咬掉，硬碰一次。|该谈的谈，该撕的撕，别拖。',
+'贲':'外表现象，别只看包装。|看人看他没人时怎么做事。',
+'剥':'在剥落，先保住根本。|砍掉次要的，保住能活下去的。',
+'复':'转机初现，别声张。|自己知道就好，别说出去。',
+'无妄':'别乱来，按本分做。|不出错就是这阵子的目标。',
+'大畜':'蓄力期，别急着出手。|学、攒、等，三件事。',
+'颐':'养自己，吃好睡好再说。|身体是这阵子的本钱。',
+'大过':'过载了，减一减。|砍掉一件，比加快速度有用。',
+'坎':'陷进去了，慢慢往边上爬。|别在水里挣扎，先找着力点。',
+'离':'要依附点什么，别孤军。|借力不丢人。',
+'咸':'感情之事有感应。|感觉到了就说，别憋着。',
+'恒':'长久之道，别三天打鱼。|把它变成每天十分钟的事。',
+'遁':'退，退得早比退得晚好。|体面地撤，别撕破脸。',
+'大壮':'有力气，但别用错地方。|力气收着，用在最关键那一下。',
+'晋':'向上走，会有人看见。|该露脸的时候别躲。',
+'明夷':'光被遮了，先藏锋芒。|少说少动，等天亮。',
+'家人':'家里的事优先。|外面的事再大，也没有家里那件大。',
+'睽':'两边不一致，别硬合。|各走各的，也许更好。',
+'蹇':'路难走，绕一下。|直着走不通，就找条小路。',
+'解':'问题在化解，松一口气。|但别因为松了就忘了收尾。',
+'损':'减掉一些才通。|舍掉那个最舍不得的，路就开了。',
+'益':'有进项，接住。|进来之后先还债，再谈扩张。',
+'夬':'决断，一刀切。|拖下去只会更贵。',
+'姤':'偶然遇见了什么，别太当真。|新鲜的东西先观察，别急着投入。',
+'萃':'聚在一起，人到位了。|该开个会把话说开。',
+'升':'往上，一步一步来。|快了会断，慢反而稳。',
+'困':'被卡住了，少说多做。|话越少，越容易出来。',
+'井':'资源在那儿，得自己去打。|位置对了，但要动手。',
+'革':'该变了。|变之前先把退路想好。',
+'鼎':'更新换代，稳中有变。|换人不换方向，或者换方向不换人。',
+'震':'有惊，但无险。|惊过之后，反而清楚。',
+'艮':'停，别动。|这一阵什么都不做，就是最好的做。',
+'渐':'慢慢来，快了就坏。|把节奏放慢一半。',
+'归妹':'名分未定，别急。|先问清对方怎么想。',
+'丰':'正盛，但盛极要防。|趁现在把该收的收回来。',
+'旅':'在外奔波，低调为上。|别得罪当地人。',
+'巽':'以柔入，别硬闯。|顺着毛摸，事就成了。',
+'兑':'说话能成事，也能坏事。|今天少说一句，明天少一个麻烦。',
+'涣':'散开了，先聚拢人心。|先找那两三个核心的人。',
+'节':'有节制才长久。|给自己定个数，别超。',
+'中孚':'真心换真心。|把话说到对方心里去，不是说到自己舒服。',
+'小过':'小处可过，大事别越线。|偷懒可以，原则不行。',
+'既济':'成了，但要守住。|最危险的时候，就是成了之后。',
+'未济':'还差一步，别松劲。|最后这一步，比前面九步都难。'
+};
+
+﻿const TAROT = [
+{n:0,name:'愚者',up:['一张白纸，先出发再说','感情里别急着定义关系','适合试新东西，别签长约'],rev:['想得太简单，或者时机没到','别把冲动当勇气'],adv:'先迈一步，剩下的路上再说。'},
+{n:1,name:'魔术师',up:['手上有资源，缺的是动手','感情里主动一点就成','你能整合别人做不到的东西'],rev:['工具齐全但用错了地方','别耍小聪明'],adv:'把已有的东西用起来，别再找新工具。'},
+{n:2,name:'女祭司',up:['直觉很准，先别说话','对方没说全，你也感觉到了','宜观察，不宜表态'],rev:['心里太吵，听不见自己','别拿猜测当事实'],adv:'安静两天，答案会自己浮上来。'},
+{n:3,name:'女皇',up:['先把自己照顾好，事才顺','温柔比用力有效','适合做积累和滋养的事'],rev:['在硬撑，身体先撑不住','别用付出换认可'],adv:'吃好睡好，是这阵子最要紧的正事。'},
+{n:4,name:'皇帝',up:['立规矩，按流程走','别用控制代替沟通','适合定框架、拍板'],rev:['规矩太死，或者你在硬扛','权威用错会反噬'],adv:'把规则写下来，别靠情绪管人。'},
+{n:5,name:'教皇',up:['找懂行的人问一句','走传统路子更稳','跟着体系走不吃亏'],rev:['别只照别人说的做','旧方法不适用了'],adv:'请教一个比你早走三年的人。'},
+{n:6,name:'恋人',up:['面临选择，选价值不是选人','有心动也有犹豫','合作比单干强'],rev:['两头都想要，最后两头空','选择有代价'],adv:'选那个你愿意承担后果的。'},
+{n:7,name:'战车',up:['冲，但握稳方向','主动推进有效','适合攻坚'],rev:['方向没稳，先停','硬冲会翻车'],adv:'定一个目标，只攻这一个。'},
+{n:8,name:'力量',up:['慢慢来比用力有效','耐心能化解','靠稳住赢'],rev:['没耐心，硬来反弹','先处理情绪'],adv:'把力气省着用，别一次使完。'},
+{n:9,name:'隐者',up:['一个人待一会儿','需要空间','适合做深度的事'],rev:['躲太久了，该出来','别拿独处当逃避'],adv:'关掉通知，留半天给自己。'},
+{n:10,name:'命运之轮',up:['时运在转，接住','有转机','机会来得突然'],rev:['时机没到，别强推','循环会再来一次'],adv:'别在转的时候伸手，等它停。'},
+{n:11,name:'正义',up:['按事实办，别按感情','把话说清','合同与责任要看细'],rev:['有失公平，先理账','别自欺'],adv:'先算清账，再谈情分。'},
+{n:12,name:'倒吊人',up:['停一下，换个角度','等一等更清楚','暂停不是失败'],rev:['吊太久了，该落地','牺牲要有意义'],adv:'主动停三天，比硬撑三个月强。'},
+{n:13,name:'死神',up:['旧的结束，新的才开始','该断的断','转型期'],rev:['不肯结束，拖着更痛','别抢救旧东西'],adv:'给它一个正式的结束。'},
+{n:14,name:'节制',up:['取中，别过头','节奏要对','平衡投入'],rev:['节奏乱了，先调回来','别偏科'],adv:'把量减半，把时间拉长。'},
+{n:15,name:'恶魔',up:['看清你被什么捆着','有依赖','别为钱做违心的事'],rev:['捆你的其实能解开','承认欲望不丢人'],adv:'把你舍不得的东西写下来，看它值不值。'},
+{n:16,name:'塔',up:['塌了是好事，本来就不稳','真相会出来','旧结构要变'],rev:['崩塌已发生，别抢救','痛过之后重建'],adv:'别修了，重建更快。'},
+{n:17,name:'星星',up:['还有光，往那边走','有希望','适合长期投入'],rev:['信心不足，光还在','别放弃太早'],adv:'挑一件能做三年的事，开始做。'},
+{n:18,name:'月亮',up:['现在看不清，别做大决定','有猜疑','信息不全'],rev:['雾在散，还没散干净','再等等'],adv:'这一周只做小事，大事往后推。'},
+{n:19,name:'太阳',up:['行，去吧','坦率最好','适合出头'],rev:['光很足，别浪费','过于乐观要收一收'],adv:'把准备好的拿出来，别藏。'},
+{n:20,name:'审判',up:['回头看一眼再决定','旧事会回来','该复盘'],rev:['装没看见没用','该认的认了'],adv:'把过去一年写一页纸，写清就行。'},
+{n:21,name:'世界',up:['这一轮完成了','到阶段终点','收尾漂亮'],rev:['还差最后一步','别急着宣布完成'],adv:'把最后那一件小事做完。'}
+];
+
+﻿const NUM_MEAN = {
+1:['开创者','你习惯自己先走一步，不喜欢等人。','独立、果断，但容易只顾自己。','感情里你不太会示弱，容易把对方推远。','事业适合自己拿主意，别去当执行位。'],
+2:['协调者','你在意关系，也擅长把两边拉到一起。','敏感、体贴，但容易委屈自己。','感情里你要的是被看见，不是被需要。','事业上适合搭台，不适合抢台。'],
+3:['表达者','你靠说和写活着，闷着会难受。','有灵气，但容易被情绪带跑。','感情里话说得好听，行动要跟上。','事业适合创意、口才、内容。'],
+4:['建造者','你要的是稳，看得见摸得着的东西。','可靠、能扛，但容易死板。','感情里你表达笨，但做得实。','事业适合长期主义，忌频繁跳。'],
+5:['自由者','你受不了被安排，一被框住就想跑。','灵活、敢试，但容易半途而废。','感情里怕承诺，答应前先想清。','事业适合跑动、变化多的活。'],
+6:['照顾者','你总在替别人操心，包括不该你管的。','有担当，但容易累坏自己。','感情里你付出多，得学会要。','事业适合与人相关的工作。'],
+7:['探究者','你要的是真相，不是安慰。','深刻、独立，但容易钻进去出不来。','感情里你需要空间，别找黏人的。','事业适合研究、分析、专业深耕。'],
+8:['掌权者','你对结果敏感，对过程没耐心。','有魄力，但容易用力过猛。','感情里别用命令语气。','事业适合管人、管事、拿结果。'],
+9:['成全者','你总在收尾，替大家把事情了了。','宽厚、有格局，但容易忽略自己。','感情里你容易当那个懂事的人。','事业适合做整合、收尾、对外。'],
+11:['感应者','你的直觉准得吓人，但也容易被它困住。','敏感、有洞察，但需要学会关掉天线。','感情里你想太多，先问再猜。','事业适合需要洞察力的行当。'],
+22:['大建造者','你想做的是能留下来的东西。','格局大，但压力也大。','感情里你容易把关系也当项目做。','事业适合长周期、大工程。']
+};
+
+const DREAMS = [
+['身体','掉牙','心里有件事正在"掉"，可能是面子、也可能是关系。'],
+['身体','流血','耗损感。也可能是你最近太拼了，身体在提。'],
+['身体','受伤','你觉得自己在某个地方被弄伤了，还没好。'],
+['身体','头发掉落','怕失去某样撑门面的东西。'],
+['身体','裸体','你怕被看穿，或者想彻底坦白。'],
+['身体','怀孕','有个想法在心里成形，还没到能说的阶段。'],
+['身体','生病','有件事你一直在拖，拖成了心病。'],
+['身体','照镜子','你在审视自己，而且不太满意。'],
+['情绪','被追','有件事你一直在躲，越躲越近。'],
+['情绪','坠落','最近有失控感，或者怕某件事撑不住。'],
+['情绪','考试','你正被评价，或者怕被评价。'],
+['情绪','迟到','你怕赶不上，或者怕被落下。'],
+['情绪','迷路','你在找一个已经不存在的答案。'],
+['情绪','走不动的路','明知道该停，但不敢停。'],
+['情绪','被推','有股外力在替你做决定。'],
+['情绪','哭','憋着的东西在往外走，醒后会轻一点。'],
+['情绪','生气','有句话你没说出口，梦里替你说了。'],
+['情绪','害羞','你在意某人的看法，比你以为的在意。'],
+['人物','亲人','牵挂。多半是你想他们了，或者有话没说。'],
+['人物','旧同学','有段过去没结完的账。'],
+['人物','前任','不是想复合，是有个问题一直没问。'],
+['人物','陌生人','你心里有个还没认识的部分。'],
+['人物','小孩','新的开始，或者你心里那个没被照顾的自己。'],
+['人物','老师','有人在替你做判断，你不服。'],
+['人物','同事','你在意的是位置，不是人。'],
+['人物','已故的人','一段关系或一个阶段结束了，不是坏事。'],
+['人物','婴儿','一件刚起步的事，脆弱但重要。'],
+['动物','蛇','有让你不安的人或事，也可能是身体在提醒。'],
+['动物','猫','某段关系里有距离感，也可能只是缺安全感。'],
+['动物','狗','忠诚与陪伴的渴望，或者你欠了谁一句交代。'],
+['动物','鱼','机会在水里，得自己下去捞。'],
+['动物','鸟','你想飞，但笼子还在。'],
+['动物','蜘蛛','小事缠身，越理越乱。'],
+['动物','马','你想快，但方向还没定。'],
+['动物','老虎','有股力量你既怕又想用。'],
+['动物','老鼠','有件小事在偷你的心力。'],
+['场景','水','情绪。水清则心定，水浊则心乱。'],
+['场景','洪水','压着的情绪一下子漫出来了。'],
+['场景','雨','压抑后的释放，通常醒来会好一点。'],
+['场景','雪','一切静止，事情在等你回暖。'],
+['场景','火','怒气或者热情，看它烧的是什么。'],
+['场景','海','大的未知。你在边上看着，不敢下。'],
+['场景','山','一个你要爬但还没开始的目标。'],
+['场景','楼梯','一步步往上或往下，看你是累还是轻。'],
+['场景','房子','你自己。房间多少，是你心里的余地。'],
+['场景','门','一个选择。开或不开，都在你。'],
+['场景','桥','过渡期。你在两段人生之间。'],
+['场景','学校','回到一个被评价的地方。'],
+['场景','医院','你觉得自己需要被修一修。'],
+['场景','电梯','情绪上上下下，不受你控制。'],
+['场景','废墟','旧的东西塌了，新的还没盖。'],
+['物品','钱','你在意价值，不一定真的是钱。'],
+['物品','手机没电','你怕失联，或者怕错过什么。'],
+['物品','找不到东西','你怕丢的是自己的一部分。'],
+['物品','钥匙','一个能打开局面的东西，你还没找到。'],
+['物品','血','消耗。也可能是你最近透支了。'],
+['物品','镜子','你不想看见的那个自己。'],
+['物品','食物','你缺的是补给，不是安慰。'],
+['物品','鞋子','路怎么走。鞋不合脚，是路不对。'],
+['物品','衣服','你在意别人怎么看你。'],
+['物品','书','有件事你要去弄懂，不是猜。'],
+['物品','车','你在掌控中，但刹车不一定灵。'],
+['物品','船','慢慢渡过去，急不得。'],
+['事件','开车','你在掌控中，但刹车不一定灵。'],
+['事件','飞行','你想脱开现在的处境，飞得越高越想逃。'],
+['事件','坠落楼梯','一次失手，代价比想的大。'],
+['事件','被关','有个处境你出不去，或者不敢出。'],
+['事件','结婚','一种承诺，不一定是真的婚。'],
+['事件','葬礼','结束。你正在给某样东西收尾。'],
+['事件','吵架','有话没说清，梦里替你吵了。'],
+['事件','笑','有时候笑是防御，梦里笑多半心里紧。'],
+['事件','迷路找厕所','你在找一个能安放自己的地方。'],
+['事件','赶车赶飞机','你怕错过一个机会，或者怕被落下。'],
+['事件','考试作弊','你怕自己不够，怕被看穿。'],
+['事件','被表白','你渴望被选中，不一定是那个人。'],
+['事件','搬家','你在换一个状态，还在适应。'],
+['事件','重修旧物','有件旧事值得再修一次。'],
+['事件','迷路问路','你在找方向，而且愿意开口了。'],
+['事件','被困电梯','卡在不上不下的位置上。'],
+['事件','参加婚礼','你在旁观别人的进度，心里有比较。']
+];
+
+/* 前世身份 */
+const PAST_LIFE = {
+  era:['唐朝','宋朝','明朝','清末','民国','更早的某个朝代','不确定的年代'],
+  role:['书生','卖艺的','裁缝','药铺学徒','跑船的','画师','小吏','戏班子的'],
+  fate:['半生漂泊，最后在一座小城安顿。','一生只做一件事，做到没人比得上。','爱过一个人，没成，但没后悔。','做过一件错事，用后半辈子补。','活得平常，却救过一个重要的人。','把一件手艺传了下去，自己没出名。']
+};
+
+/* 幸运物 */
+const LUCKY_COLORS = [
+  ['雾青','#7fa8a0','适合做决定的一天'],['赭石','#a8674a','适合开口谈事'],['黛蓝','#4a5b7a','适合独处与思考'],
+  ['暖白','#e6dfd0','适合收拾与断舍'],['苔绿','#6d7f52','适合出门走动'],['朱砂','#b4472f','适合争取'],
+  ['烟灰','#8b8783','适合低调行事'],['蜜金','#c9a86a','适合收尾与结账']
+];
+
+/* ================= 三面体 ================= */
+const FACES = [
+  {id:'cn',  name:'中 · 东方', color:'#c9a86a', mods:[
+    ['qian','灵 签'],['jiao','掷 筊'],['gua','六十四卦'],['book','答案之书'],
+    ['huangli','黄 历'],['chenggu','称骨算命'],['shengxiao','生肖运程'],['dream','解 梦']
+  ]},
+  {id:'west', name:'西 · 西洋', color:'#7f9fd6', mods:[
+    ['fortune','今日运势'],['tarot','塔 罗'],['zodiac','星 盘'],['numer','生命灵数'],['dailytarot','每日一牌']
+  ]},
+  {id:'fun', name:'娱 · 轻娱乐', color:'#d98fb0', mods:[
+    ['wheel','命运转盘'],['coin','是或否硬币'],['lucky','幸运数字与色'],['pastlife','前世身份']
+  ]}
+];
+const SOON = [];
+
+const R = {
+  qian: renderQian, jiao: renderJiao, gua: renderGua, book: renderBook,
+  tarot: renderTarot, wheel: renderWheel, coin: renderCoin, numer: renderNumer,
+  lucky: renderLucky, pastlife: renderPastLife, dream: renderDream,
+  dailytarot: renderDailyTarot, zodiac: renderZodiac, fortune: renderFortune, huangli: renderHuangli, profile: renderProfile, settings: renderSettings,
+  chenggu: renderChengGu, shengxiao: renderShengXiao
+};
+
+let faceIdx = 0;
+let rotDeg = 0;                 // 累计角度，可以一直往同一方向转
+
+function buildPrism(){
+  const p = $('#prism');
+  const R3 = Math.round((Math.min(window.innerWidth*0.84, 380)) / (2*Math.sqrt(3)));
+  p.innerHTML = FACES.map((f,i)=>{
+    const ang = i*120;
+    const fc = f.color || '#c9a86a';
+    return `<div class="pface" style="transform:rotateY(${ang}deg) translateZ(${R3}px);--fc:${fc}">
+      <h2 style="color:${fc}">${f.name.split(' · ')[1]||f.name}</h2>
+      <div class="sub">${f.name.split(' · ')[0]}　FACE</div>
+      <div class="rule" style="background:${fc}"></div>
+      <div class="plist">
+        ${f.mods.map(([id,label],k)=>`<button class="pitem" data-mod="${id}">
+          <span class="pi" style="color:${ACCENT[id]||fc};border-color:color-mix(in srgb, ${ACCENT[id]||fc} 34%, transparent);background:color-mix(in srgb, ${ACCENT[id]||fc} 12%, transparent)">${ICONS[id]||ICONS.help}</span><b>${label}</b><span class="t">›</span>
+        </button>`).join('')}
+      </div>
+      <div class="sweep"></div>
+      <div class="peek"><span>${FACES[(i+1)%3].name.split(' · ')[1]}</span></div>
+    </div>`;
+  }).join('');
+  p.querySelectorAll('[data-mod]').forEach(b=>{
+    b.onclick = e=>{ e.stopPropagation(); go(b.dataset.mod); };
+  });
+  applyRot(false);
+}
+
+function applyRot(anim=true){
+  const p = $('#prism');
+  if(!anim) p.style.transition='none';
+  p.style.transform = `rotateY(${rotDeg}deg)`;
+  if(!anim) requestAnimationFrame(()=>{ p.style.transition=''; });
+  faceIdx = ((-Math.round(rotDeg/120)) % 3 + 3) % 3;
+  const lbl = $('#flabel'); if(lbl) lbl.textContent = FACES[faceIdx].name;
+  document.querySelectorAll('#facetabs button').forEach((d,i)=> d.classList.toggle('on', i===faceIdx));
+  if(MUSIC.face !== faceIdx) { if(MUSIC.on) musicStart(faceIdx); }
+  const tabsEl = document.querySelector('.facetabs');
+  if(tabsEl && FACES[faceIdx]) tabsEl.style.setProperty('--fc', FACES[faceIdx].color || '#c9a86a');
+}
+
+/* 下一面：永远是往同一个方向转一格 */
+function nextFace(){ rotDeg -= 120; applyRot(); }
+function prevFace(){ rotDeg += 120; applyRot(); }
+
+/* 直接定位到某一面（初始化用），走最近的方向 */
+function rotateTo(i, anim=true){
+  const target = ((i%3)+3)%3;
+  const cur = ((-Math.round(rotDeg/120)) % 3 + 3) % 3;
+  let delta = (target - cur + 3) % 3;
+  if(delta === 2) delta = -1;          // 走最近的
+  rotDeg -= delta*120;
+  applyRot(anim);
+}
+
+$('#next').onclick = nextFace;
+$('#prev').onclick = prevFace;
+document.querySelectorAll('#facetabs button').forEach(b=>{
+  b.onclick = ()=> rotateTo(+b.dataset.face);
+});
+
+/* 拖拽：先判方向，竖向手势不抢 */
+(function(){
+  const p = $('#prism');
+  let sx=0, sy=0, dragging=false, mode=null, base=0;
+  p.addEventListener('pointerdown', e=>{
+    dragging=true; mode=null; sx=e.clientX; sy=e.clientY; base=rotDeg;
+    p.style.transition='none';
+  });
+  p.addEventListener('pointermove', e=>{
+    if(!dragging) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if(!mode){
+      if(Math.abs(dx) > Math.abs(dy) + 6 && Math.abs(dx) > 10) mode='h';
+      else if(Math.abs(dy) > 10) mode='v';
+      else return;
+      if(mode==='v'){ dragging=false; p.style.transition=''; return; }   // 竖向：放手，让列表自己滚
+    }
+    p.style.transform = `rotateY(${base + dx*0.55}deg)`;
+  });
+  const end = e=>{
+    if(!dragging) return; dragging=false; p.style.transition='';
+    const dx = (e.clientX||sx) - sx;
+    if(Math.abs(dx) > 55){ if(dx<0) nextFace(); else prevFace(); }
+    else applyRot();
+  };
+  p.addEventListener('pointerup', end);
+  p.addEventListener('pointercancel', end);
+  p.addEventListener('pointerleave', e=>{ if(dragging) end(e); });
+})();
+
+/* 初始化参数（截图/调试用） */
+(function(){
+  const q = location.search;
+  const fm = q.match(/face=(\d)/);
+  const mm = q.match(/m=([a-z0-9]+)/);
+  window.__init = ()=>{ if(fm) rotateTo(+fm[1], false); if(mm) go(mm[1]); };
+})();
+
+/* ================= 三段主题音乐（WebAudio 合成，不用外部文件） ================= */
+const MUSIC = {
+  on: LS.get('music', true),
+  ctx: null, master: null, comp: null, delay: null, fb: null, wet: null,
+  timer: null, face: -1, step: 0, drone: null, noise: null
+};
+
+/* ---------- 音频基础 ---------- */
+function musCtx(){
+  if(MUSIC.ctx) return MUSIC.ctx;
+  const c = actx();
+  MUSIC.ctx = c;
+  MUSIC.comp = c.createDynamicsCompressor();
+  MUSIC.comp.threshold.value = -16;
+  MUSIC.comp.knee.value = 18;
+  MUSIC.comp.ratio.value = 8;
+  MUSIC.comp.attack.value = 0.004;
+  MUSIC.comp.release.value = 0.28;
+  MUSIC.master = c.createGain();
+  MUSIC.master.gain.value = 0.0001;
+  MUSIC.delay = c.createDelay(1.5);
+  MUSIC.delay.delayTime.value = 0.38;
+  MUSIC.fb = c.createGain(); MUSIC.fb.gain.value = 0.34;
+  MUSIC.wet = c.createGain(); MUSIC.wet.gain.value = 0.3;
+  MUSIC.delay.connect(MUSIC.fb); MUSIC.fb.connect(MUSIC.delay);
+  MUSIC.delay.connect(MUSIC.wet); MUSIC.wet.connect(MUSIC.master);
+  MUSIC.master.connect(MUSIC.comp); MUSIC.comp.connect(c.destination);
+  // 噪声缓冲（鼓、木鱼、气声）
+  const len = c.sampleRate * 1.2;
+  const buf = c.createBuffer(1, len, c.sampleRate);
+  const d = buf.getChannelData(0);
+  for(let i=0;i<len;i++) d[i] = Math.random()*2-1;
+  MUSIC.noise = buf;
+  return c;
+}
+function env(g, t, a, d, peak, sus, rel){
+  g.gain.cancelScheduledValues(t);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(Math.max(peak,0.0002), t + a);
+  g.gain.exponentialRampToValueAtTime(Math.max(sus,0.0002), t + a + d);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + a + d + rel);
+}
+function voice(o){
+  const c = musCtx(), t = c.currentTime + (o.wait||0);
+  const osc = c.createOscillator(), g = c.createGain(), f = c.createBiquadFilter();
+  osc.type = o.wave || 'sine';
+  osc.frequency.setValueAtTime(o.freq, t);
+  if(o.slideTo) osc.frequency.exponentialRampToValueAtTime(o.slideTo, t + (o.dur||1));
+  if(o.detune) osc.detune.value = o.detune;
+  f.type = o.filterType || 'lowpass';
+  f.frequency.setValueAtTime(o.cutoff || 3000, t);
+  if(o.cutoffTo) f.frequency.exponentialRampToValueAtTime(o.cutoffTo, t + (o.dur||1));
+  f.Q.value = o.q || 0.8;
+  env(g, t, o.a||0.01, o.d||0.1, o.vol||0.2, o.sus||0.0002, o.rel||0.2);
+  osc.connect(f); f.connect(g); g.connect(MUSIC.master);
+  if(o.send){ const s = c.createGain(); s.gain.value = o.send; g.connect(s); s.connect(MUSIC.delay); }
+  if(o.pan !== undefined && c.createStereoPanner){
+    const p = c.createStereoPanner(); p.pan.value = o.pan;
+    g.disconnect(); g.connect(p); p.connect(MUSIC.master);
+    if(o.send){ const s2 = c.createGain(); s2.gain.value = o.send; p.connect(s2); s2.connect(MUSIC.delay); }
+  }
+  osc.start(t); osc.stop(t + (o.dur||1) + (o.rel||0.3) + 0.1);
+}
+function noiseHit(o){
+  const c = musCtx(), t = c.currentTime + (o.wait||0);
+  const s = c.createBufferSource(); s.buffer = MUSIC.noise;
+  const f = c.createBiquadFilter(), g = c.createGain();
+  f.type = o.filterType || 'bandpass';
+  f.frequency.setValueAtTime(o.freq||2000, t);
+  if(o.freqTo) f.frequency.exponentialRampToValueAtTime(o.freqTo, t + (o.dur||0.2));
+  f.Q.value = o.q || 1.2;
+  env(g, t, 0.002, o.dur||0.12, o.vol||0.15, 0.0002, 0.06);
+  s.connect(f); f.connect(g); g.connect(MUSIC.master);
+  if(o.send){ const sg = c.createGain(); sg.gain.value = o.send; g.connect(sg); sg.connect(MUSIC.delay); }
+  s.start(t); s.stop(t + (o.dur||0.2) + 0.1);
+}
+
+/* ---------- 三套完全不同的编曲 ---------- */
+const PENTA = [0,2,4,7,9];
+const MINOR = [0,2,3,5,7,8,10];
+const note = (root, semi, oct=1) => root * Math.pow(2, semi/12) * oct;
+
+const SCENES = {
+  cn: {
+    tempo: 1900, root: 146.83,                        // D3 五声
+    tick(step){
+      const scale = PENTA;
+      // 拨弦：走一条有起伏的旋律
+      const seq = [0,4,2,0, 3,4,2,3, 1,4,3,1, 2,0,2,4];
+      const s = scale[seq[step % seq.length] % scale.length];
+      voice({freq: note(this.root*2, s), wave:'triangle', dur:1.5, vol:0.30,
+        a:0.004, d:0.5, rel:1.1, cutoff:4200, cutoffTo:600, q:1.6, send:0.35, pan:(step%2? -0.25:0.25)});
+      // 低音锣：每四拍
+      if(step % 4 === 0) voice({freq:this.root, wave:'sine', dur:3.2, vol:0.26, a:0.02, d:1.2, rel:2.2, send:0.2});
+      // 木鱼
+      if(step % 2 === 1) noiseHit({freq:1400, freqTo:700, dur:0.06, vol:0.10, q:3, send:0.1});
+      // 偶尔一声高音泛音
+      if(step % 8 === 6) voice({freq: note(this.root*4, scale[4]), wave:'sine', dur:2.0, vol:0.12, a:0.01, d:1.2, rel:1.4, send:0.5});
+    }
+  },
+  west: {
+    tempo: 2400, root: 130.81,                        // C3 自然小调
+    tick(step){
+      const chords = [[0,3,7],[5,8,12],[-4,0,3],[7,10,14]];
+      // 铺底和弦：每八拍换
+      if(step % 8 === 0){
+        const ch = chords[(step/8) % chords.length];
+        ch.forEach((semi,i)=>{
+          voice({freq: note(this.root*2, semi), wave:'sine', dur:6.5, vol:0.10,
+            a:1.2, d:1.5, rel:3.4, cutoff:1800, send:0.45, detune:(i-1)*6, pan:(i-1)*0.3});
+        });
+      }
+      // 钟琴琶音
+      const arp = [0,7,12,15,12,7];
+      const a = arp[step % arp.length];
+      voice({freq: note(this.root*4, a), wave:'sine', dur:2.6, vol:0.16,
+        a:0.006, d:1.0, rel:1.6, send:0.6, pan:(step%2?0.3:-0.3)});
+      // 气声
+      if(step % 8 === 4) noiseHit({freq:5200, freqTo:1800, dur:0.9, vol:0.05, q:0.6, send:0.5});
+    }
+  },
+  fun: {
+    tempo: 780, root: 261.63,                         // C4 明亮五声
+    tick(step){
+      const seq = [0,4,2,7, 4,2,0,2, 4,7,9,7, 4,2,0,4];
+      // 底鼓
+      if(step % 4 === 0) voice({freq:120, slideTo:45, wave:'sine', dur:0.22, vol:0.34, a:0.002, d:0.12, rel:0.1});
+      // 沙锤
+      if(step % 2 === 1) noiseHit({freq:7000, dur:0.06, vol:0.10, q:0.8, send:0.15});
+      // 贝斯
+      if(step % 2 === 0) voice({freq: note(this.root/2, PENTA[(step/2)%5]), wave:'sawtooth', dur:0.42,
+        vol:0.16, a:0.005, d:0.2, rel:0.14, cutoff:500, q:4});
+      // 主旋律
+      const s = PENTA[seq[step % seq.length] % PENTA.length];
+      voice({freq: note(this.root, s), wave:'square', dur:0.34, vol:0.13,
+        a:0.004, d:0.16, rel:0.12, cutoff:2600, cutoffTo:1200, q:2, send:0.18});
+      // 每八拍一个亮铃
+      if(step % 8 === 7) voice({freq: note(this.root*2, 12), wave:'triangle', dur:1.2, vol:0.14, a:0.005, d:0.6, rel:0.8, send:0.5});
+    }
+  }
+};
+
+function musicStop(){
+  if(MUSIC.timer){ clearInterval(MUSIC.timer); MUSIC.timer = null; }
+  if(MUSIC.master && MUSIC.ctx){
+    const t = MUSIC.ctx.currentTime;
+    MUSIC.master.gain.cancelScheduledValues(t);
+    MUSIC.master.gain.setValueAtTime(Math.max(MUSIC.master.gain.value, .0001), t);
+    MUSIC.master.gain.exponentialRampToValueAtTime(.0001, t + 0.7);
+  }
+  if(MUSIC.drone){ try{ MUSIC.drone.stop(t0); }catch(e){} MUSIC.drone = null; }
+}
+function musicStart(idx){
+  try{ return musicStartInner(idx); }catch(e){ console.warn('musicStart', e); }
+}
+function musicStartInner(idx){
+  const f = FACES[idx]; if(!f) return;
+  const scene = SCENES[f.id]; if(!scene) return;
+  if(!MUSIC.on) return;
+  if(MUSIC.face === idx && MUSIC.timer) return;
+  musCtx();
+  musicStop();
+  MUSIC.face = idx; MUSIC.step = 0;
+  const c = MUSIC.ctx, t = c.currentTime;
+  MUSIC.master.gain.cancelScheduledValues(t);
+  MUSIC.master.gain.setValueAtTime(0.0001, t);
+  MUSIC.master.gain.exponentialRampToValueAtTime(0.9, t + 1.4);
+  const tick = ()=>{
+    try{ scene.tick.call(scene, MUSIC.step); }catch(e){}
+    MUSIC.step++;
+  };
+  tick();
+  MUSIC.timer = setInterval(tick, scene.tempo);
+}
+
+function musicToggle(on){
+  MUSIC.on = on; LS.set('music', on);
+  if(!on){ musicStop(); MUSIC.face = -1; }
+  else { musicStart(faceIdx); }
+}
+
+/* ================= 万法归宗 · 一次总断 ================= */
+const FINAL_VERDICT = {
+  high: ['诸事可为一试，宜早不宜迟。','气数在你这边，动手便是。','此刻是窗口期，过了再等一轮。',
+    '方向对，力度也够，去做。','天时地利都松了口，别客气。'],
+  mid: ['可为，但需缓行，急了反伤。','中平之局，守成比进取划算。','有得也有失，取舍看你。',
+    '半吉之象，先做一半，看反应。','不是好局，也不是坏局，看你稳不稳。'],
+  low: ['宜静不宜动，先守。','此局多阻，退比进好。','不是你的局，别硬接。',
+    '眼下是低点，等一轮再看。','处处要小心，能不出手就不出手。']
+};
+const FINAL_AVOID = {
+  high: ['别在顺的时候加码','别把话说满，留一句退路','别一次把资源全押上','别在兴头上答应别人',
+    '别因为这次顺利就改计划','别忘了给帮过你的人回一句','别把功劳全揽了','别急着开第二个战场',
+    '别在饭桌上谈成的事，饭后推翻','别把运气当成本事','别在高兴时签长期的东西','别忽略小问题，它会长大'],
+  mid: ['别两头都想抓','别在犹豫时做决定','别把话说死','别指望一次就成','别在深夜回复重要消息',
+    '别把希望全放在一个人身上','别急着证明自己','别拿现在的事跟别人比','别为省小钱花大钱',
+    '别在情绪上做取舍','别把选择拖到最后一刻','别反复改已经定下的'],
+  low: ['别硬推任何一件卡住的事','别在低点做重大决定','别借钱，也别借人','别签任何长约',
+    '别跟人争一口气','别为面子花一分钱','别在身体累的时候想人生','别指望别人来救场',
+    '别把旧账翻出来','别在这时候换赛道','别赌，一点都不行','别硬撑，扛不住就说']
+};
+
+const FINAL_ADVICE = [
+  '先做那件最不想做但必须做的事。','把话说明白，比猜来猜去强。','给自己留一条退路，再谈进攻。',
+  '这三天别做大决定。','把手上那件收干净，再开新的。','找一个比你早走三年的人问一句。',
+  '钱的事今天不谈，明天再说。','先睡够，再谈人生。','该花的别省，该省的别花。',
+  '把注意力从别人身上收回来。','别在情绪里回消息。','该断的断，该留的留。',
+  '先说清底线，再谈让步。','慢半拍，反而更快。','别赌，但可以试一次。'
+];
+
+function finalSign(lon){ return SIGNS[Math.floor(norm360(lon)/30)]; }
+
+function hourIdxFromTime(tm){
+  const h = parseInt((tm||'12:00').split(':')[0], 10);
+  return Math.floor(((h + 1) % 24) / 2);
+}
+
+function calcAll(){
+  const prof = getProfile();
+  const hasBirth = !!(prof.date && prof.date.length >= 8);
+  const base = hasBirth ? new Date(prof.date + 'T' + (prof.time || '12:00') + ':00') : new Date();
+  const jd = jdFromDate(base);
+  const out = { hasBirth };
+
+  // 灵签
+  const kind = pick(Object.keys(QIAN));
+  const q = pick(QIAN[kind].list);
+  const tp = pick(['事业','姻缘','财运']);
+  out.qian = {kind: QIAN[kind].name, lvl: q.lvl, no: q.no, poem: q.poem.split('\n')[0] + '…',
+    tip: topicPick(q.lvl, tp), topic: tp};
+
+  // 六十四卦
+  const ys = [];
+  for(let i=0;i<6;i++){
+    const nb=[0,1,2].map(()=>rnd(2)).filter(Boolean).length;
+    ys.push({yang:(nb===1||nb===3)?1:0, moving: nb===3||nb===0});
+  }
+  const trig = bits => ({'111':'乾','110':'兑','101':'离','100':'震','011':'巽','010':'坎','001':'艮','000':'坤'})[bits.join('')];
+  const guaOf = list => {
+    const low = trig(list.slice(0,3).map(y=>y.yang)), up = trig(list.slice(3,6).map(y=>y.yang));
+    return {up, low, name:(GUA_TABLE[up]||{})[low]};
+  };
+  const ben = guaOf(ys), hasM = ys.some(y=>y.moving);
+  const bian = hasM ? guaOf(ys.map(y=> y.moving ? {yang:y.yang?0:1} : y)) : null;
+  out.gua = {up:ben.up, low:ben.low, name:ben.name, bian:bian?bian.name:null, text:GUA_TEXT[ben.name]};
+
+  // 塔罗
+  const used=new Set(), cards=[];
+  while(cards.length<3){ const i=rnd(TAROT.length); if(!used.has(i)){ used.add(i); cards.push({...TAROT[i], isRev: rnd(2)===1}); } }
+  out.tarot = cards.map(c=>({name:c.name, isRev:c.isRev, core:(c.isRev?c.rev:c.up)[0]}));
+
+  // 黄历（只依赖今天）
+  const today = new Date();
+  const jdn = (()=>{ let y=today.getFullYear(), m=today.getMonth()+1, dd=today.getDate();
+    if(m<=2){ y-=1; m+=12; } const A=Math.floor(y/100), B=2-A+Math.floor(A/4);
+    return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+dd+B-1524; })();
+  const gzIdx = ((jdn+49)%60+60)%60, dayZi = gzIdx%12;
+  out.huangli = {ganzhi: GAN[gzIdx%10] + ZHI[dayZi], chong: SX[(dayZi+6)%12]};
+
+  // 答案之书
+  out.answer = freshPick(ANSWERS, 'ans', 8);
+
+  if(hasBirth){
+    const sun = sunLon(jd), moon = moonLon(jd), mer = geoLon(jd,'mercury'), ven = geoLon(jd,'venus');
+    out.chart = {sun:finalSign(sun), moon:finalSign(moon), mer:finalSign(mer), ven:finalSign(ven),
+      timeKnown: !!prof.time};
+    const gz = ganzhiYear(base.getFullYear(), base.getMonth()+1, base.getDate());
+    out.gz = gz;
+    out.shengxiao = SX[(((base.getFullYear()-4)%12)+12)%12];
+    const hi = hourIdxFromTime(prof.time);
+    out.timeKnown = !!prof.time;
+    out.chenggu = +(CG_YEAR[gz] + CG_MONTH[base.getMonth()] + CG_DAY[base.getDate()-1] + CG_HOUR[hi]).toFixed(1);
+    const digits = prof.date.replace(/-/g,'').split('').map(Number);
+    const reduce = n => { while(n>9 && n!==11 && n!==22){ n = String(n).split('').reduce((a,b)=>a+ +b,0); } return n; };
+    out.numer = reduce(digits.reduce((a,b)=>a+b,0));
+    out.numMean = NUM_MEAN[out.numer];
+    const s = Math.floor(Math.abs(base.getTime()/86400000));
+    out.lucky = LUCKY_COLORS[s % LUCKY_COLORS.length];
+  } else {
+    const s = Math.floor(Math.abs(today.getTime()/86400000));
+    out.lucky = LUCKY_COLORS[s % LUCKY_COLORS.length];
+  }
+  return out;
+}
+
+function renderFinal(){
+  const d = calcAll();
+
+  $('#stage').classList.add('hide');
+  $('#view').classList.add('on');
+  $('#bar').classList.add('inmod');
+  $('#view').style.setProperty('--gold', '#c9a86a');
+
+  $('#view').innerHTML = `<div class="mod finalpage">
+    <div class="mhead"><h2>万 法 归 宗</h2><p>${d.hasBirth
+      ? '签、卦、塔罗、星盘、生肖、称骨、灵数、黄历，一次算完，汇总成一份总断。'
+      : '未填生日：本次只起不依赖出生日期的几法。'}</p></div>
+    <div class="body">
+      <div id="fnotice"></div>
+      <div id="fcards"></div>
+      <div id="fresult"></div>
+    </div>
+    <div class="act">
+      <div class="hintline" id="fhint">正在起坛…</div>
+      <div class="btnrow">
+        <button class="mainbtn" id="fagain">再 断 一 次</button>
+        <button class="ghostbtn" id="fback">回 三 面 体</button>
+      </div>
+    </div>
+  </div>`;
+  decorate('final'); attachHelp('final');
+
+  const cw = $('#fcards'), hint = $('#fhint'), res = $('#fresult'), no = $('#fnotice');
+
+  // 有生日但缺时辰
+  if(d.hasBirth && !getProfile().time){
+    no.innerHTML = `<div class="fnotice">
+      <div><b>时辰没填</b><p>星盘与称骨按中午 12:00 与子时先算，补上更准。</p></div>
+      <button id="goTime">去 填 时 辰</button>
+    </div>`;
+    $('#goTime').onclick = ()=> go('profile');
+  }
+
+  // 未填生日：给出提示 + 去填
+  if(!d.hasBirth){
+    no.innerHTML = `<div class="fnotice">
+      <div><b>少了生日，这四样算不了</b>
+        <p>星盘、生肖、称骨、生命灵数都要出生日期；星盘和称骨还要时辰。老娘不替你编，宁可不算。</p></div>
+      <button id="goBirth">去 填 生 日</button>
+    </div>`;
+    $('#goBirth').onclick = ()=> go('profile');
+  }
+
+  const steps = [
+    ['签', () => ({t:'灵签 · ' + d.qian.kind, main:d.qian.no + ' · ' + d.qian.lvl,
+      sub:'「' + d.qian.poem + '」', note:'问' + d.qian.topic + '：' + d.qian.tip})],
+    ['卦', () => ({t:'六十四卦', main:d.gua.up + '上 ' + d.gua.low + '下 · ' + d.gua.name + '卦',
+      sub:d.gua.bian ? ('动爻生变，转为' + d.gua.bian + '卦') : '无动爻，本卦直断',
+      note:(d.gua.text||'').split('|').join(' ')})],
+    ['牌', () => ({t:'塔罗 · 过去 / 现在 / 未来', main:d.tarot.map(c=>c.name + (c.isRev?'(逆)':'')).join('　'),
+      sub:d.tarot.map(c=>c.core).join('　'), note:'逆位是力量被卡住，正位是正在发挥。'})],
+    ['历', () => ({t:'黄历 · 今天', main:d.huangli.ganzhi + '日　冲' + d.huangli.chong,
+      sub:'宜忌按建除十二神推', note:'黄历只看今天，与生日无关。'})]
+  ];
+
+  if(d.hasBirth){
+    steps.push(['星', () => ({t:'星盘', main:'太阳' + d.chart.sun + '　月亮' + d.chart.moon,
+      sub:'水星' + d.chart.mer + '　金星' + d.chart.ven,
+      note:'太阳是底色，月亮是私下的你，水星管说话，金星管喜欢。' +
+        (d.chart.timeKnown ? '' : '（未填时辰，按中午 12:00 算）')})]);
+    steps.push(['肖', () => ({t:'生肖 · 称骨', main:'属' + d.shengxiao + '　骨重 ' + d.chenggu + ' 两',
+      sub:'年柱 ' + d.gz + '　时辰按' + (d.timeKnown ? '你所填' : '子时') + '计',
+      note:SX_TEXT[d.shengxiao][0].split('|').join(' ')})]);
+    steps.push(['数', () => ({t:'生命灵数', main:String(d.numer) + ' · ' + (d.numMean ? d.numMean[0] : ''),
+      sub:d.numMean ? d.numMean[1] : '', note:d.numMean ? d.numMean[2] : ''})]);
+  }
+
+  steps.push(['幸', () => ({t:'今日幸运', main:d.lucky[0] + '　数字 ' + ((Math.floor(Math.abs(Date.now()/86400000)) % 9) + 1),
+    sub:d.lucky[2], note:'图个顺心，别当依据。'})]);
+  steps.push(['书', () => ({t:'答案之书', main:d.answer, sub:'—— 就这一句', note:'问得越具体，越有用。'})]);
+
+  // 评分：按参与的法数动态算
+  let score = 0, maxs = 0;
+  const goodLvl = ['上上','上吉'], badLvl = ['中下','下下'];
+  maxs += 3; score += goodLvl.includes(d.qian.lvl) ? 3 : badLvl.includes(d.qian.lvl) ? 0 : 2;
+  const goodGua = ['泰','大有','谦','复','升','益','丰','既济','中孚','同人','临','观'];
+  const badGua = ['否','剥','坎','蹇','困','讼','明夷','旅'];
+  maxs += 3; score += goodGua.includes(d.gua.name) ? 3 : badGua.includes(d.gua.name) ? 0 : 2;
+  maxs += 3; score += d.tarot.filter(c=>!c.isRev).length;
+  if(d.hasBirth){
+    maxs += 2; score += ['狮子座','射手座','白羊座','天秤座','金牛座'].includes(d.chart.sun) ? 2 : 1;
+    maxs += 2; score += d.chenggu >= 4.5 ? 2 : d.chenggu >= 3 ? 1 : 0;
+  }
+  const pct = score / maxs;
+  const band = pct >= 0.72 ? 'high' : pct >= 0.45 ? 'mid' : 'low';
+
+  const run = i => {
+    if(i >= steps.length){
+      hint.textContent = '诸法已毕，总断如下';
+      const verdict = freshPick(FINAL_VERDICT[band], 'verdict'+band, 3);
+      const adv = [];
+      for(let k=0;k<3;k++){ const a = freshPick(FINAL_ADVICE, 'adv', 6); if(!adv.includes(a)) adv.push(a); }
+      res.innerHTML = `<div class="finalcard">
+        <div class="fc-head">
+          <span class="fc-seal">${band==='high'?'吉':band==='mid'?'平':'慎'}</span>
+          <div><b>终 极 报 告</b><span>总评 ${score} / ${maxs} · ${steps.length} 法 · ${band==='high'?'偏吉':band==='mid'?'中平':'宜守'}</span></div>
+        </div>
+        <div class="fc-verdict">${verdict}</div>
+        <div class="fc-sec">这一次，做这三件</div>
+        ${adv.map((x,i)=>`<div class="fc-line"><i>${i+1}</i>${x}</div>`).join('')}
+        <div class="fc-sec">别做</div>
+        <div class="fc-line"><i>✕</i>${freshPick(FINAL_AVOID[band], 'avoid'+band, 6)}</div>
+        <div class="fc-sec">一句话</div>
+        <div class="fc-quote">${d.answer}</div>
+        <div class="fc-foot">${d.hasBirth ? '八法合参' : '未含生日相关四法'} · 娱乐参考，不构成任何建议</div>
+      </div>`;
+      sfx('ok'); fxTag(band==='high'?'大 吉':band==='mid'?'中 平':'宜 守', band==='high'?'gold':'green');
+      return;
+    }
+    const [tag, fn] = steps[i];
+    hint.textContent = '正在起' + tag + '…';
+    const data = fn();
+    const card = document.createElement('div');
+    card.className = 'fcard';
+    card.innerHTML = `<div class="fc-tag">${tag}</div>
+      <div class="fc-body">
+        <div class="fc-t">${data.t}</div>
+        <div class="fc-m">${data.main}</div>
+        ${data.sub ? `<div class="fc-s">${data.sub}</div>` : ''}
+        ${data.note ? `<div class="fc-n">${data.note}</div>` : ''}
+      </div>`;
+    cw.appendChild(card);
+    sfx('paper');
+    setTimeout(()=> run(i+1), 420);
+  };
+
+  $('#fagain').onclick = ()=> renderFinal();
+  $('#fback').onclick = backToFaces;
+  run(0);
+}
+
+/* ================= 路由 ================= */
+function go(id){
+  const f = R[id];
+  if(!f) return toast('这个还没做');
+  $('#stage').classList.add('hide');
+  $('#view').classList.add('on');
+  $('#bar').classList.add('inmod');
+  try { f(); } catch(err){
+    $('#view').innerHTML = `<div class="mod"><div class="mhead"><h2>出错了</h2>
+      <p style="color:#e88">${String(err && err.message || err)}</p></div></div>`;
+    console.error(err);
+  }
+  const v0 = $('#view');
+  if(v0 && ACCENT[id]) v0.style.setProperty('--gold', ACCENT[id]);
+  decorate(id); attachHelp(id);
+  $('#view').scrollTop = 0;
+  history.replaceState(null,'','#'+id);
+}
+function backToFaces(){
+  $('#stage').classList.remove('hide');
+  $('#view').classList.remove('on');
+  $('#bar').classList.remove('inmod');
+  history.replaceState(null,'','#');
+  buildPrism();
+}
+$('#back').onclick = backToFaces;
+
+
+/* ================= 模块：答案之书 ================= */
+function renderBook(){
+  $('#view').innerHTML = `<div class="mod">
+    <div class="mhead"><h2>答案之书</h2><p>心里想着那个问题，长按封面翻开。一次只问一件。</p></div>
+    <div class="body" style="align-items:center;justify-content:center">
+      <div class="bookwrap"><div class="book" id="bk">
+        <div class="cover face2" id="cv">
+          <div class="seal">問</div><div class="r" style="margin-top:16px"></div>
+          <h2>答案之书</h2><div class="r"></div>
+          <div class="en">THE BOOK OF ANSWERS</div>
+        </div>
+        <div class="page2 face2" id="pg"><div class="ans" id="ans"></div><div class="tag" id="tag"></div></div>
+      </div></div>
+    </div>
+    <div class="act">
+      <div class="hintline" id="hint">按住书封 0.6 秒，或点下方按钮翻一页</div>
+      <div class="btnrow">
+        <button class="mainbtn" id="draw">翻 开</button>
+        <button class="ghostbtn" id="daily">今日一签</button>
+      </div>
+    </div>
+  </div>`;
+  const bk=$('#bk'), cv=$('#cv'), hint=$('#hint');
+  let flipped=false, busy=false;
+  const open=()=>{ bk.style.transform='rotateY(-180deg)'; flipped=true; hint.textContent='点书页合上'; };
+  const close=()=>{ bk.style.transform='rotateY(0)'; flipped=false; hint.textContent='长按封面 · 或点下面的按钮'; };
+  const show=(text)=>{ const el=$('#ans'); el.textContent=''; let i=0; clearInterval(el._t);
+    el._t=setInterval(()=>{ el.textContent=text.slice(0,++i); if(i>=text.length) clearInterval(el._t); },44);
+    sfx('paper'); setTimeout(()=>sfx('ok'),240); };
+  const draw=()=>{ if(busy) return; busy=true; const t=ANSWERS[rnd(ANSWERS.length)];
+    if(flipped) close();
+    setTimeout(()=>{ open(); setTimeout(()=>{ show(t); pushRec('book','答案之书',t); busy=false; },620); },120); };
+  let timer=null, fired=false;
+  cv.addEventListener('pointerdown', e=>{ if(busy) return; e.preventDefault(); fired=false;
+    timer=setTimeout(()=>{ fired=true; draw(); },620); });
+  cv.addEventListener('pointerup', ()=>{ if(timer){clearTimeout(timer);timer=null;} if(!fired && !busy) draw(); });
+  $('#pg').addEventListener('click', ()=>{ if(!busy) close(); });
+  $('#draw').onclick = ()=>{ if(flipped){ close(); setTimeout(draw,420); } else draw(); };
+}
+
+/* ================= 掷筊 ================= */
+function renderJiao(){
+  $('#view').innerHTML = `<div class="mod">
+    <div class="mhead"><h2>掷 筊</h2><p>平面朝上为阳，凸面朝上为阴。一平一凸是圣杯（应允），两平是笑杯（未答），两凸是阴杯（不允）。连得三圣杯为准。</p></div>
+    <div class="body"><div class="jiao-stage">
+      <div class="blocks">
+        <div class="block" id="b1"><div class="side flat">平</div><div class="side round">凸</div></div>
+        <div class="block" id="b2"><div class="side flat">平</div><div class="side round">凸</div></div>
+      </div>
+      <div class="sidelabel"><span>片一 <b id="lb1">—</b></span><span>片二 <b id="lb2">—</b></span></div>
+      <div class="result" id="rs"><b id="rt"></b><p id="rd"></p></div>
+      <div class="count" id="ct">还没掷 · 连得三圣杯为准</div>
+    </div></div>
+    <div class="act"><div class="btnrow">
+        <button class="mainbtn" id="th">掷 一 次</button>
+        <button class="ghostbtn" id="rst">重 置</button>
+      </div></div>
+  </div>`;
+  const b1=$('#b1'), b2=$('#b2'), rs=$('#rs'), rt=$('#rt'), rd=$('#rd'), ct=$('#ct');
+  let n=0, holy=0, busy=false;
+  const TXT={
+    '圣杯':['圣杯','一平一凸，应允。所问可行。',['可以动手了，别再来问第二遍。','去办吧，这事不用再犹豫。',
+      '应了。按你想的做，别再改主意。','可以推进，把第一步定个日子。','准了。剩下的靠你自己走。','应了。按你想的做，别再改主意。','准了。剩下的靠你自己走。','可以办，别再找人问第三遍。','许了。今天动手，别拖到明天。','成。把第一步定在今天。','今天就去办，别再挑日子。','应了。办砸了也不用回头问。','准。这一步你走对了。','可以，但记得留个后手。','神准也架不住你拖。','答应了就赶紧动，三天内。','去谈吧，对方会让。','这事的门是开的。','行。别再问第二次。','同意的意思，不是"再想想"。']],
+    '笑杯':['笑杯','两片皆平，未置可否。',['把问题问得更具体一点，再掷一次。','你自己心里其实有答案，别绕。',
+      '问得太笼统了，神明不接。','换个说法，先说清"要什么"。','这事不值一问，你自己决定。','你自己心里其实有答案，别绕。','问得太笼统，神明不接。','换个说法，先说清"要什么"。','这事不值一问，你自己决定。','笑杯不是拒绝，是嫌你问得糙。','你问得太虚，神明嫌麻烦。','先想清楚要什么，再来。','这事你自己说了算。','笑杯是说：你心里有数。','问得再细一点。','这一问不值得答。','换个问法，答案就变。','你在犹豫，不是不知道。','先定一个方向，再问。','这问题像在讨价还价。']],
+    '阴杯':['阴杯','两片皆凸，暂不允。',['先停下来，过几天换个问法。','这条路现在不通，别硬走。',
+      '不是不给你，是时候没到。','再问三遍也是一样的答案。','先把手上的事收干净再说。','这条路现在不通，别硬走。','不是不给你，是时候没到。','再问三遍也是一样的答案。','先把手上的事收干净再说。','此路暂闭，换个日子。','不是不允，是早了。','这条路今天不通。','停手，别硬来。','换个方向问一次。','此事的答案在别处。','先把前面的了结。','现在做，会反着来。','缓三天再问。','你这问法，问十次都一样。','收手，别追。']],
+    '立杯':['立杯','筊片立住，极少见。民间视为极特别的回应。',['今天别再问了，改日再说。',
+      '这事有点玄，先放一放。','问问身边老人，或换个日子再起。','别追问，它不想答。','这事有点玄，先放一放。','问问身边老人，或换个日子再起。','别追问，它不想答。','今天不宜再问，收手。','罕见之象，记下来，过阵子再看。','罕见。记下来，别再问。','今天到此为止。','此象不宜多言。','换个日子，换个人问。','先放着，过阵再看。','立杯是提醒，不是答案。','别追问。','今天不宜再起筊。','这个答案有点重，慎重。','问下一件事吧。']]};
+  function throwOnce(){
+    if(busy) return; busy=true;
+    const a=rnd(2), b=rnd(2), stand=rnd(1000)===0;
+    const name = stand?'立杯':(a!==b?'圣杯':(a===0&&b===0?'笑杯':'阴杯'));
+    n++; if(name==='圣杯') holy++; else holy=0;
+    rt.textContent=''; rd.textContent=''; rs.classList.remove('on'); sfx('throw');
+    $('#lb1').textContent='—'; $('#lb2').textContent='—';
+    b1.className='block throw'; b2.className='block throw'; b2.style.animationDelay='.07s';
+    setTimeout(()=>{
+      b1.className='block '+(stand?'':(a?'down':'up')); b2.className='block '+(stand?'':(b?'down':'up'));
+      $('#lb1').textContent = stand?'立':(a?'凸·阴':'平·阳');
+      $('#lb2').textContent = stand?'立':(b?'凸·阴':'平·阳');
+      if(stand){ b1.style.transform='rotateZ(92deg)'; b2.style.transform='rotateZ(92deg)'; }
+      setTimeout(()=>{
+        rt.textContent=TXT[name][0];
+        rd.textContent=TXT[name][1] + ' ' + freshPick(TXT[name][2], 'jiao'+name, 5);
+        rs.classList.add('on'); sfx('ok');
+        ct.textContent = holy>=3 ? '第 '+n+' 次 · 连得三圣杯，可问下一件' : '第 '+n+' 次 · 连续圣杯 '+holy+' 次';
+        pushRec('jiao','掷筊',TXT[name][0]);
+        if(name==='圣杯') fxTag('圣 杯','green');
+        busy=false;
+      },260);
+    },860);
+  }
+  $('#th').onclick=throwOnce; b1.onclick=throwOnce; b2.onclick=throwOnce;
+  $('#rst').onclick=()=>{ n=0; holy=0; ct.textContent='还没掷 · 连得三圣杯为准'; rs.classList.remove('on');
+    rt.textContent=''; rd.textContent=''; b1.className='block'; b2.className='block';
+    b1.style.transform=''; b2.style.transform=''; $('#lb1').textContent='—'; $('#lb2').textContent='—'; };
+}
+
+﻿/* ================= 灵签：主题解读库 ================= */
+const TIP = {
+ 事业: {
+    good: ['这事能成，按签意往前走，别中途换方向。','时机站在你这边，现在开口比晚一个月有用。',
+      '有人会帮你，但得你先说一句。','该拍的板现在拍，拖到下周就变了。',
+      '这条线是通的，缺的只是你把方案写下来。','往前走，别回头看那些反对声。',
+      '能力够了，接下来比的是谁先动手。','这一步迈出去，后面会自己接上。','这条路上有人让道，别客气。','你比对手多准备了两周，这周见效。','开口要，比等别人给快。','先做出来，再谈条件。','会有一个电话把节奏推快。','关键不在能力，在谁先表态。','现在的犹豫，成本比试错高。','做成了也别声张，让它自己传。','这件事推得动，只要你别再问一遍。','会有人替你把话说圆。','今天谈的条件比下周好。','你的方案能过，别自己先改。','把成果摆出来，别人会服。','适合开口要人、要钱、要时间。','进度会超预期，注意别骄傲。','有个机会只在这周有效。','你比对方更懂这行，敢说。','先把最难的一段讲清楚。','会有一个「没想到」的帮忙。','把该给的功劳给别人。','今天适合定调，别定细节。','做成之后，记得留个记录。','推一周不如今天推一小时。','行，往前走，别回头解释。'],
+    mid: ['能成，但要熬。现在动不如先备齐。','差一口气，先把手上那件收干净。',
+      '会有人挑刺，别接，笑着推回去。','进度会慢，但不会黄。',
+      '把预期降一档，反而容易过。','先做小规模试一次，别一次押全部。',
+      '别在会上争，私下聊更容易过。','方向没错，节奏要慢一半。','不缺方向，缺一个截止日期。','会有人拖后腿，绕开他。','先解决最丑的那个环节。','今天听到的反对意见，有一半是对的。','别把标准定太高，先交出能用的。','中间会有一次返工，留出时间。','把大目标拆成三件小事。','速度取决于你敢不敢先做不讨好的那部分。','能做，但要分两次。','先解决流程，再谈结果。','对方在等一个明确的答复。','今天的会议别开成吐槽会。','把不重要的活儿推掉。','会有一个环节卡住，提前想好绕法。','别一个人扛，找个搭子。','进度会慢，慢得刚好。','把话说短，别人更好接。','今天适合补文档。','会有人问细节，答得上来就行。','别在会上提新想法。','先按原计划走，别临时改。','把时间留一成给意外。','今天适合清理历史遗留。','稳，别抢快。'],
+    bad: ['此路暂阻，先停一停，别硬推。','现在不是动的时候，动了要返工。',
+      '这事要绕，直着走不通。','先把退路留好，再谈进攻。',
+      '有人不想让你成，先看清是谁。','换个方向，别在这条道上耗。',
+      '现在出力，八成都白费。','先缓两周，局面自己会松。','这阵子做多错多，做少做对。','有人等着看你出错，别给他机会。','这个方向已经堵死，换条路。','别签任何长期的承诺。','先保住现在的位置。','现在争，争不到还结怨。','把精力收回来，只做本职。','停一停，等风向变。','今天不要说重话。','别在会上表态。','有人会记下你的失误。','这一步走错，要退三步。','先停，别硬推。','把风险写下来，你就知道该不该做。','今天不做决定，明天再看。','会有一件事让你白忙。','别接新活，先收尾。','今天适合请假。','这笔投入短期没回报。','有人在等你出错，别给机会。','换方向吧，这条路堵了。','先保住饭碗，再谈抱负。','今天适合示弱。','扛不住就说扛不住。']
+  },
+ 姻缘: {
+    good: ['有戏。别试探太久，对方也在等你开口。','这次是真的，不是你先热后冷那种。',
+      '对方比你主动一点，接住就行。','往前一步，最多被笑一句，不会更糟。',
+      '关系会往前走一格，条件是你说真话。','有缘，而且是你想要的那种缘。',
+      '别装，你装的样子对方看得见。','该定的事可以定了。','对方今天心情好，说话容易进。','有一句话你一直没说，现在可以说。','关系会有一个明确的节点。','别用玩笑试探真心。','这次不用你猜，对方会明说。','适合一起做件具体的小事。','你退一步，对方会进一步。','该给的回应，给足。','今天你说的话，对方会记很久。','适合把关系说清，不是定死。','对方在等你给一个信号。','做件小事比送礼物有用。','今天不适合试探，适合直说。','有一句话该说了。','关系会往前走一步。','别装淡定，你装不好。','对方其实很在意你的反应。','今天适合一起做决定。','可以问那个你不敢问的问题。','回应得快一点，别拖。','今天的好感是真的。','别用力过猛，也别太收。','适合把误会解掉。','这一步迈出去，会有回应。'],
+    mid: ['还差一点火候，先别急着定性。','有来有往，但还没到能说破的时候。',
+      '对方在观望，你在猜，先把话说清。','慢一点没关系，别一次给太多。',
+      '中间隔着点什么，找到它再谈别的。','这阵子适合相处，不适合摊牌。',
+      '会有一句话让你心里定下来，等它。','别用试探换安全感。','有感觉，但还不到能承诺的地步。','别把对方的客气当喜欢。','今天适合相处，不适合追问。','你们节奏不一样，先对齐。','有话直说，比暗示有用。','会有一件小事让你看清对方。','别急着要答案，也别一直吊着。','保持联系，别断。','今天适合吃饭，不适合谈心。','别把节奏推快。','对方在观察你，不是拒绝你。','保持现状，别轻易表态。','今天说多了会错。','别用冷淡换关注。','把期待降下来，会舒服。','关系处于再看看的阶段。','今天可以退半步。','别急着定义关系。','有一句话留着以后说。','今天适合听对方讲。','你们缺一次好好的聊天。','别在深夜发消息。','今天的相处比结果重要。','慢，是今天的策略。'],
+    bad: ['眼下不成，不是你不好，是时候不对。','你热他不热，先收一收。',
+      '这人有别的心思，别自欺。','现在开口，多半是拒绝。',
+      '旧账没清，新的人进不来。','这段关系在耗你，早点认清。',
+      '别追，追了只会更难堪。','放下比坚持更像你。','这段关系里你一直在付出，停一下。','对方心里有别人，你看得出来。','今天说什么都容易吵，别开口。','别去翻对方的手机。','有些关系靠忍是忍不长的。','该放的放，别拖到更难堪。','别为了不孤单，将就一个人。','这段关系的答案是"不"。','今天说什么都容易错。','别在情绪里要答案。','对方今天心不在这儿。','不要用分手威胁任何人。','这条消息别发。','今天适合不见面。','别翻旧账。','有人会提到一个你不想听的名字。','别追问，追问会更远。','今天适合自己待着。','这段关系已经给了你答案。','舍不得的是习惯，不是人。','别为了赢一次吵架，输掉半年。','今天不适合谈未来。','把话咽下去，明天咽下去更容易。','放手不是认输，是止损。']
+  },
+  财运: {
+    good: ['有进项，但别贪多，稳着收。','该收的钱今天问一句，容易成。',
+      '会有一笔意料外的进账。','花出去的那笔，值。',
+      '这阵子适合谈价，你有底气。','把账理一遍，能找出多余支出。',
+      '进的多出的少，存得住。','有机会，但要你先开口。','有一笔拖了很久的钱会到账。','今天谈价，你能拿到更好的条件。','适合把闲钱放进稳的地方。','会有人给你一个赚钱的信息，先核实。','别贪第二笔，第一笔收好。','花在工具上的钱会赚回来。','账目清一清，能发现漏掉的收入。','今天适合要回欠款。','今天谈钱，对方会让步。','有一笔款在路上。','适合把账收回来。','今天买的东西能用很久。','花在健康上的钱别省。','有人会给你一个靠谱的渠道。','适合把存的那部分固定下来。','今天签的字，不亏。','别贪多，收一单就够。','今天适合提价。','会有一个小的意外收入。','把钱花在能增值的地方。','今天适合谈分期。','账清了，心就清了。','别急着投下一笔。','稳赚是没有的，稳收有。'],
+    mid: ['进出差不多，守住比赚到重要。','别急着投，先看清条款。',
+      '会有小破财，不影响大局。','该花的别省，不该花的别冲动。',
+      '这阵子适合把旧账清了。','不亏就是赚，别眼红别人。',
+      '钱的事缓一缓，等你更清醒。','有人会向你借钱，想好再答。','别指望意外之财，按计划走。','这笔钱可以花，但要记账。','把信用卡账单看一眼，别拖。','今天不适宜大额消费。','会有小额支出，不影响。','投资先做功课，别听人说。','收支平衡，稳。','能省就省，别嫌少。','今天适合记账，不适合花钱。','有笔小支出躲不掉。','别被「最后一天」骗。','钱的事，今天问清楚再答。','适合理一遍订阅。','别为了优惠买不需要的。','今天适合把预算写下来。','这周收支差不多。','有一笔钱可以缓一缓。','别借钱给同事。','今天只做功课。','把该退的退了。','存钱这事，今天开始不晚。','别把钱投在听不懂的东西上。','今天适合谈账期。','稳着来，不亏就是赚。'],
+    bad: ['别出手，先守住手上的。','这阵子投资必亏，看戏就好。',
+      '容易冲动下单，放购物车过夜。','别借钱，也别借人。',
+      '有笔支出躲不掉，提前留出来。','别信稳赚的说法。',
+      '现金流会紧，先把非必要的砍了。','这笔钱出去，八成回不来。','今天容易被"限时优惠"骗。','有人会找你借钱，八成回不来。','别加杠杆，一点都不行。','会有一笔必须花的钱，提前留。','别买不懂的东西。','这几天现金流紧，别铺张。','把自动续费关掉，能省一笔。','钱的事今天别做决定。','今天绝对不要借钱。','别碰任何「高回报」。','会有一笔意外开销，提前留。','别在直播间下单。','今天不适合谈钱。','有人会给你画饼，别接。','把卡额度调低一点。','这笔钱出去，回不来。','别为了面子买单。','今天适合查账，不适合花钱。','别替人担保。','自动续费今天关掉。','别买「限量」，限量是话术。','今天适合把钱转进定期。','别信「稳赚不赔」。','先活下来，再谈赚。']
+  }
+};
+
+function topicPick(lvl, topic){
+  const good = ['上上','上吉','中上'], bad = ['中下','下下'];
+  const tier = good.includes(lvl) ? 'good' : bad.includes(lvl) ? 'bad' : 'mid';
+  const pool = TIP[topic] && TIP[topic][tier];
+  return pool ? freshPick(pool, 'tip'+topic, 10) : '';
+}
+
+/* ================= 灵签 ================= */
+function renderQian(){
+  let kind='guanyin', topic='事业';
+  $('#view').innerHTML = `<div class="mod">
+    <div class="mhead"><h2>灵 签</h2><p>先选签种，再掷筊问「可否求签」，得圣杯才摇签。</p></div>
+    <div class="row" style="margin:6px 0 6px">
+      ${Object.keys(QIAN).map((k,i)=>`<button class="pillbtn ${i===0?'on':''}" data-kind="${k}">${QIAN[k].name}</button>`).join('')}
+    </div>
+    <div class="row" style="margin:0 0 8px">
+      ${['事业','姻缘','财运'].map((x,i)=>`<button class="pillbtn ${i===0?'on':''}" data-topic="${x}">问${x}</button>`).join('')}
+    </div>
+    <div class="body"><div class="tube">
+      <div class="steps"><span class="on">① 问筊</span><i></i><span>② 摇签</span><i></i><span>③ 解签</span></div>
+      <div class="tube-body" id="tb">
+        <div class="stick" style="left:18%;height:88px;transform:rotate(-7deg)"></div>
+        <div class="stick" style="left:30%;height:104px;transform:rotate(-3deg)"></div>
+        <div class="stick" style="left:43%;height:114px"></div>
+        <div class="stick" style="left:56%;height:100px;transform:rotate(3deg)"></div>
+        <div class="stick" style="left:68%;height:90px;transform:rotate(7deg)"></div>
+        <div class="stick" id="sk" style="left:calc(50% - 4px);height:120px;z-index:3"></div>
+      </div>
+      <div id="slipwrap" style="width:100%;display:flex;justify-content:center"></div>
+    </div></div>
+    <div class="act"><div class="hintline" id="qhint">心念「可否求签」，点按钮掷筊</div>
+      <div class="btnrow">
+        <button class="mainbtn" id="qbtn">掷 筊 问 筮</button>
+        <button class="ghostbtn" id="qreset">重新来</button>
+      </div></div>
+  </div>`;
+  const tb=$('#tb'), sk=$('#sk'), wrap=$('#slipwrap'), hint=$('#qhint'), btn=$('#qbtn');
+  const steps=[...document.querySelectorAll('.steps span')];
+  let stage=0, busy=false;
+  const setStep=i=>steps.forEach((s,k)=>s.classList.toggle('on',k<=i));
+  document.querySelectorAll('[data-topic]').forEach(b=>{
+    b.onclick=()=>{ document.querySelectorAll('[data-topic]').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on'); topic=b.dataset.topic; if(stage===2) reset(); };
+  });
+  document.querySelectorAll('[data-kind]').forEach(b=>{
+    b.onclick=()=>{ document.querySelectorAll('[data-kind]').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on'); kind=b.dataset.kind; reset(); };
+  });
+  function ask(){
+    if(busy) return; busy=true; sfx('throw'); tb.classList.add('shake');
+    setTimeout(()=>{ tb.classList.remove('shake');
+      const a=rnd(2), b=rnd(2), ok=a!==b;
+      if(ok){ stage=1; setStep(1); btn.textContent='摇 签'; hint.textContent='圣杯 · 可求签'; sfx('ok'); }
+      else { hint.textContent='未得圣杯，再问一次'; sfx('no'); }
+      busy=false; },680);
+  }
+  function drawSlip(){
+    if(busy) return; busy=true; sfx('paper'); wrap.innerHTML=''; tb.classList.add('shake');
+    const q = pick(QIAN[kind].list);
+    sk.style.transform='translateY(-88px) rotate('+(rnd(20)-10)+'deg)';
+    setTimeout(()=>{ tb.classList.remove('shake'); stage=2; setStep(2);
+      const serial = 'NO.' + String(rnd(9000)+1000) + ' · ' + QIAN[kind].name.slice(0,2);
+      wrap.innerHTML = `<div class="ticket">
+        <div class="tk-band"><b>${q.lvl}</b><span>${QIAN[kind].name}</span><i>问${topic}</i></div>
+        <div class="tk-body">
+          <div class="tk-wm">籤</div>
+          <div class="tk-no">${q.no}</div>
+          <div class="tk-poem">${q.poem}</div>
+          <div class="tk-jie">${q.jie}</div>
+          <div class="tk-topic">问${topic}：${topicPick(q.lvl, topic)}</div>
+        </div>
+        <div class="tk-foot"><div class="tk-serial">${serial}<br>玄学阁 · 阅后即焚</div><div class="tk-bar"></div></div>
+      </div>`;
+      hint.textContent='签已出 · 可重新求签'; btn.textContent='重 新 求 签';
+      sfx('ok'); pushRec('qian',QIAN[kind].name,q.no+' · '+q.lvl);
+      if(['上上','上吉'].includes(q.lvl)) fxTag(q.lvl === '上上' ? '大 吉' : '上 吉', 'gold');
+      busy=false; },760);
+    setTimeout(()=>{ sk.style.transform=''; },1300);
+  }
+  function reset(){ stage=0; setStep(0); wrap.innerHTML=''; hint.textContent='心念「可否求签」，点按钮掷筊';
+    btn.textContent='掷 筊 问 筮'; }
+  btn.onclick=()=>{ if(stage===2) reset(); else if(stage===0) ask(); else drawSlip(); };
+  tb.onclick=()=>{ if(stage===0) ask(); else if(stage===1) drawSlip(); };
+  $('#qreset').onclick=reset;
+}
+
+/* ================= 六十四卦 ================= */
+function renderGua(){
+  $('#view').innerHTML = `<div class="mod">
+    <div class="mhead"><h2>六十四卦</h2><p>三枚铜钱掷六次，自下而上成卦。一背少阳、二背少阴、三背老阳、无背老阴；老阳老阴是动爻，会变出第二卦。</p></div>
+    <div class="body"><div class="gua">
+      <div class="lines" id="lines">${[0,1,2,3,4,5].map(i=>`<div class="line" id="ln${i}"><i></i><i></i></div>`).join('')}</div>
+      <div class="coins"><div class="coin" id="c1"></div><div class="coin" id="c2"></div><div class="coin" id="c3"></div></div>
+      <div class="gua-name"><b id="gname">　</b><p id="gtext"></p></div>
+      <div class="count" id="gc">第 0 / 6 爻</div>
+    </div></div>
+    <div class="act"><div class="btnrow">
+        <button class="mainbtn" id="toss">摇 第 一 爻</button>
+        <button class="ghostbtn" id="reset">重新起卦</button>
+      </div></div>
+  </div>`;
+  const coins=[$('#c1'),$('#c2'),$('#c3')], gc=$('#gc');
+  let idx=0, busy=false, yao=[], done=false;
+  const TRI = {'乾':'☰','兑':'☱','离':'☲','震':'☳','巽':'☴','坎':'☵','艮':'☶','坤':'☷'};
+  const trigOf = bits => ({'111':'乾','110':'兑','101':'离','100':'震','011':'巽','010':'坎','001':'艮','000':'坤'})[bits.join('')] || '乾';
+  function guaOf(list){
+    const lower=list.slice(0,3).map(y=>y.yang), upper=list.slice(3,6).map(y=>y.yang);
+    const up=trigOf(upper), low=trigOf(lower);
+    return {up, low, name:(GUA_TABLE[up]||{})[low]||'乾'};
+  }
+  function tossOnce(){
+    if(busy||done) return; busy=true; sfx('coin');
+    coins.forEach((c,i)=>{ c.classList.remove('flip'); setTimeout(()=>c.classList.add('flip'), i*70); });
+    setTimeout(()=>{
+      const nb=[0,1,2].map(()=>rnd(2)).filter(Boolean).length;
+      let yang, moving, label;
+      if(nb===3){ yang=1; moving=true; label='老阳'; }
+      else if(nb===2){ yang=0; moving=false; label='少阴'; }
+      else if(nb===1){ yang=1; moving=false; label='少阳'; }
+      else { yang=0; moving=true; label='老阴'; }
+      yao.push({yang,moving});
+      const line=$('#ln'+idx); line.classList.add('on'); line.classList.toggle('yin', yang===0);
+      if(moving){
+  line.style.filter='drop-shadow(0 0 7px var(--gold))';
+  line.style.animation='movingPulse 1.6s ease-in-out infinite';
+}
+      idx++; gc.textContent='第 '+idx+' / 6 爻 · '+label;
+      if(idx<6){ $('#toss').textContent='摇 第 '+['一','二','三','四','五','六'][idx]+' 爻'; busy=false; }
+      else finish();
+    },680);
+  }
+  function finish(){
+    done=true;
+    const ben=guaOf(yao), hasM=yao.some(y=>y.moving);
+    const bian = hasM ? guaOf(yao.map(y=> y.moving?{yang:y.yang?0:1,moving:false}:y)) : null;
+    let head = `${TRI[ben.up]}${ben.up}上 ${TRI[ben.low]}${ben.low}下 · ${ben.name}卦`;
+    if(bian) head += `　→　${TRI[bian.up]}${bian.up}上 ${TRI[bian.low]}${bian.low}下 变${bian.name}卦`;
+    $('#gname').textContent=head;
+    const sp = s => (s||'').split('|');
+    const [b1,b2] = sp(GUA_TEXT[ben.name]);
+    let text = (b1||'') + (b2 ? ' ' + b2 : '');
+    if(bian){
+      const mv=yao.map((y,i)=> y.moving?['初','二','三','四','五','上'][i]+'爻':null).filter(Boolean);
+      const [v1,v2] = sp(GUA_TEXT[bian.name]);
+      text += '\n\n动爻在'+mv.join('、')+'，走到'+bian.name+'卦：'+(v1||'')+' '+(v2||'');
+    }
+    const gt = $('#gtext');
+    gt.textContent=text; gt.style.whiteSpace='pre-line'; $('#toss').textContent='已 成 卦'; $('#toss').disabled=true;
+    sfx('ok'); pushRec('gua','六十四卦', ben.name+'卦'+(bian?(' 变'+bian.name+'卦'):'')); busy=false;
+  }
+  $('#toss').onclick=tossOnce; coins.forEach(c=>c.onclick=tossOnce);
+  $('#reset').onclick=()=>{ idx=0; yao=[]; busy=false; done=false;
+    [0,1,2,3,4,5].forEach(i=>{ const l=$('#ln'+i); l.classList.remove('on','yin'); l.style.filter=''; });
+    gc.textContent='第 0 / 6 爻'; $('#gname').textContent='　'; $('#gtext').textContent='';
+    $('#toss').disabled=false; $('#toss').textContent='摇 第 一 爻'; };
+}
+
+/* ================= 塔罗 ================= */
+function renderTarot(single=false){
+  const POS = single ? ['今日'] : ['过去','现在','未来'];
+  const n = single ? 1 : 3;
+  const todayKey = (()=>{ const d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); })();
+  const savedDaily = single ? LS.get('dailytarot', {}) : null;
+  const locked = !!(single && savedDaily && savedDaily.date === todayKey);
+
+  $('#view').innerHTML = `<div class="mod">
+    <div class="mhead"><h2>${single?'每日一牌':'塔 罗'}</h2>
+      <p>${single?'每天一张，当天只看这一张，明天再来。':'三张牌对应过去、现在、未来。牌有正逆位，逆位表示这股力量被卡住或者反着来。'}</p></div>
+    <div class="body"><div class="tarot">
+      <div class="deck" id="deck">${POS.map((p,i)=>`<div class="tcard" data-i="${i}"><span class="num">${p}</span></div>`).join('')}</div>
+      <div id="treadwrap" style="width:100%;display:flex;flex-direction:column;align-items:center"></div>
+    </div></div>
+    <div class="act"><button class="mainbtn" id="tall">${locked?'今 天 已 抽 过':'洗 牌 抽 三 张'}</button></div>
+  </div>`;
+
+  const deck=$('#deck'), wrap=$('#treadwrap'), btn=$('#tall');
+  let busy=false, drawn=false;
+
+  function showCards(picked){
+    wrap.innerHTML = picked.map((t,i)=>{
+      const isEmpty = !t.up;
+      const lines = t.isRev ? t.rev : t.up;
+      const labels = t.isRev ? ['核心','提醒'] : ['核心','感情','事业'];
+      return `<div class="tread">
+        <div class="pos">${POS[i]}　${t.isRev?'逆位':'正位'}</div>
+        <h4>${t.n}. ${t.name}</h4>
+        ${lines.map((x,k)=>`<p style="margin-top:3px"><b style="opacity:.5">${labels[k]||''}</b>　${x}</p>`).join('')}
+        <p style="margin-top:6px;opacity:.72">${t.isRev?'逆位：这股力量被卡住，先解开再谈推进。':'建议：'+t.adv}</p>
+      </div>`; }).join('');
+    deck.querySelectorAll('.tcard').forEach((c,i)=>{
+      c.style.transform=''; c.classList.add('picked','done');
+      c.innerHTML=`<span style="font-size:20px">${picked[i].isRev?'⤓':'✧'}</span>
+        <span class="num">${POS[i]}${picked[i].isRev?' 逆':''}</span>`;
+    });
+  }
+
+  // 每日一牌：今天已经抽过就直接展示
+  if(locked){ showCards([savedDaily.card]); drawn=true; }
+
+  function pickAll(){
+    if(busy) return; busy=true; wrap.innerHTML='';
+    const picked=[], used=new Set();
+    while(picked.length<n){ const i=rnd(TAROT.length); if(!used.has(i)){ used.add(i); picked.push({...TAROT[i], isRev: rnd(2)===1}); } }
+    deck.querySelectorAll('.tcard').forEach((c,i)=>{ c.classList.remove('done','picked');
+      c.innerHTML=`<span class="num">${POS[i]}</span>`; c.style.transform='translateY(-5px) rotate('+(rnd(12)-6)+'deg)'; });
+    sfx('paper');
+    setTimeout(()=>{
+      showCards(picked);
+      setTimeout(()=>{
+        sfx('ok');
+        pushRec('tarot', single?'每日一牌':'塔罗', picked.map(p=>p.name+(p.isRev?'(逆)':'')).join(' / '));
+        if(single){ LS.set('dailytarot', {date: todayKey, card: picked[0]}); }
+        drawn=true; busy=false;
+        btn.textContent = single ? '明 天 再 抽' : '再 抽 一 次';
+        btn.disabled = single;
+      }, 380);
+    }, 480);
+  }
+
+  btn.onclick=()=>{
+    if(btn.disabled){ toast(single?'今天已经抽过了，明天再来':'稍等'); return; }
+    if(drawn && !single){ // 三张重抽
+      drawn=false; wrap.innerHTML=''; pickAll();
+    } else pickAll();
+  };
+  deck.querySelectorAll('.tcard').forEach(c=> c.onclick=()=>{ if(!btn.disabled) pickAll(); });
+}
+function renderDailyTarot(){ renderTarot(true); }
+
+/* ================= 转盘 ================= */
+function renderWheel(){
+  const saved = LS.get('wheelOpts', ['去','不去','再想想','换个人问']);
+  $('#view').innerHTML = `<div class="mod">
+    <div class="mhead"><h2>命运转盘</h2><p>自己写选项，转盘替你选。三到八项最合适。</p></div>
+    <div class="body"><div class="wheel-wrap">
+      <div class="wheel"><div class="pointer"></div><div class="disc" id="disc"></div><div class="hub">轉</div></div>
+      <div class="wresult" id="wr"></div>
+      <div class="optlist" id="opts"></div>
+    </div></div>
+    <div class="act"><button class="mainbtn" id="spin">转 一 次</button>
+      <button class="subbtn" id="addopt">+ 加一项</button></div>
+  </div>`;
+  let opts=saved.slice();
+  const disc=$('#disc'), optsBox=$('#opts'), wr=$('#wr');
+  let rot=0, busy=false;
+  const ALPHA=[58,20,46,14,52,26];
+  function paint(){
+    if(!opts.length) opts=['选项一'];
+    const n=opts.length, step=360/n;
+    const slice = i => `color-mix(in srgb, var(--gold) ${ALPHA[i%ALPHA.length]}%, transparent)`;
+    const gaps = opts.map((o,i)=>`transparent ${i*step}deg ${i*step}deg`);
+    disc.style.background = `conic-gradient(${opts.map((o,i)=>`${slice(i)} ${i*step}deg ${(i+1)*step}deg,
+      transparent ${(i+1)*step}deg ${(i+1)*step}deg`).join(',')}), var(--bg2)`;
+    disc.style.boxShadow = 'inset 0 0 40px rgba(0,0,0,.45)';
+    disc.innerHTML = opts.map((o,i)=>{ const mid=i*step+step/2, r=.34;
+      const x=50+Math.cos((mid-90)*Math.PI/180)*r*100, y=50+Math.sin((mid-90)*Math.PI/180)*r*100;
+      return `<span style="position:absolute;left:${x}%;top:${y}%;transform:translate(-50%,-50%);font-size:11.5px;
+        color:var(--ink);max-width:44%;text-align:center;font-family:'PingFang SC',system-ui,sans-serif">${o}</span>`; }).join('');
+    optsBox.innerHTML = opts.map((o,i)=>`<div class="optrow"><input value="${String(o).replace(/"/g,'&quot;')}" data-i="${i}">
+      <button data-del="${i}">×</button></div>`).join('');
+    optsBox.querySelectorAll('input').forEach(inp=>{ inp.oninput=()=>{ opts[+inp.dataset.i]=inp.value; LS.set('wheelOpts',opts); }; });
+    optsBox.querySelectorAll('[data-del]').forEach(b=>{ b.onclick=()=>{ if(opts.length<=2) return toast('至少留两项');
+      opts.splice(+b.dataset.del,1); LS.set('wheelOpts',opts); paint(); }; });
+  }
+  $('#spin').onclick=()=>{ if(busy) return; busy=true; wr.textContent='';
+    const n=opts.length, step=360/n, target=rnd(n);
+    rot += 360*4 + (360-(target*step+step/2)); disc.style.transform=`rotate(${rot}deg)`; sfx('paper');
+    setTimeout(()=>{ wr.textContent=opts[target]; sfx('ok'); pushRec('wheel','转盘',opts[target]); busy=false; },3700); };
+  $('#addopt').onclick=()=>{ if(opts.length>=8) return toast('最多八项'); opts.push('新选项'); LS.set('wheelOpts',opts); paint(); };
+  paint();
+}
+
+/* ================= 硬币 ================= */
+function renderCoin(){
+  $('#view').innerHTML = `<div class="mod">
+    <div class="mhead"><h2>是或否硬币</h2><p>心里问一个能答"是/否"的问题，抛一次。正面为是，反面为否。</p></div>
+    <div class="body"><div class="coinbox">
+      <div class="bigcoin" id="bc"></div>
+      <div class="coinres" id="cr"></div>
+    </div></div>
+    <div class="act"><button class="mainbtn" id="cp">抛 硬 币</button></div>
+  </div>`;
+  const bc=$('#bc'), cr=$('#cr');
+  let busy=false;
+  const flip=()=>{ if(busy) return; busy=true; cr.textContent=''; sfx('coin');
+    bc.classList.remove('flip'); void bc.offsetWidth; bc.classList.add('flip');
+    setTimeout(()=>{ const yes=rnd(2)===0;
+      bc.style.transform = yes? 'rotateY(0)' : 'rotateY(180deg)';
+      cr.textContent = yes? '是' : '否';
+      sfx('ok'); pushRec('coin','硬币', yes?'是':'否'); busy=false; },1000); };
+  $('#cp').onclick=flip; bc.onclick=flip;
+}
+
+/* ================= 生命灵数 ================= */
+function renderNumer(){
+  $('#view').innerHTML = `<div class="mod">
+    <div class="mhead"><h2>生命灵数</h2><p>把出生年月日的数字全加起来，加到一位数（11、22 保留）。</p></div>
+    <div class="body"><div class="form">
+      <label>出生日期</label><input class="inp" type="date" id="bd">
+      <div id="out"></div>
+    </div></div>
+    <div class="act"><button class="mainbtn" id="calc">算 一 算</button></div>
+  </div>`;
+  const out=$('#out'); prefillDate('#bd');
+  const reduce = n => { while(n>9 && n!==11 && n!==22){ n = String(n).split('').reduce((a,b)=>a+ +b,0); } return n; };
+  $('#calc').onclick=()=>{
+    const v=$('#bd').value; if(!v) return toast('先选个日期');
+    saveProfile({date:v});
+    const digits = v.replace(/-/g,'').split('').map(Number);
+    const sum = digits.reduce((a,b)=>a+b,0);
+    const num = reduce(sum);
+    const d = new Date(v+'T00:00:00');
+    // 流年 = 生月 + 生日 + 当年数字和，再收敛
+    const yDigits = String(new Date().getFullYear()).split('').reduce((a,b)=>a+ +b,0);
+    const yearSum = reduce((d.getMonth()+1) + d.getDate() + yDigits);
+    const m = NUM_MEAN[num] || NUM_MEAN[1];
+    out.innerHTML = `<div class="rescard"><h3>${num} · ${m[0]}</h3>
+      <div class="kv"><span>生日数字和</span><b>${sum}</b></div>
+      <div class="kv"><span>生命灵数</span><b>${num}</b></div>
+      <div class="kv"><span>今年流年数</span><b>${yearSum}</b></div>
+      <p style="margin-top:6px">${m[1]}</p>
+      <p style="margin-top:4px;opacity:.85">${m[2]}</p>
+      <p style="margin-top:6px"><b style="opacity:.5">感情</b>　${m[3]||''}</p>
+      <p style="margin-top:3px"><b style="opacity:.5">事业</b>　${m[4]||''}</p></div>`;
+    sfx('ok'); pushRec('numer','生命灵数', num+' '+m[0]);
+  };
+}
+
+/* ================= 幸运物 ================= */
+function renderLucky(){
+  $('#view').innerHTML = `<div class="mod">
+    <div class="mhead"><h2>幸运数字与色</h2><p>按生日和今天推的，一天一变，图个顺心。</p></div>
+    <div class="body"><div class="form">
+      <label>出生日期</label><input class="inp" type="date" id="bd2">
+      <div id="out2"></div>
+    </div></div>
+    <div class="act"><button class="mainbtn" id="calc2">查 今 天</button></div>
+  </div>`;
+  prefillDate('#bd2');
+  $('#calc2').onclick=()=>{
+    const v=$('#bd2').value; if(!v) return toast('先选个日期');
+    saveProfile({date:v});
+    const d=new Date(v+'T00:00:00');
+    const today=new Date();
+    const seed = d.getTime()/86400000 + today.getFullYear()*372 + today.getMonth()*31 + today.getDate();
+    const s = Math.floor(Math.abs(seed));
+    const color = LUCKY_COLORS[s % LUCKY_COLORS.length];
+    const luckyNum = (s % 9) + 1;
+    const hour = ['07–09','09–11','11–13','13–15','15–17','17–19','19–21'][s % 7];
+    $('#out2').innerHTML = `<div class="rescard"><h3>今天</h3>
+      <div class="kv"><span>幸运色</span><b>${color[0]}</b></div>
+      <div class="kv"><span>色值</span><b><span style="display:inline-block;width:14px;height:14px;border-radius:3px;
+        background:${color[1]};vertical-align:-2px;margin-right:4px"></span>${color[1]}</b></div>
+      <div class="kv"><span>幸运数字</span><b>${luckyNum}</b></div>
+      <div class="kv"><span>顺的时段</span><b>${hour}</b></div>
+      <p>${color[2]}。</p></div>`;
+    sfx('ok');
+  };
+}
+
+/* ================= 前世身份 ================= */
+function renderPastLife(){
+  $('#view').innerHTML = `<div class="mod">
+    <div class="mhead"><h2>前世身份</h2><p>纯图一乐，抽一次换一次，别当真。</p></div>
+    <div class="body"><div class="form" id="out3" style="align-items:center"></div></div>
+    <div class="act"><button class="mainbtn" id="gen">抽 一 个 前 世</button></div>
+  </div>`;
+  $('#gen').onclick=()=>{
+    const era=pick(PAST_LIFE.era), role=pick(PAST_LIFE.role), fate=pick(PAST_LIFE.fate);
+    $('#out3').innerHTML = `<div class="rescard"><h3>${era} · 一个${role}</h3>
+      <p>${fate}</p><p style="opacity:.7">—— 以上纯属娱乐，你今生还是你。</p></div>`;
+    sfx('ok'); pushRec('pastlife','前世身份', era+role);
+  };
+}
+
+/* ================= 解梦 ================= */
+function renderDream(){
+  const CATS = ['全部', ...new Set(DREAMS.map(d=>d[0]))];
+  $('#view').innerHTML = `<div class="mod">
+    <div class="mhead"><h2>解 梦</h2><p>梦里见到什么，就在下面点哪个。词库 ${DREAMS.length} 条，分七类。</p></div>
+    <div class="body"><div class="form">
+      <input class="inp" id="dq" placeholder="搜一个梦象，比如 掉牙、被追">
+      <div class="row" id="dcats" style="margin:4px 0 2px">
+        ${CATS.map((c,i)=>`<button class="pillbtn ${i===0?'on':''}" data-cat="${c}">${c}</button>`).join('')}
+      </div>
+      <div id="dlist" style="display:flex;flex-wrap:wrap;gap:7px;max-height:34vh;overflow:auto"></div>
+      <div id="dout"></div>
+    </div></div>
+    <div class="act"><div class="hintline">点词看解释 · 搜不到就换个说法</div></div>
+  </div>`;
+  const list=$('#dlist'), out=$('#dout');
+  let cat = '全部', kw = '';
+  const paint = ()=>{
+    const items = DREAMS.filter(([c,k])=> (cat==='全部'||c===cat) && (!kw || k.includes(kw)));
+    list.innerHTML = items.length
+      ? items.map(([c,k])=>`<button class="pillbtn" data-k="${k}">${k}</button>`).join('')
+      : `<p style="font-size:12.5px;color:var(--dim);padding:8px 2px">没这个词。换个说法，或者点「全部」看看。</p>`;
+    list.querySelectorAll('[data-k]').forEach(b=> b.onclick=()=>{
+      const item = DREAMS.find(([,k])=>k===b.dataset.k);
+      out.innerHTML = `<div class="rescard"><h3>梦见${item[1]}</h3>
+        <div class="kv" style="border-bottom:0"><span>分类</span><b>${item[0]}</b></div>
+        <p>${item[2]}</p></div>`;
+      sfx('ok');
+    });
+  };
+  document.querySelectorAll('[data-cat]').forEach(b=>{
+    b.onclick=()=>{ document.querySelectorAll('[data-cat]').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on'); cat=b.dataset.cat; paint(); };
+  });
+  $('#dq').oninput = e=>{ kw = e.target.value.trim(); paint(); };
+  paint();
+}
+
+/* ================= 设置 ================= */
+function renderSettings(){
+  const hist = LS.get('hist', []).length;
+  const prof = getProfile();
+  const THEMES = [['dark','暗夜','墨底金字','linear-gradient(135deg,#1a1a22,#c9a86a)'],
+                  ['paper','纸本','米色纸面','linear-gradient(135deg,#f4eee0,#8f6a33)'],
+                  ['cyber','霓虹','冷蓝荧光','linear-gradient(135deg,#0a1526,#39dcff)']];
+  $('#view').innerHTML = `<div class="mod settings-page">
+    <div class="mhead"><h2>设 置</h2><p>外观、声音、数据与关于。</p></div>
+
+    <div class="s-sec">
+      <div class="s-title">主题皮肤</div>
+      <div class="s-cards">
+        ${THEMES.map(([id,n,d,sw])=>`<button class="s-card ${theme===id?'on':''}" data-th="${id}">
+          <i style="background:${sw}"></i><div><b>${n}</b><span>${d}</span></div></button>`).join('')}
+      </div>
+    </div>
+
+    <div class="s-sec">
+      <div class="s-title">声音</div>
+      <div class="s-row"><span>界面音效</span>
+        <button class="sw ${sndOn?'on':''}" data-snd="1" aria-label="音效"><i></i></button></div>
+      <div class="s-row"><span>主题音乐</span>
+        <button class="sw ${MUSIC.on?'on':''}" data-mus="1" aria-label="音乐"><i></i></button></div>
+      <p class="s-note">三个面各有一段合成音乐，换面自动切换。关掉就彻底安静。</p>
+    </div>
+
+    <div class="s-sec">
+      <div class="s-title">个人档案</div>
+      <div class="s-row"><span>生日与时辰</span>
+        <button class="s-pill" id="goProfile">${prof.date ? prof.date + ' · ' + (prof.time||'12:00') : '未 填'}</button></div>
+      <p class="s-note">填一次，星盘、运势、称骨、灵数、幸运物都会自动带上。</p>
+    </div>
+
+    <div class="s-sec">
+      <div class="s-title">数据</div>
+      <div class="s-row"><span>抽签记录</span><b>${hist} 条</b></div>
+      <div class="s-row"><span>清空记录</span><button class="s-pill" id="clearHist">清 记 录</button></div>
+      <div class="s-row"><span>恢复初始</span><button class="s-pill" id="clearAll">清 全 部</button></div>
+      <p class="s-note">全部数据只存在这台设备，不上传。清掉找不回来。</p>
+    </div>
+
+    <div class="s-sec">
+      <div class="s-title">关于</div>
+      <div class="s-row"><span>名称</span><b>玄学阁</b></div>
+      <div class="s-row"><span>版本</span><b>v${VERSION}</b></div>
+      <div class="s-row"><span>作者</span><b>John Lee</b></div>
+      <div class="s-row"><span>模块</span><b>17 个 · 三面</b></div>
+      <div class="s-row"><span>形态</span><b>单文件离线</b></div>
+      <div class="s-cred" style="margin-top:14px">
+        <div class="ct">玄 学 阁</div>
+        <div class="cs">A SMALL PLACE FOR UNKNOWNS</div>
+        <div class="s-crole"><span>企划 · 出品</span><b>John Lee</b></div>
+        <div class="s-crole"><span>设计 · 文案</span><b>帕瓦</b></div>
+        <div class="s-crole"><span>图形 · 图标</span><b>内联 SVG 手绘</b></div>
+        <div class="s-crole"><span>音乐 · 音效</span><b>Web Audio 实时合成</b></div>
+        <div class="s-crole"><span>依赖</span><b>无</b></div>
+        <div class="s-copy">© 2026 John Lee · 保留所有权利</div>
+      </div>
+    </div>
+
+    <div class="s-sec">
+      <div class="s-title">版本记录</div>
+      <div class="s-ver">
+        <div class="s-vitem"><div class="s-vhead"><b>v1.26</b><span>当前 · 2026-11</span></div>
+          <ul><li>切到后台自动静音：停调度并挂起音频上下文，回来自动接上</li></ul></div>
+        <div class="s-vitem"><div class="s-vhead"><b>v1.25</b><span>2026-11</span></div>
+          <ul><li>开屏闸门改严：必须填完生日并勾选协议，再点「入」才进入</li>
+              <li>点开屏其它位置不再误进</li></ul></div>
+        <div class="s-vitem"><div class="s-vhead"><b>v1.24</b><span>2026-11</span></div>
+          <ul><li>开屏可直接填出生日期（时辰可后补）</li>
+              <li>缺时辰时，称骨与万法归宗给出「去填时辰」提示</li></ul></div>
+        <div class="s-vitem"><div class="s-vhead"><b>v1.23</b><span>2026-11</span></div>
+          <ul><li>终极报告「别做」由固定一句扩为三档共 36 条，带避重</li></ul></div>
+        <div class="s-vitem"><div class="s-vhead"><b>v1.22</b><span>2026-11</span></div>
+          <ul><li>补齐完整版本记录与各版更新条目</li>
+              <li>全量自检：19 个入口零报错，开屏协议、设置、总断三条主链路全部通过</li></ul></div>
+        <div class="s-vitem"><div class="s-vhead"><b>v1.21</b><span>2026-11</span></div>
+          <ul><li>万法归宗：未填生日时不再硬算星盘/生肖/称骨/灵数，改为提示并只起六法</li>
+              <li>称骨不再随机取时辰，改按所填时辰或子时</li>
+              <li>总评改为按实际参与法数计分</li></ul></div>
+        <div class="s-vitem"><div class="s-vhead"><b>v1.20</b><span>2026-11</span></div>
+          <ul><li>万法归宗按钮移入顶栏正中，改为彩色流光边框</li>
+              <li>三面体恢复原高度，不再被遮挡</li></ul></div>
+        <div class="s-vitem"><div class="s-vhead"><b>v1.19</b><span>2026-11</span></div>
+          <ul><li>新增「万法归宗」：签、卦、塔罗、星盘、生肖、称骨、灵数、黄历一次算完</li>
+              <li>底部生成终极报告：印章、总评、判词、三条建议、一句话</li></ul></div>
+        <div class="s-vitem"><div class="s-vhead"><b>v1.18</b><span>2026-11</span></div>
+          <ul><li>文案再翻倍：答案之书 610 条、灵签与运势各 32 句/格、掷筊 20 句/结果</li>
+              <li>避重窗口扩大（签 10、书 8、筊 5）</li></ul></div>
+        <div class="s-vitem"><div class="s-vhead"><b>v1.17</b><span>2026-11</span></div>
+          <ul><li>文案首次翻倍：答案之书 302 条，灵签建议 16 句/格</li></ul></div>
+        <div class="s-vitem"><div class="s-vhead"><b>v1.16</b><span>2026-11</span></div>
+          <ul><li>灵签问事建议分事业/姻缘/财运三档，不再同质化</li>
+              <li>掷筊与今日运势文案扩充，加入不重复抽取</li></ul></div>
+        <div class="s-vitem"><div class="s-vhead"><b>v1.15</b><span>2026-11</span></div>
+          <ul><li>灵签结果改为签票样式（齿孔、水印、编号、条形码）</li>
+              <li>上上签与圣杯加入中奖大字动效</li>
+              <li>开屏加入使用协议勾选，未勾选不能进入</li>
+              <li>设置页配色与全站统一</li></ul></div>
+        <div class="s-vitem"><div class="s-vhead"><b>v1.13</b><span>2026-11</span></div>
+          <ul><li>修复开屏遮罩卡死导致整页点不动</li>
+              <li>设置页重做：关于、作者、免责声明、免责精度说明</li></ul></div>
+        <div class="s-vitem"><div class="s-vhead"><b>v1.10</b><span>2026-11</span></div>
+          <ul><li>加入开屏动画与三段主题音乐（中式拨弦/西式铺底/娱乐鼓点）</li>
+              <li>音乐引擎重写：包络、延迟、压缩器</li></ul></div>
+        <div class="s-vitem"><div class="s-vhead"><b>v1.0</b><span>2026-11</span></div>
+          <ul><li>20 个手绘 SVG 图标，替换全部文字徽章</li>
+              <li>掷筊阴阳两面重做，阴爻显示修复</li></ul></div>
+        <div class="s-vitem"><div class="s-vhead"><b>v0.2</b><span>2026-11</span></div>
+          <ul><li>三面体框架（中/西/娱）与首批 17 个模块</li>
+              <li>灵签、掷筊、六十四卦、塔罗、转盘等核心玩法</li></ul></div>
+      </div>
+    </div>
+
+    <div class="s-sec">
+      <div class="s-title">免责声明</div>
+      <div class="s-consent">
+        <p>本应用所有内容（含签文、卦辞、塔罗解读、星盘、称骨、解梦等）均为传统数术与娱乐性演绎，
+        <b>不具备任何科学依据，不构成医疗、法律、投资、婚恋等任何专业建议</b>。
+        请勿据此做出重大决定；涉及健康、财产、法律问题，请咨询相应专业人士。</p>
+        <h4>关于精度</h4>
+        <p>星盘中太阳、月亮为低精度算法（误差约 1°），水星、金星为轨道近似，靠近星座边界时可能有偏差；
+        黄历未排真农历，宜忌按建除十二神推演；称骨按公历月日粗算。以上局限已在各模块「说明」中标注。</p>
+        <h4>关于隐私</h4>
+        <p>本应用不收集、不上传任何个人信息；所有数据保存在本机浏览器，清除浏览器数据即丢失。</p>
+      </div>
+    </div>
+
+    <div class="act"><button class="s-main" id="setBack">回 到 三 面 体</button></div>
+  </div>`;
+
+  document.querySelectorAll('[data-th]').forEach(b=>{
+    b.onclick=()=>{ theme=b.dataset.th; LS.set('theme',theme); applyTheme();
+      document.querySelectorAll('[data-th]').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on'); toast('主题换了'); };
+  });
+  document.querySelectorAll('[data-snd]').forEach(b=>{
+    b.onclick=()=>{ sndOn=!sndOn; LS.set('sound', sndOn); b.classList.toggle('on', sndOn);
+      if(sndOn) sfx('ok'); toast(sndOn?'音效开了':'音效关了'); };
+  });
+  document.querySelectorAll('[data-mus]').forEach(b=>{
+    b.onclick=()=>{ musicToggle(!MUSIC.on); b.classList.toggle('on', MUSIC.on);
+      toast(MUSIC.on?'音乐开了':'音乐关了'); };
+  });
+  $('#goProfile').onclick = ()=> go('profile');
+  $('#clearHist').onclick = ()=>{ LS.set('hist', []); renderSettings(); toast('记录清了'); };
+  $('#clearAll').onclick = ()=>{
+    ['profile','hist','daily','dailytarot','wheelOpts','theme','sound','music'].forEach(k=>{
+      try{ localStorage.removeItem('xg_'+k); }catch(e){} });
+    toast('已恢复初始'); setTimeout(()=>location.reload(), 700); };
+  $('#setBack').onclick = backToFaces;
+}
+
+/* ================= 个人资料 ================= */
+function renderProfile(){
+  const p = getProfile();
+  $('#stage').classList.add('hide'); $('#view').classList.add('on'); $('#bar').classList.add('inmod');
+  $('#view').innerHTML = `<div class="mod">
+    <div class="mhead"><h2>个人资料</h2><p>填一次就行，之后星盘、运势、称骨、灵数、幸运物都会自己带上。</p></div>
+    <div class="body"><div class="form">
+      <label>出生日期</label><input class="inp" type="date" id="pd" value="${p.date||''}">
+      <label>出生时间</label><input class="inp" type="time" id="pt" value="${p.time||'12:00'}">
+      <p style="font-size:11.5px;color:var(--dim);line-height:1.8;margin-top:6px">
+        只存生日和出生时间，存在本机浏览器里，不上传。换设备要重填一次。</p>
+    </div></div>
+    <div class="act"><button class="mainbtn" id="psave">保 存</button>
+      <button class="subbtn" id="pclear">清空</button></div>
+  </div>`;
+  $('#psave').onclick=()=>{
+    const date=$('#pd').value, time=$('#pt').value||'12:00';
+    if(!date) return toast('先选生日');
+    saveProfile({date, time}); toast('已保存'); sfx('ok'); setTimeout(backToFaces, 400);
+  };
+  $('#pclear').onclick=()=>{ LS.set('profile', {}); toast('已清空'); };
+}
+
+/* ================= 星盘（太阳/上升/月亮/水星/金星） ================= */
+const SIGNS = ['白羊座','金牛座','双子座','巨蟹座','狮子座','处女座','天秤座','天蝎座','射手座','摩羯座','水瓶座','双鱼座'];
+const SIGN_GLYPH = ['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
+const SIGN_TEXT = {
+'白羊座':'直接、要快、讨厌拖。','金牛座':'稳、慢、要看得见的回报。','双子座':'话多、脑快、讨厌无聊。',
+'巨蟹座':'护短、记得旧事、需要安全感。','狮子座':'要面子、要认可、天生带场。','处女座':'挑细节、控制欲、靠秩序安心。',
+'天秤座':'怕冲突、爱权衡、审美在线。','天蝎座':'深、记仇、也记得恩。','射手座':'想跑、要自由、直来直去。',
+'摩羯座':'忍、扛、把事做完再说。','水瓶座':'跳脱、不按常理、有自己那套。','双鱼座':'软、会共情、容易想太多。'
+};
+const PLANET_TEXT = {
+  sun:'太阳是"你是谁"。它决定你的底色，不决定你的命。',
+  asc:'上升是"别人第一眼看到的你"，也是你最熟练的那层壳。',
+  moon:'月亮是"你怎么舒服、怎么难受"，是没人的时候的你。',
+  mercury:'水星是"你怎么说话、怎么想"。落在哪个座，脑子就那个味儿。',
+  venus:'金星是"你怎么喜欢人、怎么花钱"。'
+};
+const D2R = Math.PI/180;
+const norm360 = x => ((x % 360) + 360) % 360;
+function signOfLon(lon){ return SIGNS[Math.floor(norm360(lon)/30)]; }
+function jdFromDate(dt){ return dt.getTime()/86400000 + 2440587.5; }
+
+/* 太阳黄经（低精度，误差 <0.01°） */
+function sunLon(jd){
+  const n = jd - 2451545.0;
+  const L = 280.460 + 0.9856474*n;
+  const g = (357.528 + 0.9856003*n) * D2R;
+  return norm360(L + 1.915*Math.sin(g) + 0.020*Math.sin(2*g));
+}
+/* 月亮黄经（截断级数，误差约 1°） */
+function moonLon(jd){
+  const n = jd - 2451545.0;
+  const Lp = 218.316 + 13.176396*n;
+  const M  = (134.963 + 13.064993*n) * D2R;
+  const F  = (93.272 + 13.229350*n) * D2R;
+  const lon = Lp + 6.289*Math.sin(M) + 1.274*Math.sin(2*D2R*(Lp)-M*0) * 0
+            + 0.658*Math.sin(2*D2R*Lp) + 0.214*Math.sin(2*M) - 0.186*Math.sin((134.963+13.064993*n)*D2R);
+  return norm360(lon);
+}
+/* 行星（水星/金星）地心黄经：开普勒轨道近似 */
+function planetLon(jd, which){
+  const E = { // J2000 轨道根数 + 每世纪变化率
+    mercury:{a:[0.38709927,0.00000037],e:[0.20563593,0.00001906],i:[7.00497902,-0.00594749],
+      L:[252.25032350,149472.67411175],w:[77.45779628,0.16047689],o:[48.33076593,-0.12534081]},
+    venus:{a:[0.72333566,0.00000390],e:[0.00677672,-0.00004107],i:[3.39467605,-0.00078890],
+      L:[181.97909950,58517.81538729],w:[131.60246718,0.00268329],o:[76.67984255,-0.27769418]},
+    earth:{a:[1.00000261,0.00000562],e:[0.01671123,-0.00004392],i:[-0.00001531,-0.01294668],
+      L:[100.46457166,35999.37244981],w:[102.93768193,0.32327364],o:[0.0,0.0]}
+  }[which];
+  const T = (jd - 2451545.0)/36525;
+  const a = E.a[0]+E.a[1]*T, e = E.e[0]+E.e[1]*T, inc=(E.i[0]+E.i[1]*T)*D2R;
+  const L = norm360(E.L[0]+E.L[1]*T), w=(E.w[0]+E.w[1]*T)*D2R, om=(E.o[0]+E.o[1]*T)*D2R;
+  let M = (L - (E.w[0]+E.w[1]*T))*D2R; M = ((M+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
+  let Ea = M;
+  for(let k=0;k<6;k++){ Ea = Ea - (Ea - e*Math.sin(Ea) - M)/(1 - e*Math.cos(Ea)); }
+  const xv = a*(Math.cos(Ea)-e), yv = a*Math.sqrt(1-e*e)*Math.sin(Ea);
+  const v = Math.atan2(yv,xv), r = Math.hypot(xv,yv);
+  const u = v + w, x = r*(Math.cos(om)*Math.cos(u) - Math.sin(om)*Math.sin(u)*Math.cos(inc));
+  const y = r*(Math.sin(om)*Math.cos(u) + Math.cos(om)*Math.sin(u)*Math.cos(inc));
+  const z = r*Math.sin(u)*Math.sin(inc);
+  return {x,y,z};
+}
+function geoLon(jd, which){
+  const p1 = planetLon(jd, which);
+  const e1 = planetLon(jd, 'earth');
+  const x = p1.x - e1.x, y = p1.y - e1.y;
+  return norm360(Math.atan2(y,x)/D2R);
+}
+/* 上升星座：用地方恒星时 + 纬度 */
+function ascLon(jd, latDeg, lonDeg){
+  const T = (jd - 2451545.0)/36525;
+  let gmst = 280.46061837 + 360.98564736629*(jd-2451545.0) + 0.000387933*T*T - T*T*T/38710000;
+  const lst = norm360(gmst + lonDeg) * D2R;
+  const eps = 23.4392911 * D2R, phi = latDeg * D2R;
+  const asc = Math.atan2(Math.cos(lst), -(Math.sin(lst)*Math.cos(eps) + Math.tan(phi)*Math.sin(eps)));
+  return norm360(asc/D2R);
+}
+
+function renderZodiac(){
+  $('#view').innerHTML = `<div class="mod">
+    <div class="mhead"><h2>星 盘</h2><p>太阳、月亮、水星、金星。只跟生日和时辰有关，不用填地点。</p></div>
+    <div class="body"><div class="form">
+      <label>出生日期</label><input class="inp" type="date" id="zd">
+      <label>出生时间（能填分钟最好）</label><input class="inp" type="time" id="zt" value="12:00">
+      <div id="zout"></div>
+    </div></div>
+    <div class="act"><button class="mainbtn" id="zcalc">排 我 的 盘</button></div>
+  </div>`;
+  const pf = getProfile();
+  if(pf.date) $('#zd').value = pf.date;
+  if(pf.time) $('#zt').value = pf.time;
+  document.querySelectorAll('[data-geo]').forEach(b=>{
+    b.onclick=()=>{ document.querySelectorAll('[data-geo]').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on'); geo = b.dataset.geo.split(',').map(Number); };
+  });
+  $('#zcalc').onclick=()=>{
+    const v=$('#zd').value; if(!v) return toast('先选日期');
+    const tm = $('#zt').value || '12:00';
+    saveProfile({date:v, time:tm});
+    const dt = new Date(v+'T'+tm+':00');
+    const jd = jdFromDate(dt);
+    const sun = sunLon(jd), moon = moonLon(jd);
+    const mer = geoLon(jd,'mercury'), ven = geoLon(jd,'venus');
+    const rows = [['太阳',sun],['月亮',moon],['水星',mer],['金星',ven]];
+    const key = {太阳:'sun',月亮:'moon',水星:'mercury',金星:'venus'};
+    $('#zout').innerHTML = `<div class="rescard">
+      <h3>太阳 · ${signOfLon(sun)}</h3>
+      <p>${SIGN_TEXT[signOfLon(sun)]}</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0">
+        ${rows.map(([n,l])=>{
+          const s = signOfLon(l), gi = Math.floor(norm360(l)/30);
+          return `<div style="display:flex;align-items:center;gap:6px;font-size:12.5px">
+            <span class="glyph">${SIGN_GLYPH[gi]}</span>
+            <span>${n} · ${s}</span></div>`; }).join('')}
+      </div>
+      ${rows.map(([n,l])=>`<p style="margin-top:8px"><b>${n}在${signOfLon(l)}</b>　${PLANET_TEXT[key[n]]}<br>
+        <span style="opacity:.8">${SIGN_TEXT[signOfLon(l)]}</span></p>`).join('')}
+      <p style="opacity:.6;margin-top:10px">太阳、月亮用低精度公式（误差约 1°）；水星、金星用开普勒近似。
+        上升要出生地，老娘不糊弄，去掉了。靠近星座交界时可能有偏差，仅供参考。</p>
+    </div>`;
+    sfx('ok'); pushRec('zodiac','星盘', `太阳${signOfLon(sun)} 月亮${signOfLon(moon)}`);
+  };
+}
+
+/* ================= 今日运势 ================= */
+const FORT_THEME = ['逐渐富有','稳住别急','宜近人','见好就收','先动起来','少说两句','有回音','换个方向',
+'把话说清','早点睡','适合整理','别硬撑','有人找你','慢慢来','收个尾','别赌','出去走走','该断就断',
+'手气不错','先吃口饭','宜低调','等一个消息','别想太多','做就对了'];
+const FORT_TXT = {
+  love: {
+    hi: ['今天说真话比说漂亮话管用，对方听得出来。','主动一点不吃亏，你犹豫的那句话，说出来反而轻松。',
+      '今天适合把关系往前推一步，别停在试探上。','有人会主动找你，接住就行。',
+      '气氛对了，别浪费在客套上。','一句"我想见你"，比十条消息有用。',
+      '今天的直觉在感情上很准，信它。','适合把之前的误会说开。','今天你的状态比平时松弛，反而好看。','一句夸奖会改变今天的走向。','适合主动约，成功率比你想的高。','对方在等你先开口，别端着。','把手机放下，聊点真的。','今天适合说"我想你"，不说会后悔。','气氛到了，别用玩笑岔开。','做件小事比说十句话强。','今天你的话有人认真听。','适合把喜欢说出口，不会尴尬。','对方在等一个明确的回应。','一起做件小事，比约会更有用。','今天适合把误会说开。','你越自然，对方越靠近。','今天的关系会往前走一格。','别端着，端着的都错过。','可以主动约，成算大。','今天适合认真夸一次。','对方记得你说过的细节。','把手机放下，看着对方说。','今天适合定个小约定。','你的真诚今天很有用。','气氛到了就别岔开。','今天适合说下次一起。'],
+    mid:['不用刻意表现，照常就好。','先说清自己的边界，再谈要不要更进一步。',
+      '今天有点想太多，对方没那么复杂。','慢一点，不用今天就定。',
+      '保持现在的频率，别忽冷忽热。','有话直说，别让对方猜。',
+      '今天的沉默比话多，容易让人误解。','适合听，不适合表态。','今天适合相处，不适合定调。','保持你们原来的节奏。','别用试探代替问题。','先说自己的感受，别先质问。','对方的沉默不是拒绝。','今天别翻聊天记录。','一句"你最近怎么样"就够。','慢一点，别急着推进。','今天适合相处，不适合逼问。','别急着要一个定义。','对方的犹豫不是坏事。','保持原来的节奏就好。','今天说三句真话，比说十句好话强。','别用沉默试探。','关系在慢慢变好。','今天适合听。','有一件小事能看出对方的心。','别在深夜翻聊天记录。','今天别问我们算什么。','把期待说清楚。','今天适合一起吃饭。','不用刻意，自然就好。','对方也在拿不准。','给彼此一点时间。'],
+    lo: ['今天别做决定，情绪比事实多。','容易把玩笑当真，忍一忍再回。',
+      '少翻旧账，今天翻一次伤三天。','对方今天心不在这儿，别追着问。',
+      '有话咽下去，明天再说。','别用冷战试探，会冷透。',
+      '今天容易想多，先睡一觉。','这段关系的事，今天不谈最好。','今天对方的耐心不多，少说。','容易因为一句小事不舒服，忍一下。','今天不适合谈未来。','别在情绪上做判断。','先照顾自己，别急着修复关系。','有话明天说，今天说必吵。','今天适合独自待着。','别发那条消息。','今天别谈未来。','这句话说出来会收不回去。','对方今天很累，别加码。','别在情绪上做判断。','今天适合一个人待着。','别发那条长长的消息。','有件事你想多了。','今天不适合见面。','别用冷战换重视。','今天先照顾自己。','有些话说早了会后悔。','对方没你想的那么迟钝。','今天适合把手机放下。','别追问，追问会失真。','今天的事，明天再看。','先睡一觉。']
+  },
+  career: {
+    hi: ['今天想得出办法，那个卡住的点会在你洗澡时自己解开。','适合推进要拍板的事，别人会给你台阶。',
+      '今天做的决定，一个月后会感谢自己。','你的方案会被认可，说的时候别心虚。',
+      '适合开口要资源，今天容易给。','状态在线，把最难的那件放到今天。',
+      '有人会记住你今天做的事。','推进，别铺开，只推一件。','今天你的判断准，重要的事今天拍。','会有人主动来帮你，别客气。','适合提要求，对方会给。','今天做的事会被记住。','把最难的那件放上午。','适合上台、发言、演示。','进度会比预期快，接住。','今天适合谈条件。','今天适合拍板。','你说的会被采纳。','有人会替你说一句好话。','今天适合提需求。','把最难的那件放上午。','进度会比计划快。','今天适合展示成果。','有一个机会今天不抓就没了。','今天适合谈合作。','你的判断今天很准。','把想法写成三句话。','今天适合争取资源。','会有一个意外的帮手。','今天适合对外沟通。','把功劳分出去，回得更快。','今天适合定方向。'],
+    mid:['按流程走，别抢快。','把手上的小事收干净，比开新坑值。',
+      '今天适合补漏洞，不适合冲锋。','会有点杂事打断你，提前留时间。',
+      '把话说清楚，别指望别人猜。','今天不快不慢，正好。',
+      '适合整理，不适合决定。','进度正常，别焦虑。','按计划走，不加码不缩。','把杂事清掉，留出整块时间。','今天适合对接，不适合突破。','会有打断，提前留余量。','把话说完整，别省那半句。','今天适合复盘上周。','稳着推，别赌效率。','进度正常，别慌。','今天适合推进小事。','别在会上开新战场。','把流程补完比开新坑值。','会有人来打断，留出余量。','今天适合整理资料。','按计划走，别加塞。','今天的沟通要留书面。','别接临时任务。','进度正常，别急。','今天适合复盘。','把话说短，说清。','有一件事需要你确认。','今天适合做减法。','别把标准定太高。','今天的会开短一点。','稳着来。'],
+    lo: ['今天容易返工，重要的事往后放一天。','别在会上争，赢了也是亏。',
+      '被挑刺别接，笑着推回去。','今天状态不在，别硬撑加班。',
+      '文件多看一遍，会有一处错。','别接新任务，先把旧的收尾。',
+      '今天说的话容易被断章取义，少说。','遇到推不动的，就放一放。','今天状态差，重要决定往后放。','容易说错话，能少说就少说。','文件提交前再看一遍。','别接临时塞来的活。','今天适合做整理，不适合谈判。','被质疑别急着辩。','今天会有一件返工。','早点收工。','今天别签任何东西。','容易返工，多做检查。','别在会上争。','今天适合闭嘴干活。','有人会挑刺，别接。','重要的事往后挪一天。','今天状态不在，别硬撑。','会有一件白忙的事。','别承诺做不到的事。','今天适合请假半天。','把风险说在前面。','今天不做决定。','别接不属于你的活。','今天适合收尾。','扛不住就说。','早点走。']
+  },
+  money: {
+    hi: ['有小进项，别急着花掉。','今天适合把账单理一遍，能找出多余支出。',
+      '该收的钱今天问一句，容易成。','有笔久等的款会动。',
+      '今天谈价有利，敢开口。','花在提升自己上的钱，值。',
+      '可以买那件想了很久的，别买第二个。','存得下钱的一天。','今天适合谈钱，敢开口。','有小进项，存起来。','该收的账今天问。','花在能力上的钱值得。','今天适合比价，能省一笔。','别贪，第一笔收好。','有笔久等的款会动。','今天可以做财务决定。','今天适合谈价。','有一笔钱会到。','适合把该收的收回来。','今天买的东西耐用。','花在工具上的钱会回本。','今天适合定投。','有人会给你靠谱的消息。','今天适合清账。','别贪，收一笔就够。','今天适合提预算。','有个小惊喜的收入。','今天适合谈账期。','钱花在能力上，值。','今天适合把钱分开存。','别急着投下一笔。','稳收比暴赚好。'],
+    mid:['不必买，也不必省，稳着。','大额消费往后放两天。',
+      '今天的折扣不一定是便宜。','记账，别凭感觉。',
+      '该还的还了，心里才松。','别为面子花钱。',
+      '进出持平，正常。','理财的事，今天只做功课。','记账，别凭感觉。','大额消费缓两天。','今天的优惠先算一遍再买。','别借钱给不熟的人。','该还的还了。','今天只做功课，不下手。','收支正常，稳。','别为面子花。','今天适合记账。','有一笔小额支出。','别被促销带走。','今天不适合大额消费。','把订阅清一遍。','该还的今天还。','今天只做功课。','别借钱给同事。','收支平衡，正常。','今天适合比价。','别为面子花钱。','有一笔可以缓。','今天适合列预算。','别碰听不懂的产品。','今天适合谈还款。','省一点是一点。'],
+    lo: ['别借钱，也别借人。','容易冲动下单，放购物车过夜。',
+      '今天不碰投资，看戏就好。','有人会开口借钱，想好怎么拒。',
+      '会有一笔意外支出，留点余量。','别信"稳赚"，今天尤其别信。',
+      '别为了省小钱花大钱。','今天不适合谈钱。','今天别碰投资。','容易冲动，购物车过夜。','会有一笔意外支出。','别信"稳赚"。','今天不适合谈钱。','别签任何金融合同。','把自动续费查一遍。','现金留够。','今天别借钱。','别碰高回报。','会有一笔意外支出。','今天不适合谈钱。','有人会给你画饼。','把额度调低。','这笔钱出去回不来。','别替人担保。','今天适合查账。','自动续费关掉。','别买限量。','今天别下单。','把钱放稳的地方。','别信稳赚。','今天适合少花。','先保住本金。']
+  }
+};
+function fortSeed(str){ let h=2166136261; for(const c of str){ h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h>>>0; }
+function fortRng(seed){ let s=seed||1; return ()=>{ s^=s<<13; s^=s>>>17; s^=s<<5; s>>>=0; return s/4294967296; }; }
+
+function renderFortune(){
+  $('#view').innerHTML = `<div class="mod">
+    <div class="mhead"><h2>今日运势</h2><p>按生日和当天推，一天一份，明天会变。</p></div>
+    <div class="body"><div class="form">
+      <label>出生日期</label><input class="inp" type="date" id="fd">
+      <div class="row" style="margin:6px 0">
+        <button class="pillbtn on" data-day="0">今天</button>
+        <button class="pillbtn" data-day="1">明天</button>
+      </div>
+      <div id="fout"></div>
+    </div></div>
+    <div class="act"><button class="mainbtn" id="fcalc">看 运 势</button></div>
+  </div>`;
+  let off = 0;
+  if(getProfile().date) $('#fd').value = getProfile().date;
+  document.querySelectorAll('[data-day]').forEach(b=>{
+    b.onclick=()=>{ document.querySelectorAll('[data-day]').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on'); off = +b.dataset.day; if($('#fd').value) draw(); };
+  });
+  const signOf = (m,d)=>{
+    const Z=[[1,19,'摩羯座'],[2,18,'水瓶座'],[3,20,'双鱼座'],[4,19,'白羊座'],[5,20,'金牛座'],[6,20,'双子座'],
+      [7,22,'巨蟹座'],[8,22,'狮子座'],[9,22,'处女座'],[10,22,'天秤座'],[11,21,'天蝎座'],[12,21,'射手座']];
+    let s='摩羯座';
+    for(const [mm,dd,sg] of Z){ if(m<mm || (m===mm && d<=dd)){ s=sg; break; } }
+    return s;
+  };
+  const ring = (v,label)=>{
+    const col = v>=85? 'var(--gold)' : v>=65? '#8fa8d6' : '#c98ab0';
+    return `<div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+      <div style="width:64px;height:64px;border-radius:50%;display:grid;place-items:center;
+        background:conic-gradient(${col} ${v*3.6}deg, rgba(255,255,255,.08) 0)">
+        <div style="width:52px;height:52px;border-radius:50%;background:var(--paper);display:grid;place-items:center;
+          font-size:15px;font-weight:600;color:#2a2318">${v}</div></div>
+      <span style="font-size:11px;color:var(--dim)">${label}</span></div>`;
+  };
+  function draw(){
+    const v = $('#fd').value; if(!v){ toast('先选生日'); return; }
+    saveProfile({date:v});
+    const bd = new Date(v+'T00:00:00');
+    const sign = signOf(bd.getMonth()+1, bd.getDate());
+    const d = new Date(); d.setDate(d.getDate()+off);
+    const key = `${bd.getFullYear()}-${bd.getMonth()+1}-${bd.getDate()}|${sign}|${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+    const r = fortRng(fortSeed(key));
+    const love = 55 + Math.floor(r()*45), career = 55 + Math.floor(r()*45), money = 55 + Math.floor(r()*45);
+    const total = Math.round((love+career+money)/3);
+    const theme = FORT_THEME[Math.floor(r()*FORT_THEME.length)];
+    const bucket = s => s>=85?'hi' : s>=65?'mid':'lo';
+    const txt = k => {
+      const sc = k==='love'?love : k==='career'?career : money;
+      const pool = FORT_TXT[k][bucket(sc)];
+      const seedPick = Math.floor(r()*pool.length);
+      return pool[(seedPick + (FORT_TXT[k][bucket(sc)].length ? 0 : 0)) % pool.length];
+    };
+    const dateStr = `${d.getMonth()+1} 月 ${d.getDate()} 日`;
+    $('#fout').innerHTML = `<div class="rescard">
+      <div class="kv" style="border-bottom:0;padding-bottom:2px"><span>${dateStr} · ${sign}</span><b style="color:#b4472f">${theme}</b></div>
+      <h3 style="margin-top:6px">综合运 ${total}</h3>
+      <div style="display:flex;justify-content:space-around;margin:14px 0 6px">
+        ${ring(love,'恋爱运')}${ring(career,'学业/事业')}${ring(money,'金钱运')}
+      </div>
+      <p><b>恋爱</b>　${txt('love')}</p>
+      <p><b>学业/事业</b>　${txt('career')}</p>
+      <p><b>金钱</b>　${txt('money')}</p>
+      <p style="opacity:.6;margin-top:8px">按生日与日期推演，同一天同一个人结果固定；图个心情，不预测命运。</p>
+    </div>`;
+    sfx('ok');
+  }
+  $('#fcalc').onclick = draw;
+  $('#fd').addEventListener('change', draw);
+}
+
+/* ================= 黄历 ================= */
+const YI = ['出行','会友','开市','签约','动土','安床','沐浴','求医','入学','栽种','纳财','修造','祈福','扫舍'];
+const JI = ['嫁娶','远行','动土','开仓','诉讼','搬家','夜行','借贷','破土','探病','熬夜','签大单'];
+const GAN = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+const ZHI = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+const SX  = ['鼠','牛','虎','兔','龙','蛇','马','羊','猴','鸡','狗','猪'];
+function renderHuangli(){
+  const d = new Date();
+  const key = d.getFullYear()*10000 + (d.getMonth()+1)*100 + d.getDate();
+  // 线性同余，按日期固定
+  let seed = key;
+  const step = ()=>{ seed = (seed*1103515245 + 12345) & 0x7fffffff; return seed; };
+  const drawDistinct = (arr, n)=>{
+    const pool=[...arr], out=[];
+    while(out.length<n && pool.length){ out.push(pool.splice(step()%pool.length,1)[0]); }
+    return out;
+  };
+  // 建除十二神：日支 与 月建 的差值定今日之神，传统上就靠这个定宜忌
+  const JS = ['建','除','满','平','定','执','破','危','成','收','开','闭'];
+  const JIANCHU = {
+    '建':{yi:['出行','会友','上书','见工'],ji:['动土','开仓','掘井']},
+    '除':{yi:['扫舍','治病','除服','解约'],ji:['嫁娶','开市','远行']},
+    '满':{yi:['祭祀','祈福','开市','结亲'],ji:['动土','服药','安葬']},
+    '平':{yi:['修造','涂泥','平路','安床'],ji:['开市','签约','远行']},
+    '定':{yi:['嫁娶','开市','签约','入学'],ji:['诉讼','远行','动土']},
+    '执':{yi:['立约','修造','捕捉','讨债'],ji:['开市','搬迁','出行']},
+    '破':{yi:['破屋','求医','除旧'],ji:['嫁娶','开市','动土','远行','签约']},
+    '危':{yi:['安床','祭祀','静养'],ji:['登高','远行','动土','搬家']},
+    '成':{yi:['嫁娶','开市','入学','签约','出行'],ji:['诉讼','破土']},
+    '收':{yi:['纳财','收账','入库','修屋'],ji:['开市','出行','嫁娶']},
+    '开':{yi:['开市','出行','祈福','入学','动土'],ji:['安葬','破土']},
+    '闭':{yi:['安葬','筑堤','收藏','静养'],ji:['开市','签约','出行','嫁娶']}
+  };
+  // 日柱：儒略日推干支（准确，不靠随机）
+  const jdn = (()=>{
+    let y=d.getFullYear(), m=d.getMonth()+1, dd=d.getDate();
+    if(m<=2){ y-=1; m+=12; }
+    const A=Math.floor(y/100), B=2-A+Math.floor(A/4);
+    return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+dd+B-1524;
+  })();
+  const gzIdx = ((jdn+49)%60+60)%60;
+  const gi = gzIdx%10, zi = gzIdx%12;
+  const ganzhi = GAN[gi] + ZHI[zi];
+  const clashed = SX[(zi+6)%12];     // 日支冲对宫
+  const shengxiaoDay = SX[zi];
+  const hours = ['子 23–01','丑 01–03','寅 03–05','卯 05–07','辰 07–09','巳 09–11','午 11–13','未 13–15','申 15–17','酉 17–19','戌 19–21','亥 21–23'];
+  const good = drawDistinct(hours, 3).sort((a,b)=> hours.indexOf(a)-hours.indexOf(b));
+  // 月建：2月寅、3月卯…12月子、1月丑
+  // 正月(公历2月)=寅，2月寅、3月卯…12月子、1月丑 → 支序号正好等于月份数
+  const yueJian = ZHI[(d.getMonth()+1) % 12];
+  const jc = JS[((zi - ZHI.indexOf(yueJian)) + 24) % 12];
+  const yj = JIANCHU[jc];
+  const yiList = yj.yi, jiList = yj.ji;
+  $('#view').innerHTML = `<div class="mod">
+    <div class="mhead"><h2>黄 历</h2><p>今天的宜忌、冲煞与吉时（简版，按日期固定推演，非通书原历）。</p></div>
+    <div class="body"><div class="form" style="align-items:center">
+      <div class="rescard">
+        <h3>${d.getFullYear()} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日</h3>
+        <div class="kv"><span>日柱</span><b>${ganzhi}日</b></div>
+        <div class="kv"><span>日支</span><b>${ZHI[zi]}日 · 属${shengxiaoDay}</b></div>
+        <div class="kv"><span>冲</span><b>冲${clashed}</b></div>
+        <div class="kv"><span>建除</span><b>${jc}日</b></div>
+        <div class="kv"><span>宜</span><b style="max-width:62%;text-align:right">${yiList.join('、')}</b></div>
+        <div class="kv"><span>忌</span><b style="max-width:62%;text-align:right">${jiList.join('、')}</b></div>
+        <div class="kv"><span>吉时</span><b>${good.join('　')}</b></div>
+        <p style="opacity:.7">宜忌按建除十二神推（日支与月建之差），是传统路数；但没排真历，别当通书用。</p>
+      </div>
+    </div></div>
+    <div class="act"><button class="mainbtn" id="hlcopy">复制今天</button></div>
+  </div>`;
+  $('#hlcopy').onclick = ()=>{
+    const txt = `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()} ${ganzhi}日 宜:${yiList.join('、')} 忌:${jiList.join('、')} 吉时:${good.join(' ')}`;
+    navigator.clipboard?.writeText(txt).then(()=>toast('已复制'),()=>toast('复制不了'));
+  };
+}
+
+/* ================= 称骨 ================= */
+const CG_YEAR = {'甲子':1.2,'乙丑':0.9,'丙寅':0.6,'丁卯':0.7,'戊辰':1.2,'己巳':0.5,'庚午':0.9,'辛未':0.8,
+'壬申':0.7,'癸酉':0.8,'甲戌':1.5,'乙亥':0.9,'丙子':1.6,'丁丑':0.8,'戊寅':0.8,'己卯':1.9,'庚辰':1.2,'辛巳':0.6,
+'壬午':0.8,'癸未':0.7,'甲申':0.5,'乙酉':1.5,'丙戌':0.6,'丁亥':1.6,'戊子':1.5,'己丑':0.7,'庚寅':0.9,'辛卯':1.2,
+'壬辰':1.0,'癸巳':0.7,'甲午':1.5,'乙未':0.6,'丙申':0.5,'丁酉':1.4,'戊戌':1.4,'己亥':0.9,'庚子':0.7,'辛丑':0.7,
+'壬寅':0.9,'癸卯':1.2,'甲辰':0.8,'乙巳':0.7,'丙午':1.3,'丁未':0.5,'戊申':1.4,'己酉':0.5,'庚戌':0.9,'辛亥':1.7,
+'壬子':0.5,'癸丑':0.7,'甲寅':1.2,'乙卯':0.8,'丙辰':0.8,'丁巳':0.6,'戊午':1.9,'己未':0.6,'庚申':0.8,'辛酉':1.6,
+'壬戌':1.0,'癸亥':0.7};
+const CG_MONTH = [0.6,0.7,1.8,0.9,0.5,1.6,0.9,1.5,1.8,0.8,0.9,0.5];
+const CG_DAY = [0.5,1.0,0.8,1.5,1.6,1.5,0.8,1.6,0.8,1.6,0.9,1.7,0.8,1.7,1.0,0.8,
+0.9,1.8,0.5,1.5,1.0,0.9,0.8,0.9,1.5,1.8,0.7,0.8,1.6,0.6];
+const CG_HOUR = [1.6,0.6,0.7,1.0,0.9,1.6,1.0,0.8,0.8,0.9,0.6,0.6];
+function ganzhiYear(y, m, d){
+  // 立春约在 2 月 4 日，之前算上一年
+  let yy = y;
+  if(m < 2 || (m === 2 && d < 4)) yy = y - 1;
+  const g = GAN[((yy-4)%10+10)%10], z = ZHI[((yy-4)%12+12)%12];
+  return g + z;
+}
+function renderChengGu(){
+  $('#view').innerHTML = `<div class="mod">
+    <div class="mhead"><h2>称骨算命</h2><p>袁天罡称骨法：年、月、日、时各有一个"骨重"，加起来得总骨重，再查歌诀。简版，娱乐参考。</p></div>
+    <div class="body"><div class="form">
+      <label>出生日期</label><input class="inp" type="date" id="cgd">
+      <label>出生时辰</label>
+      <select class="inp" id="cgt">${ZHI.map((z,i)=>`<option value="${i}">${z}时</option>`).join('')}</select>
+      <div id="cgout"></div>
+    </div></div>
+    <div class="act"><button class="mainbtn" id="cgcalc">称 一 称</button></div>
+  </div>`;
+  prefillDate('#cgd'); prefillTime('#cgt');
+  (function(){
+    const p = getProfile();
+    if(p.date && !p.time){
+      const box = document.createElement('div');
+      box.className = 'timenotice';
+      box.innerHTML = `<span>时辰没填，先按子时算。<b>补上更准。</b></span><button type="button">去填时辰</button>`;
+      box.querySelector('button').onclick = ()=> go('profile');
+      const form = document.querySelector('.form');
+      if(form) form.insertBefore(box, form.firstChild);
+    }
+  })();
+  $('#cgcalc').onclick=()=>{
+    const v=$('#cgd').value; if(!v) return toast('先选日期');
+    saveProfile({date:v});
+    const d=new Date(v+'T00:00:00');
+    const gz = ganzhiYear(d.getFullYear(), d.getMonth()+1, d.getDate());
+    const yw = CG_YEAR[gz]; if(!yw) return toast('年柱算不出来');
+    const mw = CG_MONTH[d.getMonth()], dw = CG_DAY[d.getDate()-1], hw = CG_HOUR[+$('#cgt').value];
+    const total = +(yw+mw+dw+hw).toFixed(1);
+    const near = [2.1,2.2,2.3,2.4,2.5,2.6,2.7,2.8,2.9,3.0,3.1,3.2,3.3,3.4,3.5,3.6,3.7,3.8,3.9,4.0,4.1,4.2,4.3,4.4,4.5,4.6,4.7,4.8,4.9,5.0,5.1,5.2,5.3,5.4,5.5,5.6,5.7,5.8,5.9,6.0,6.1,6.2,6.3,6.4,6.5,6.6,6.7,6.8,6.9,7.0,7.1,7.2];
+    const n = near.reduce((a,b)=> Math.abs(b-total)<Math.abs(a-total)?b:a);
+    const judge = n<3
+      ? '骨轻。早年多劳，靠的是自己一点点攒，三十岁之前别指望有人拉你。|宜：早立规矩、少借力；忌：跟人比快。'
+      : n<4.5
+      ? '骨中。一生有起有落，中年以后慢慢稳下来。|宜：把一件事做久；忌：频繁换方向。'
+      : n<5.5
+      ? '骨重。能力够，福气也在，但容易心累，什么都往身上揽。|宜：分权、示弱；忌：一个人扛全部。'
+      : '骨极重。担当大，是非也多，站得越高越要收着。|宜：低调、留余地；忌：争一时短长。';
+    $('#cgout').innerHTML = `<div class="rescard"><h3>总骨重 ${total} 两</h3>
+      <div class="kv"><span>年（${gz}）</span><b>${yw} 两</b></div>
+      <div class="kv"><span>月（${d.getMonth()+1}月）</span><b>${mw} 两</b></div>
+      <div class="kv"><span>日（${d.getDate()}日）</span><b>${dw} 两</b></div>
+      <div class="kv"><span>时（${ZHI[+$('#cgt').value]}时）</span><b>${hw} 两</b></div>
+      ${judge.split('|').map(x=>`<p style="margin-top:6px">${x}</p>`).join('')}
+      <p style="opacity:.66;margin-top:8px">注：称骨歌诀版本较多，此处只给总重与大意，不抄原歌。</p></div>`;
+    sfx('ok'); pushRec('chenggu','称骨', total+'两');
+  };
+}
+
+/* ================= 生肖运程 ================= */
+﻿const SX_TEXT = {
+'鼠':['今年宜守成，别开新摊子。|整体偏稳，进两步退一步。','旧关系里有资源，主动问一句。|别开新项目，先把旧的做完。','有旧人回头，但别急着应。|单身的今年靠熟人介绍。'],
+'牛':['今年是干活的一年，稳住就有进账。|整体辛苦但扎实。','按部就班最赚，别跳槽跳太勤。|你的优势是扛得住。','感情里你太闷，得说一句。|有伴的今年适合定下来。'],
+'虎':['今年动得多，机会在陌生处。|整体起伏大，胆大者得。','适合换赛道、接新活。|别赌，尤其是钱。','容易一见钟情，也容易一见就散。|慢一点。'],
+'兔':['今年偏软，宜借力。|整体温和，不宜硬碰。','别一个人扛，找到搭子再动。|今年靠合作吃饭。','感情里你退让太多，得说清底线。'],
+'龙':['今年气场起来，但易与人口舌。|整体走高，注意嘴。','适合出头、露脸、拿主导。|少说两句能省很多事。','有桃花，但多半是热闹，不是长久。'],
+'蛇':['今年变动多，旧事会回头。|整体不稳，宜清旧账。','旧项目、旧关系会重新找上门。|处理干净再谈新的。','感情里有旧人影子，别拿新人填坑。'],
+'马':['本命年，起伏大，凡事宜缓。|整体波动，稳住为要。','别急着换工作，先把手上的做扎实。|今年宜守不宜攻。','感情上容易冲动决定，缓三天再说。'],
+'羊':['今年人缘好，合作能成事。|整体顺，靠人。','适合谈合作、拉团队。|单干不如合伙。','感情里有贵人牵线，别宅着。'],
+'猴':['今年机会不少，但你要挑。|整体热闹，忌贪多。','别样样都接，选一件做深。|今年赢在取舍。','感情里选择多，反而难定。|选那个让你踏实的。'],
+'鸡':['今年口舌与名声相关。|整体微妙，谨言。','话别说满，会议少发言。|今年赢在不犯错。','感情里别冷战，会凉透。'],
+'狗':['今年稳，宜积累。|整体平顺，适合打底。','别急着证明自己，把基本功练厚。|今年是攒年，不是收年。','感情稳定就好，别折腾。'],
+'猪':['今年偏顺，但要防懒。|整体舒服，警惕松懈。','机会有，但你容易躺着错过。|给自己定个硬指标。','感情里你太被动，主动一点。']
+};
+
+function renderShengXiao(){
+  $('#view').innerHTML = `<div class="mod">
+    <div class="mhead"><h2>生肖运程</h2><p>按出生年份推生肖，看今年（丙午马年）的大致走势。</p></div>
+    <div class="body"><div class="form">
+      <label>出生年份</label><input class="inp" type="number" id="sxy" placeholder="如 2004">
+      <label>出生月份（年初出生要看这个）</label><input class="inp" type="number" id="sxm" min="1" max="12" placeholder="如 6">
+      <div id="sxout"></div>
+    </div></div>
+    <div class="act"><button class="mainbtn" id="sxcalc">看 今 年</button></div>
+  </div>`;
+  if(getProfile().date){ $('#sxy').value = getProfile().date.slice(0,4); $('#sxm').value = +getProfile().date.slice(5,7); }
+  $('#sxcalc').onclick=()=>{
+    const y=+$('#sxy').value; if(!y||y<1900||y>2100) return toast('年份不对');
+    // 用当年 2 月 4 日为界粗判（年初出生算前一年）
+    const mm = +($('#sxm') ? $('#sxm').value : 6) || 6;
+    const yy = mm < 2 ? y-1 : y;
+    const sx=SX[((yy-4)%12+12)%12];
+    const clash=SX[(SX.indexOf(sx)+6)%12];
+    $('#sxout').innerHTML = `<div class="rescard"><h3>属${sx}</h3>
+      <div class="kv"><span>今年</span><b>丙午 · 马年</b></div>
+      <div class="kv"><span>冲</span><b>冲${clash}</b></div>
+      ${(SX_TEXT[sx]||['','','']).map((x,k)=>`<p style="margin-top:6px"><b style="opacity:.5">${['整体','事业','感情'][k]}</b>　${x.split('|').join(' ')}</p>`).join('')}</div>`;
+    sfx('ok');
+  };
+}
+
+/* 说明测试 */
+if(location.search.includes('helptest')){
+  setTimeout(()=>{ location.hash=''; go('gua');
+    setTimeout(()=>{ const b=document.querySelector('.helpbtn'); if(b) b.click(); }, 300);
+  }, 150);
+}
+
+/* 档案测试：先存档案，再开星盘看有没有自动填 */
+if(location.search.includes('proftest')){
+  setTimeout(()=>{ saveProfile({date:'2004-06-23', time:'09:20', city:'昆明'});
+    location.hash=''; go('zodiac');
+    setTimeout(()=>{ const b=document.querySelector('#zcalc'); if(b) b.click(); }, 200);
+  }, 150);
+}
+
+/* 星盘测试 */
+if(location.search.includes('ztest')){
+  setTimeout(()=>{ location.hash=''; go('zodiac');
+    const d=document.querySelector('#zd'), tm=document.querySelector('#zt');
+    if(d) d.value='2004-06-23'; if(tm) tm.value='12:00';
+    const b=document.querySelector('#zcalc'); if(b) b.click();
+  }, 200);
+}
+
+/* 运势测试 */
+if(location.search.includes('forttest')){
+  setTimeout(()=>{ location.hash=''; go('fortune');
+    const f=document.querySelector('#fd'); if(f){ f.value='2004-06-23'; }
+    const b=document.querySelector('#fcalc'); if(b) b.click();
+  }, 200);
+}
+
+/* 颜色自检 */
+if(location.search.includes('csstest')){
+  setTimeout(()=>{
+    const h=document.querySelector('.mheadText h2')||document.querySelector('.mhead h2');
+    const b=document.body;
+    const g=(el,prop)=>el?getComputedStyle(el)[prop]:'none';
+    document.title='H2='+g(h,'color')+' | BODY='+g(b,'color')+' | INK='+getComputedStyle(document.documentElement).getPropertyValue('--ink').trim();
+  }, 600);
+}
+
+/* 掷筊两面演示 + 音乐自检 */
+if(location.search.includes('jiaodemo')){
+  setTimeout(()=>{ location.hash=''; go('jiao');
+    const b1=document.querySelector('#b1'), b2=document.querySelector('#b2');
+    if(b1){ b1.className='block up'; b2.className='block down';
+      document.querySelector('#lb1').textContent='平';
+      document.querySelector('#lb2').textContent='凸'; }
+    document.title='JIAO 平+凸';
+  }, 200);
+}
+if(location.search.includes('musictest')){
+  setTimeout(()=>{ unlockAudio(); musicStart(0); setTimeout(()=>{
+    document.title='MUSIC on='+MUSIC.on+' step='+MUSIC.step+' face='+MUSIC.face; }, 2600); }, 200);
+}
+
+/* 卦自动跑完 */
+if(location.search.includes('guas')){
+  setTimeout(()=>{ location.hash=''; go('gua');
+    let i=0; const iv=setInterval(()=>{ const b=document.querySelector('#toss');
+      if(b) b.click(); if(++i>=7){ clearInterval(iv);
+        setTimeout(()=>{ const g=document.querySelector('#gname'), x=document.querySelector('#gtext');
+          if(g) g.dataset.test='1'; }, 1200); } }, 950);
+  }, 150);
+}
+
+/* 旋转自检：?spintest=1 */
+if(location.search.includes('spintest')){
+  setTimeout(()=>{
+    const log=[];
+    for(let i=0;i<7;i++){ nextFace(); log.push(rotDeg+'/'+faceIdx); }
+    document.title = 'SPIN ' + log.join(' ');
+  }, 200);
+}
+
+$('#gear').onclick = ()=>{ go('settings'); };
+$('#finalBtn').onclick = ()=>{ renderFinal(); };
+
+/* 开屏 */
+function enterApp(){
+  const box = $('#agreeBox'), di0 = $('#spDate');
+  if(di0 && !di0.value){ toast('先把出生日期填上'); di0.focus(); return; }
+  if(box && !box.checked){ toast('先勾选下面的说明'); return; }
+  const sp = $('#splash');
+  if(sp){
+    sp.classList.add('out');
+    sp.style.pointerEvents = 'none';
+    setTimeout(()=>{ if(sp.parentNode) sp.remove(); }, 820);
+  }
+  const di = $('#spDate');
+  if(di && di.value){ saveProfile({date: di.value}); }
+  try{ unlockAudio(); }catch(e){}
+  try{ if(MUSIC.on){ MUSIC.face = -1; musicStart(faceIdx); } }catch(e){ console.warn('music', e); }
+}
+(function(){
+  const skip = /nospash|m=|face=|theme=/.test(location.search);
+  const sp = $('#splash');
+  if(!sp) return;
+  if(skip){ sp.remove(); return; }
+  const box = $('#agreeBox'), btn = $('#enterBtn'), hint = $('#spHint');
+  const dEl = $('#spDate');
+  const pfd = getProfile();
+  if(dEl && pfd.date){ dEl.value = pfd.date; }
+
+  const ready = ()=> !!(dEl && dEl.value) && !!(box && box.checked);
+  const refresh = ()=>{
+    const hasDate = !!(dEl && dEl.value), ok = !!(box && box.checked);
+    btn.classList.toggle('off', !ready());
+    if(hint) hint.textContent = !hasDate ? '先填出生日期，再勾选下面的说明'
+      : !ok ? '再勾选下面的说明' : '点「入」进阁 · 声音随之而起';
+  };
+  refresh();
+  if(dEl) dEl.addEventListener('change', refresh);
+  if(dEl) dEl.addEventListener('input', refresh);
+  if(box) box.addEventListener('change', refresh);
+
+  // 只有「入」能进，而且必须填完生日 + 勾选
+  btn.addEventListener('click', e=>{
+    e.stopPropagation();
+    if(!dEl || !dEl.value){ toast('先把出生日期填上'); if(dEl) dEl.focus(); return; }
+    if(!box || !box.checked){ toast('先勾选下面的说明'); return; }
+    enterApp();
+  });
+  // 开屏其它地方点了不进场
+  sp.addEventListener('click', e=>{
+    if(e.target === btn || btn.contains(e.target)) return;
+    if(dEl && e.target === dEl) return;
+  });
+})();
+
+/* 后台静音自检 */
+if(location.search.includes('bgtest')){
+  setTimeout(()=>{
+    unlockAudio(); musicStart(0);
+    const before = !!MUSIC.timer;
+    Object.defineProperty(document,'hidden',{value:true,configurable:true});
+    Object.defineProperty(document,'visibilityState',{value:'hidden',configurable:true});
+    document.dispatchEvent(new Event('visibilitychange'));
+    const after = !!MUSIC.timer;
+    Object.defineProperty(document,'hidden',{value:false,configurable:true});
+    Object.defineProperty(document,'visibilityState',{value:'visible',configurable:true});
+    document.dispatchEvent(new Event('visibilitychange'));
+    setTimeout(()=>{ document.title='BG before='+before+' hiddenTimer='+after+' backTimer='+!!MUSIC.timer; }, 600);
+  }, 600);
+}
+
+/* 开屏闸门三态自检 */
+if(location.search.includes('gatetest')){
+  setTimeout(()=>{
+    const sp0 = !!document.querySelector('#splash');
+    const log = [];
+    // 1) 直接点入：应被挡
+    document.querySelector('#enterBtn').click();
+    log.push('empty='+(!document.querySelector('#splash')?'entered':'blocked'));
+    // 2) 只填生日：仍应被挡
+    const dEl = document.querySelector('#spDate'); if(dEl){ dEl.value='2004-06-23'; dEl.dispatchEvent(new Event('input')); }
+    document.querySelector('#enterBtn').click();
+    log.push('dateOnly='+(!document.querySelector('#splash')?'entered':'blocked'));
+    // 3) 再勾选：应进
+    const box = document.querySelector('#agreeBox'); if(box){ box.checked=true; box.dispatchEvent(new Event('change')); }
+    document.querySelector('#enterBtn').click();
+    setTimeout(()=>{ log.push('both='+(!document.querySelector('#splash')?'entered':'blocked'));
+      document.title = 'GATE ' + log.join(' ') + ' profile=' + (getProfile().date||'-'); }, 900);
+  }, 500);
+}
+
+/* 总断：只有生日 */
+if(location.search.includes('finalnotime')){
+  setTimeout(()=>{ saveProfile({date:'2004-06-23'}); location.hash=''; renderFinal(); }, 300);
+}
+
+/* 只有生日没有时辰 */
+if(location.search.includes('dateonlytest')){
+  setTimeout(()=>{ saveProfile({date:'2004-06-23'}); go('chenggu'); }, 300);
+}
+
+/* 开屏生日自检 */
+if(location.search.includes('splashtest')){
+  setTimeout(()=>{
+    const dEl=document.querySelector('#spDate'), box=document.querySelector('#agreeBox');
+    if(dEl) dEl.value='2004-06-23';
+    if(box){ box.checked=true; box.dispatchEvent(new Event('change')); }
+    const b=document.querySelector('#enterBtn'); if(b) b.click();
+    setTimeout(()=>{ const p=getProfile();
+      document.title='SPLASH date='+(p.date||'-')+' time='+(p.time||'-')+' gone='+(!document.querySelector('#splash'));
+    }, 1200);
+  }, 500);
+}
+
+/* 别做多样性自检 */
+if(location.search.includes('avoidtest')){
+  setTimeout(()=>{
+    const out=[];
+    for(let i=0;i<12;i++) out.push(freshPick(FINAL_AVOID.high,'avoidhigh',6));
+    const u1=new Set(out).size;
+    const o2=[]; for(let i=0;i<12;i++) o2.push(freshPick(FINAL_AVOID.low,'avoidlow',6));
+    document.title='AVOID high uniq='+u1+'/12 low uniq='+new Set(o2).size+'/12 total='+(FINAL_AVOID.high.length+FINAL_AVOID.mid.length+FINAL_AVOID.low.length);
+  }, 400);
+}
+
+/* 协议闸门自检 */
+if(location.search.includes('gatingtest')){
+  setTimeout(()=>{
+    const sp=document.querySelector('#splash');
+    if(!sp){ document.title='GATE nosplash'; return; }
+    sp.click();                        // 未勾选，应被挡
+    const blocked = !!document.querySelector('#splash');
+    const box=document.querySelector('#agreeBox'); if(box){ box.checked=true; box.dispatchEvent(new Event('change')); }
+    document.querySelector('#enterBtn').click();
+    setTimeout(()=>{ document.title='GATE blocked='+blocked+' gone='+(!document.querySelector('#splash')); }, 1200);
+  }, 500);
+}
+
+/* 无生日自检 */
+if(location.search.includes('withoutbd')){
+  setTimeout(()=>{ LS.set('profile', {}); location.hash=''; renderFinal();
+    setTimeout(()=>{ document.title='NOBIRTH cards='+document.querySelectorAll('.fcard').length+
+      ' notice='+(document.querySelector('.fnotice')?'有':'无')+' max='+(document.querySelector('.finalcard')?document.querySelector('.finalcard').innerText.match(/总评[^\n]*/)?.[0]:'无'); }, 4200);
+  }, 300);
+}
+/* 有生日自检 */
+if(location.search.includes('birthtest')){
+  setTimeout(()=>{ saveProfile({date:'2004-06-23', time:'09:20'}); location.hash=''; renderFinal();
+    setTimeout(()=>{ document.title='BIRTH cards='+document.querySelectorAll('.fcard').length+
+      ' max='+(document.querySelector('.finalcard')?document.querySelector('.finalcard').innerText.match(/总评[^\n]*/)?.[0]:'无'); }, 4200);
+  }, 300);
+}
+
+/* 顶栏按钮自检 */
+if(location.search.includes('btntest')){
+  setTimeout(()=>{ const b=document.querySelector('#finalBtn'); if(b) b.click();
+    setTimeout(()=>{ document.title='BTN '+(document.querySelector('.finalcard')?'ok':'fail'); }, 4500);
+  }, 400);
+}
+
+/* 总断自检 */
+if(location.search.includes('finaltest')){
+  setTimeout(()=>{ saveProfile({date:'2004-06-23', time:'09:20'}); location.hash=''; renderFinal(); }, 300);
+}
+
+/* 解读多样性自检 */
+if(location.search.includes('tiptest')){
+  setTimeout(()=>{
+    const out = [];
+    for(let i=0;i<10;i++) out.push(topicPick('上上','事业'));
+    const uniqTip = new Set(out).size;
+    const jiao = []; for(let i=0;i<10;i++) jiao.push(freshPick(['a1','a2','a3','a4','a5'],'jiao圣杯',3));
+    const uniqJiao = new Set(jiao).size;
+    const ans = []; for(let i=0;i<20;i++) ans.push(freshPick(ANSWERS,'ans'));
+    const uniqAns = new Set(ans).size;
+    document.title = 'SIZE ans='+ANSWERS.length+' tipG='+TIP['事业'].good.length+' tipM='+TIP['事业'].mid.length+' tipB='+TIP['事业'].bad.length+' fortG='+FORT_TXT.love.hi.length+' fortL='+FORT_TXT.love.lo.length+' | TIP uniq='+uniqTip+'/10 ansUniq='+uniqAns+'/20';
+  }, 400);
+}
+
+/* 灵签全流程自检 */
+if(location.search.includes('qiantest')){
+  setTimeout(()=>{ go('qian');
+    let n=0;
+    const iv=setInterval(()=>{
+      const t=document.querySelector('.ticket');
+      if(t || n>7){ clearInterval(iv); return; }
+      const b=document.querySelector('#qbtn'); if(b) b.click();
+      n++;
+    }, 700);
+  }, 250);
+}
+
+/* 齿轮点击自检 */
+if(location.search.includes('geartest')){
+  setTimeout(()=>{ const g=document.querySelector('#gear'); if(g) g.click();
+    setTimeout(()=>{ document.title='GEAR '+(document.querySelector('.settings-page')?'ok':'fail'); }, 500);
+  }, 400);
+}
+
+/* 设置自检：真点按钮 */
+if(location.search.includes('settest')){
+  setTimeout(()=>{
+    go('settings');
+    setTimeout(()=>{
+      const snd = document.querySelectorAll('[data-snd]');
+      const th = document.querySelectorAll('[data-th]');
+      const log = [];
+      log.push('sndBtns='+snd.length+' thBtns='+th.length);
+      if(snd[1]){ snd[1].click(); log.push('sound='+LS.get('sound',true)); }
+      if(th[1]){ th[1].click(); log.push('theme='+LS.get('theme','dark')+' attr='+document.documentElement.dataset.theme); }
+      if(th[0]){ th[0].click(); log.push('theme2='+LS.get('theme','dark')); }
+      document.title = 'SET ' + log.join(' | ');
+    }, 500);
+  }, 300);
+}
+
+/* 随机性自检 */
+if(location.search.includes('rngtest')){
+  setTimeout(()=>{
+    const pick5 = n => Array.from({length:5}, ()=> rnd(n));
+    const ansFirst = pick5(ANSWERS.length).map(i=>i);
+    const uniq = (n, tries) => new Set(Array.from({length:tries},()=>rnd(n))).size;
+    const counts = {};
+    for(let i=0;i<600;i++){ const v=rnd(6); counts[v]=(counts[v]||0)+1; }
+    const spread = Object.values(counts).join('/');
+    document.title = 'RNG ans='+ansFirst.join(',')+' uniqAns='+uniq(ANSWERS.length,600)+
+      ' uniqQian='+uniq(20,600)+' uniqTarot='+uniq(22,600)+' d6='+spread;
+  }, 300);
+}
+
+/* 塔罗自检 */
+if(location.search.includes('tarottest')){
+  setTimeout(()=>{ location.hash=''; go('tarot');
+    setTimeout(()=>{ const b=document.querySelector('#tall'); if(b) b.click(); }, 250);
+  }, 200);
+}
+
+/* 开屏进入自检 */
+if(location.search.includes('entertest')){
+  setTimeout(()=>{
+    const sp=document.querySelector('#splash'); if(sp) sp.click();
+    setTimeout(()=>{ document.title='ENTER splash='+(document.querySelector('#splash')?'still':'gone')+' music='+MUSIC.face+' step='+MUSIC.step; }, 1600);
+  }, 300);
+}
+
+/* 主题参数（截图/分享用） */
+(function(){
+  const m = location.search.match(/theme=(dark|paper|cyber)/);
+  if(m){ theme = m[1]; applyTheme(); }
+})();
+
+/* 切到后台就静音：定时器 + 音频上下文都停 */
+document.addEventListener('visibilitychange', ()=>{
+  if(document.hidden){
+    musicStop();
+    MUSIC.face = -1;
+    if(MUSIC.ctx && MUSIC.ctx.state === 'running'){ try{ MUSIC.ctx.suspend(); }catch(e){} }
+  } else {
+    if(MUSIC.ctx){ try{ MUSIC.ctx.resume(); }catch(e){} }
+    if(MUSIC.on && audioUnlocked && !document.querySelector('#splash')){ MUSIC.face = -1; musicStart(faceIdx); }
+  }
+});
+window.addEventListener('pagehide', ()=>{ musicStop(); MUSIC.face = -1; });
+window.addEventListener('blur', ()=>{ if(!MUSIC.on) return; });
+
+/* 启动（等所有模块定义完再跑，避免 TDZ） */
+var audioUnlocked = false;
+function unlockAudio(){
+  if(audioUnlocked) return; audioUnlocked = true;
+  try{ actx().resume(); }catch(e){}
+  if(MUSIC.on) musicStart(faceIdx);
+}
+['pointerdown','touchstart','keydown'].forEach(ev=> window.addEventListener(ev, unlockAudio, {once:true}));
+
+buildPrism();
+if(window.__init) window.__init();
+</script>
+</body>
+</html>

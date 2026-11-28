@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>John Lee</title>
+<meta name="description" content="John Lee — 声音、内容与技术。">
+<style>
+:root{
+  --bg:#07070a; --bg2:#12111a; --ink:#efeade; --dim:#8d8794;
+  --gold:#c9a86a; --line:rgba(201,168,106,.22);
+  --card:rgba(255,255,255,.035); --card2:rgba(255,255,255,.07);
+  --serif:"Songti SC","STSong","Noto Serif SC",Georgia,serif;
+  --sans:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(110% 80% at 50% -10%, var(--bg2), var(--bg) 60%);
+  color:var(--ink);font-family:var(--sans);line-height:1.7;overflow-x:hidden}
+
+.grid-bg{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.3;
+  background-image:linear-gradient(rgba(201,168,106,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,106,.05) 1px, transparent 1px);
+  background-size:40px 40px;
+  mask-image:radial-gradient(75% 55% at 50% 18%, #000, transparent 76%);
+  -webkit-mask-image:radial-gradient(75% 55% at 50% 18%, #000, transparent 76%)}
+
+.wrap{max-width:620px;margin:0 auto;padding:0 18px;position:relative;z-index:2}
+
+/* ── 顶部：姓名 + 联系（常显） ───────────────── */
+.top{padding:64px 18px 26px;max-width:620px;margin:0 auto;position:relative;z-index:2}
+.eyebrow{font-family:var(--mono);font-size:9.5px;letter-spacing:.4em;color:var(--gold)}
+.name{font-family:var(--serif);font-size:clamp(34px,10vw,52px);letter-spacing:.04em;font-weight:500;
+  line-height:1.05;margin:10px 0 0}
+.sub{margin-top:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.34em;color:var(--dim)}
+.lead{margin-top:14px;font-size:12.5px;color:var(--dim);line-height:1.85;max-width:30em}
+.lead b{color:var(--ink);font-weight:600}
+
+.quick{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.qchip{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;
+  letter-spacing:.02em;color:var(--ink);text-decoration:none;border:1px solid var(--line);
+  border-radius:9px;padding:7px 11px;background:rgba(0,0,0,.3);transition:.18s}
+.qchip:hover{border-color:var(--gold);color:var(--gold)}
+.qchip i{font-style:normal;color:var(--gold);font-size:9.5px;letter-spacing:.16em}
+
+/* ── 折叠板块（新增板块：复制一个 details 块即可） ── */
+.sections{display:flex;flex-direction:column;gap:9px;padding:6px 0 40px}
+details.sec{border:1px solid var(--line);border-radius:13px;background:var(--card);overflow:hidden;
+  transition:border-color .2s}
+details.sec[open]{border-color:rgba(201,168,106,.42);background:var(--card2)}
+details.sec summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;
+  padding:13px 14px;user-select:none}
+details.sec summary::-webkit-details-marker{display:none}
+.sec .num{font-family:var(--mono);font-size:9.5px;color:var(--gold);opacity:.7;width:18px;flex:none}
+.sec .ttl{font-size:13.5px;font-weight:600;letter-spacing:.1em}
+.sec .cnt{font-family:var(--mono);font-size:10px;color:var(--dim);margin-left:2px}
+.sec .arrow{margin-left:auto;color:var(--gold);opacity:.55;font-size:11px;transition:transform .2s}
+details.sec[open] .arrow{transform:rotate(90deg)}
+.sec .body{padding:0 14px 14px;border-top:1px dashed var(--line);padding-top:12px}
+
+/* 条目 */
+.item{display:flex;gap:11px;align-items:flex-start;padding:9px 0;color:inherit;text-decoration:none}
+.item+.item{border-top:1px solid rgba(255,255,255,.05)}
+.item .ic{width:26px;height:26px;flex:none;border-radius:8px;display:grid;place-items:center;
+  border:1px solid rgba(201,168,106,.28);color:var(--gold);font-family:var(--serif);font-size:12px;
+  background:rgba(201,168,106,.07)}
+.item .tx{min-width:0;flex:1}
+.item h3{font-size:12.5px;font-weight:600;letter-spacing:.02em;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.item h3 em{font-style:normal;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:var(--gold);
+  border:1px solid rgba(201,168,106,.38);border-radius:99px;padding:0 6px}
+.item p{font-size:11px;color:var(--dim);margin-top:2px;line-height:1.7}
+.item a{color:inherit;text-decoration:none}
+.item a:hover h3{color:var(--gold)}
+.item .go{color:var(--gold);opacity:.45;font-size:11px;align-self:center;flex:none}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;color:var(--dim);
+  border:1px solid var(--line);border-radius:7px;padding:5px 9px;background:rgba(0,0,0,.25)}
+.chip.k{color:var(--gold);border-color:rgba(201,168,106,.34)}
+
+/* 联系列表 */
+.crow{display:flex;align-items:center;gap:10px;padding:10px 0;text-decoration:none;color:inherit}
+.crow+.crow{border-top:1px solid rgba(255,255,255,.05)}
+.crow .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;color:var(--dim);width:46px;flex:none}
+.crow .v{font-family:var(--mono);font-size:12.5px;word-break:break-all}
+.crow .go{margin-left:auto;color:var(--gold);opacity:.4;font-size:11px;flex:none}
+.crow:hover .v{color:var(--gold)}
+
+.note{font-size:10.5px;color:var(--dim);line-height:1.8;margin-top:10px}
+.note b{color:var(--gold)}
+
+footer{text-align:center;padding:18px 0 26px;font-family:var(--mono);font-size:9px;
+  letter-spacing:.18em;color:var(--dim);border-top:1px solid var(--line);max-width:620px;margin:0 auto}
+
+@media (max-width:430px){
+  .top{padding:52px 18px 20px}
+  section{padding:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<!-- ═══════════ 顶部：姓名 + 主要联系（常显，不折叠） ═══════════ -->
+<header class="top">
+  <div class="eyebrow">JOHN LEE</div>
+  <h1 class="name">John Lee</h1>
+  <div class="sub">声 音 · 内 容 · 技 术</div>
+  <p class="lead">
+    配音、录音、剪辑、导演，一条声音内容从头做到尾。<br>
+    <b>也会写网页、搭本地模型，能自己把东西跑起来。</b>
+  </p>
+  <div class="quick">
+    <a class="qchip" href="tel:19887120623"><i>TEL</i>198 8712 0623</a>
+    <a class="qchip" href="mailto:james2900386029@163.com"><i>MAIL</i>james2900386029@163.com</a>
+    <span class="qchip"><i>WX</i>John19887120623</span>
+    <span class="qchip"><i>QQ</i>2900386029</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="sections">
+
+    <!-- ── 01 作品 ── -->
+    <details class="sec">
+      <summary>
+        <span class="num">01</span>
+        <span class="ttl">作 品</span>
+        <span class="cnt">3</span>
+        <span class="arrow">›</span>
+      </summary>
+      <div class="body">
+        <div class="item">
+          <span class="ic">光</span>
+          <div class="tx">
+            <h3>逐光 <em>已出版</em></h3>
+            <p>红色主题有声剧本杀，负责剪辑与配音，含全剧声音设计与角色演绎。</p>
+          </div>
+        </div>
+        <a class="item" href="./huanlewu.html">
+          <span class="ic">乐</span>
+          <div class="tx">
+            <h3>约翰李的欢乐屋 <em>九合一</em></h3>
+            <p>九个小游戏的合集站点：界面、动效、音效与规则全部自制，单文件运行。</p>
+          </div>
+          <span class="go">›</span>
+        </a>
+        <a class="item" href="./xuange.html">
+          <span class="ic">玄</span>
+          <div class="tx">
+            <h3>玄学阁 <em>自建站点</em></h3>
+            <p>三面体玄学应用，17 个模块，单文件离线运行，图形、文案、音效全部自制。</p>
+          </div>
+          <span class="go">›</span>
+        </a>
+      </div>
+    </details>
+
+    <!-- ── 02 技能 ── -->
+    <details class="sec">
+      <summary>
+        <span class="num">02</span>
+        <span class="ttl">技 能</span>
+        <span class="cnt">12</span>
+        <span class="arrow">›</span>
+      </summary>
+      <div class="body">
+        <div class="chips">
+          <span class="chip k">普通话二级甲等</span>
+          <span class="chip k">CET-4</span>
+          <span class="chip">配音</span><span class="chip">录音</span><span class="chip">导演</span>
+          <span class="chip">音频剪辑</span><span class="chip">AU</span><span class="chip">PR</span>
+          <span class="chip">DaVinci</span><span class="chip">WPS</span>
+          <span class="chip">前端 · 单文件网页</span><span class="chip">DSH / Ollama</span>
+        </div>
+      </div>
+    </details>
+
+    <!-- ── 03 关于 ── -->
+    <details class="sec">
+      <summary>
+        <span class="num">03</span>
+        <span class="ttl">关 于</span>
+        <span class="arrow">›</span>
+      </summary>
+      <div class="body">
+        <div class="item">
+          <span class="ic">话</span>
+          <div class="tx">
+            <p>学的是怎么把话说清楚，练的是怎么把情绪送到人心里。做音频和写页面，本质是同一件事：先想清楚要给谁听，再决定怎么说。</p>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- ── 04 联系方式 ── -->
+    <details class="sec">
+      <summary>
+        <span class="num">04</span>
+        <span class="ttl">联 系</span>
+        <span class="cnt">4</span>
+        <span class="arrow">›</span>
+      </summary>
+      <div class="body">
+        <a class="crow" href="tel:19887120623"><span class="k">电话</span><span class="v">198 8712 0623</span><span class="go">›</span></a>
+        <a class="crow" href="mailto:james2900386029@163.com"><span class="k">邮箱</span><span class="v">james2900386029@163.com</span><span class="go">›</span></a>
+        <div class="crow"><span class="k">微信</span><span class="v">John19887120623</span></div>
+        <div class="crow"><span class="k">QQ</span><span class="v">2900386029</span></div>
+        <p class="note">电话可直接拨，邮箱可直接写；微信与 QQ 复制搜索。</p>
+      </div>
+    </details>
+
+    <!--
+      ═══ 新增板块模板（复制整块，改编号/标题/内容即可）═══
+      <details class="sec">
+        <summary>
+          <span class="num">05</span>
+          <span class="ttl">标 题</span>
+          <span class="cnt">2</span>
+          <span class="arrow">›</span>
+        </summary>
+        <div class="body">
+          <div class="item">
+            <span class="ic">字</span>
+            <div class="tx"><h3>条目标题 <em>标签</em></h3><p>一句说明。</p></div>
+          </div>
+        </div>
+      </details>
+      ══════════════════════════════════════════════════
+    -->
+
+  </div>
+</div>
+
+<footer>© 2026 JOHN LEE</footer>
+
+<script>
+/* 只做一件事：打开一个板块时，收起其它板块（想同时展开就删掉这段） */
+document.querySelectorAll('details.sec').forEach(d=>{
+  d.addEventListener('toggle', ()=>{
+    if(d.open) document.querySelectorAll('details.sec[open]').forEach(o=>{ if(o!==d) o.open=false; });
+  });
+});
+</script>
+</body>
+</html>
