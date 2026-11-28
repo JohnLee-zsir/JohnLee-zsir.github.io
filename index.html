@@ -7,242 +7,316 @@
 <meta name="description" content="John Lee — 声音、内容与技术。">
 <style>
 :root{
-  --bg:#07070a; --bg2:#12111a; --ink:#efeade; --dim:#8d8794;
-  --gold:#c9a86a; --line:rgba(201,168,106,.22);
-  --card:rgba(255,255,255,.035); --card2:rgba(255,255,255,.07);
-  --serif:"Songti SC","STSong","Noto Serif SC",Georgia,serif;
-  --sans:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  --bg:#ffffff; --bg2:#f5f6f8; --line:#e8e9ec; --line2:#f0f1f3;
+  --ink:#0d0e10; --ink2:#3a3d42; --dim:#83878f;
+  --accent:#ff6900; --accent2:#ff8a33; --accent-soft:#fff2e8;
+  --sans:"PingFang SC","MiSans","HarmonyOS Sans SC",system-ui,-apple-system,"Microsoft YaHei",sans-serif;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --r:22px;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-body{background:radial-gradient(110% 80% at 50% -10%, var(--bg2), var(--bg) 60%);
-  color:var(--ink);font-family:var(--sans);line-height:1.7;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
 
-.grid-bg{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.3;
-  background-image:linear-gradient(rgba(201,168,106,.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(201,168,106,.05) 1px, transparent 1px);
-  background-size:40px 40px;
-  mask-image:radial-gradient(75% 55% at 50% 18%, #000, transparent 76%);
-  -webkit-mask-image:radial-gradient(75% 55% at 50% 18%, #000, transparent 76%)}
+/* 顶栏 */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line)}
+.nav .inner{max-width:1000px;margin:0 auto;padding:0 24px;height:58px;display:flex;align-items:center;gap:26px}
+.logo{font-weight:800;font-size:15px;letter-spacing:.06em}
+.logo i{font-style:normal;color:var(--accent)}
+.nav a.nlink{font-size:13px;color:var(--ink2);text-decoration:none;transition:.16s;letter-spacing:.02em}
+.nav a.nlink:hover{color:var(--accent)}
+.nav .sp{flex:1}
+.nav .cta{background:var(--ink);color:#fff;font-size:12.5px;padding:8px 16px;border-radius:999px;
+  text-decoration:none;letter-spacing:.02em;transition:.16s}
+.nav .cta:hover{background:var(--accent)}
 
-.wrap{max-width:620px;margin:0 auto;padding:0 18px;position:relative;z-index:2}
+/* Hero */
+.hero{padding:72px 0 40px;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--dim);
+  border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:#fff}
+.eyebrow b{color:var(--accent);font-weight:600}
+.hero h1{font-size:clamp(40px,8.4vw,76px);line-height:1.05;letter-spacing:-.02em;font-weight:800;
+  margin:24px 0 0}
+.hero h1 span{color:var(--accent)}
+.hero .sub{margin:18px auto 0;max-width:32em;font-size:15.5px;color:var(--ink2);line-height:1.85}
+.hero .sub b{font-weight:700}
+.actions{display:flex;gap:12px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 24px;border-radius:999px;
+  text-decoration:none;font-size:14px;font-weight:600;letter-spacing:.01em;transition:.18s;border:1px solid transparent}
+.btn.solid{background:var(--accent);color:#fff;box-shadow:0 8px 22px rgba(255,105,0,.22)}
+.btn.solid:hover{background:#f05f00;box-shadow:0 10px 26px rgba(255,105,0,.3)}
+.btn.line{border-color:var(--line);color:var(--ink);background:#fff}
+.btn.line:hover{border-color:var(--ink)}
 
-/* ── 顶部：姓名 + 联系（常显） ───────────────── */
-.top{padding:64px 18px 26px;max-width:620px;margin:0 auto;position:relative;z-index:2}
-.eyebrow{font-family:var(--mono);font-size:9.5px;letter-spacing:.4em;color:var(--gold)}
-.name{font-family:var(--serif);font-size:clamp(34px,10vw,52px);letter-spacing:.04em;font-weight:500;
-  line-height:1.05;margin:10px 0 0}
-.sub{margin-top:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.34em;color:var(--dim)}
-.lead{margin-top:14px;font-size:12.5px;color:var(--dim);line-height:1.85;max-width:30em}
-.lead b{color:var(--ink);font-weight:600}
+/* 大横幅卡片 */
+.banner{margin:44px auto 0;max-width:1000px;padding:0 24px}
+.banner .inner{border-radius:28px;overflow:hidden;position:relative;padding:56px 40px;
+  background:linear-gradient(120deg,#17181b 0%,#2a1a10 46%,#4a2408 100%);color:#fff;
+  display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.banner .inner::after{content:"";position:absolute;right:-8%;top:-40%;width:52%;aspect-ratio:1;
+  border-radius:50%;background:radial-gradient(circle,rgba(255,138,51,.55),transparent 64%);filter:blur(6px)}
+.banner .bt{position:relative;z-index:2}
+.banner .k{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:rgba(255,255,255,.5)}
+.banner h2{font-size:clamp(24px,4.6vw,36px);font-weight:800;letter-spacing:-.01em;margin-top:12px;line-height:1.25}
+.banner p{margin-top:12px;font-size:13.5px;color:rgba(255,255,255,.68);max-width:34em;line-height:1.85}
+.banner .chiprow{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap;position:relative;z-index:2}
+.banner .chip{font-size:11.5px;color:rgba(255,255,255,.88);background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:5px 12px}
 
-.quick{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
-.qchip{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;
-  letter-spacing:.02em;color:var(--ink);text-decoration:none;border:1px solid var(--line);
-  border-radius:9px;padding:7px 11px;background:rgba(0,0,0,.3);transition:.18s}
-.qchip:hover{border-color:var(--gold);color:var(--gold)}
-.qchip i{font-style:normal;color:var(--gold);font-size:9.5px;letter-spacing:.16em}
+/* 区块 */
+section{padding:76px 0 0}
+.s-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:26px}
+.s-head .l{min-width:0}
+.s-head .k{font-family:var(--mono);font-size:11px;letter-spacing:.28em;color:var(--accent);text-transform:uppercase}
+.s-head h2{font-size:clamp(24px,3.6vw,32px);font-weight:800;letter-spacing:-.01em;margin-top:8px}
+.s-head p{font-size:13.5px;color:var(--dim);margin-top:6px}
+.s-head a{font-size:13px;color:var(--dim);text-decoration:none;flex:none}
+.s-head a:hover{color:var(--accent)}
 
-/* ── 折叠板块（新增板块：复制一个 details 块即可） ── */
-.sections{display:flex;flex-direction:column;gap:9px;padding:6px 0 40px}
-details.sec{border:1px solid var(--line);border-radius:13px;background:var(--card);overflow:hidden;
-  transition:border-color .2s}
-details.sec[open]{border-color:rgba(201,168,106,.42);background:var(--card2)}
-details.sec summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;
-  padding:13px 14px;user-select:none}
-details.sec summary::-webkit-details-marker{display:none}
-.sec .num{font-family:var(--mono);font-size:9.5px;color:var(--gold);opacity:.7;width:18px;flex:none}
-.sec .ttl{font-size:13.5px;font-weight:600;letter-spacing:.1em}
-.sec .cnt{font-family:var(--mono);font-size:10px;color:var(--dim);margin-left:2px}
-.sec .arrow{margin-left:auto;color:var(--gold);opacity:.55;font-size:11px;transition:transform .2s}
-details.sec[open] .arrow{transform:rotate(90deg)}
-.sec .body{padding:0 14px 14px;border-top:1px dashed var(--line);padding-top:12px}
+/* 作品卡 */
+.wgroup+.wgroup{margin-top:30px}
+.wg-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;
+  padding-bottom:10px;border-bottom:1px solid var(--line)}
+.wg-k{font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--ink)}
+.wg-c{font-family:var(--mono);font-size:10.5px;color:var(--dim);
+  border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.wg-head::after{content:"";flex:1}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.wgroup.single .grid{grid-template-columns:1fr}
+.card.wide{flex-direction:row;align-items:stretch}
+.card.wide .thumb{width:34%;min-width:180px;height:auto;min-height:170px;flex:none}
+.card.wide .body{display:flex;flex-direction:column;justify-content:center}
+.card{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff;
+  text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:.2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(13,14,16,.08);border-color:#dcdde1}
+.card .thumb{height:150px;position:relative;display:grid;place-items:center;color:#fff;font-weight:800;
+  font-family:var(--mono);font-size:54px;letter-spacing:.04em;opacity:.95}
+.t1{background:linear-gradient(135deg,#7a1616,#c0392b 55%,#e05a3d)}
+.t2{background:linear-gradient(135deg,#123a26,#1f6b46 55%,#3fa06a)}
+.t3{background:linear-gradient(135deg,#1b1b2e,#3b2a63 55%,#6a4fb0)}
+.t4{background:linear-gradient(135deg,#0f2a33,#1c5566 55%,#2f8fa8)}
+.t5{background:linear-gradient(135deg,#2a1f14,#5c3d1e 55%,#9a6b33)}
+.card .thumb span{opacity:.34;text-shadow:0 4px 18px rgba(0,0,0,.35)}
+.card .thumb em{position:absolute;left:14px;top:14px;font-style:normal;font-size:10px;letter-spacing:.12em;
+  border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:3px 9px;font-family:var(--mono)}
+.card .body{padding:16px 18px 18px}
+.card h3{font-size:16px;font-weight:700;letter-spacing:-.01em}
+.card p{font-size:12.5px;color:var(--dim);margin-top:6px;line-height:1.75}
+.card .meta{margin-top:12px;font-family:var(--mono);font-size:10.5px;color:var(--dim);letter-spacing:.06em}
 
-/* 条目 */
-.item{display:flex;gap:11px;align-items:flex-start;padding:9px 0;color:inherit;text-decoration:none}
-.item+.item{border-top:1px solid rgba(255,255,255,.05)}
-.item .ic{width:26px;height:26px;flex:none;border-radius:8px;display:grid;place-items:center;
-  border:1px solid rgba(201,168,106,.28);color:var(--gold);font-family:var(--serif);font-size:12px;
-  background:rgba(201,168,106,.07)}
-.item .tx{min-width:0;flex:1}
-.item h3{font-size:12.5px;font-weight:600;letter-spacing:.02em;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.item h3 em{font-style:normal;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:var(--gold);
-  border:1px solid rgba(201,168,106,.38);border-radius:99px;padding:0 6px}
-.item p{font-size:11px;color:var(--dim);margin-top:2px;line-height:1.7}
-.item a{color:inherit;text-decoration:none}
-.item a:hover h3{color:var(--gold)}
-.item .go{color:var(--gold);opacity:.45;font-size:11px;align-self:center;flex:none}
+/* 技能 */
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{font-size:12.5px;color:var(--ink2);border:1px solid var(--line);border-radius:999px;
+  padding:8px 15px;background:#fff}
+.chip.k{border-color:rgba(255,105,0,.32);background:var(--accent-soft);color:#c95000;font-weight:600}
+.skillgroups{display:flex;flex-direction:column;gap:18px}
+.sg-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;color:var(--dim);margin-bottom:10px}
 
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;color:var(--dim);
-  border:1px solid var(--line);border-radius:7px;padding:5px 9px;background:rgba(0,0,0,.25)}
-.chip.k{color:var(--gold);border-color:rgba(201,168,106,.34)}
+/* 联系 */
+.contacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.c{border:1px solid var(--line);border-radius:18px;padding:18px 20px;text-decoration:none;color:inherit;
+  display:flex;flex-direction:column;gap:6px;transition:.2s;background:#fff}
+.c:hover{border-color:#dcdde1;background:var(--bg2)}
+.c .k{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--dim)}
+.c .v{font-size:15px;font-weight:600;word-break:break-all}
+.c .go{font-size:11.5px;color:var(--accent);margin-top:2px}
 
-/* 联系列表 */
-.crow{display:flex;align-items:center;gap:10px;padding:10px 0;text-decoration:none;color:inherit}
-.crow+.crow{border-top:1px solid rgba(255,255,255,.05)}
-.crow .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;color:var(--dim);width:46px;flex:none}
-.crow .v{font-family:var(--mono);font-size:12.5px;word-break:break-all}
-.crow .go{margin-left:auto;color:var(--gold);opacity:.4;font-size:11px;flex:none}
-.crow:hover .v{color:var(--gold)}
+/* 页脚 */
+footer{margin-top:72px;border-top:1px solid var(--line);padding:30px 0 40px;background:var(--bg2)}
+footer .in{max-width:1000px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;
+  gap:16px;flex-wrap:wrap;font-size:12px;color:var(--dim)}
+footer b{color:var(--ink);font-weight:700}
 
-.note{font-size:10.5px;color:var(--dim);line-height:1.8;margin-top:10px}
-.note b{color:var(--gold)}
-
-footer{text-align:center;padding:18px 0 26px;font-family:var(--mono);font-size:9px;
-  letter-spacing:.18em;color:var(--dim);border-top:1px solid var(--line);max-width:620px;margin:0 auto}
-
-@media (max-width:430px){
-  .top{padding:52px 18px 20px}
-  section{padding:0}
+@media (max-width:720px){
+  .grid,.contacts{grid-template-columns:1fr}
+  .hero{padding:48px 0 26px}
+  .banner .inner{padding:36px 24px;border-radius:22px}
+  section{padding:48px 0 0}
+  .nav .inner{gap:14px;height:54px}
+  .nav a.nlink.hide{display:none}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="grid-bg"></div>
 
-<!-- ═══════════ 顶部：姓名 + 主要联系（常显，不折叠） ═══════════ -->
-<header class="top">
-  <div class="eyebrow">JOHN LEE</div>
-  <h1 class="name">John Lee</h1>
-  <div class="sub">声 音 · 内 容 · 技 术</div>
-  <p class="lead">
+<nav class="nav">
+  <div class="inner">
+    <div class="logo">John<i> Lee</i></div>
+    <span class="sp"></span>
+    <a class="nlink hide" href="#works">作品</a>
+    <a class="nlink hide" href="#skills">技能</a>
+    <a class="nlink" href="#contact">联系</a>
+    <a class="cta" href="mailto:james2900386029@163.com">写 邮 件</a>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">声音 · 内容 · 技术 <b>全流程</b></div>
+  <h1>把声音做完，<br>也把站点<span>跑起来</span>。</h1>
+  <p class="sub">
     配音、录音、剪辑、导演，一条声音内容从头做到尾。<br>
     <b>也会写网页、搭本地模型，能自己把东西跑起来。</b>
   </p>
-  <div class="quick">
-    <a class="qchip" href="tel:19887120623"><i>TEL</i>198 8712 0623</a>
-    <a class="qchip" href="mailto:james2900386029@163.com"><i>MAIL</i>james2900386029@163.com</a>
-    <span class="qchip"><i>WX</i>John19887120623</span>
-    <span class="qchip"><i>QQ</i>2900386029</span>
+  <div class="actions">
+    <a class="btn solid" href="#works">看作品 →</a>
+    <a class="btn line" href="#contact">联系我</a>
   </div>
 </header>
 
-<div class="wrap">
-  <div class="sections">
-
-    <!-- ── 01 作品 ── -->
-    <details class="sec">
-      <summary>
-        <span class="num">01</span>
-        <span class="ttl">作 品</span>
-        <span class="cnt">3</span>
-        <span class="arrow">›</span>
-      </summary>
-      <div class="body">
-        <div class="item">
-          <span class="ic">光</span>
-          <div class="tx">
-            <h3>逐光 <em>已出版</em></h3>
-            <p>红色主题有声剧本杀，负责剪辑与配音，含全剧声音设计与角色演绎。</p>
-          </div>
-        </div>
-        <a class="item" href="./huanlewu.html">
-          <span class="ic">乐</span>
-          <div class="tx">
-            <h3>约翰李的欢乐屋 <em>九合一</em></h3>
-            <p>九个小游戏的合集站点：界面、动效、音效与规则全部自制，单文件运行。</p>
-          </div>
-          <span class="go">›</span>
-        </a>
-        <a class="item" href="./xuange.html">
-          <span class="ic">玄</span>
-          <div class="tx">
-            <h3>玄学阁 <em>自建站点</em></h3>
-            <p>三面体玄学应用，17 个模块，单文件离线运行，图形、文案、音效全部自制。</p>
-          </div>
-          <span class="go">›</span>
-        </a>
-      </div>
-    </details>
-
-    <!-- ── 02 技能 ── -->
-    <details class="sec">
-      <summary>
-        <span class="num">02</span>
-        <span class="ttl">技 能</span>
-        <span class="cnt">12</span>
-        <span class="arrow">›</span>
-      </summary>
-      <div class="body">
-        <div class="chips">
-          <span class="chip k">普通话二级甲等</span>
-          <span class="chip k">CET-4</span>
-          <span class="chip">配音</span><span class="chip">录音</span><span class="chip">导演</span>
-          <span class="chip">音频剪辑</span><span class="chip">AU</span><span class="chip">PR</span>
-          <span class="chip">DaVinci</span><span class="chip">WPS</span>
-          <span class="chip">前端 · 单文件网页</span><span class="chip">DSH / Ollama</span>
-        </div>
-      </div>
-    </details>
-
-    <!-- ── 03 关于 ── -->
-    <details class="sec">
-      <summary>
-        <span class="num">03</span>
-        <span class="ttl">关 于</span>
-        <span class="arrow">›</span>
-      </summary>
-      <div class="body">
-        <div class="item">
-          <span class="ic">话</span>
-          <div class="tx">
-            <p>学的是怎么把话说清楚，练的是怎么把情绪送到人心里。做音频和写页面，本质是同一件事：先想清楚要给谁听，再决定怎么说。</p>
-          </div>
-        </div>
-      </div>
-    </details>
-
-    <!-- ── 04 联系方式 ── -->
-    <details class="sec">
-      <summary>
-        <span class="num">04</span>
-        <span class="ttl">联 系</span>
-        <span class="cnt">4</span>
-        <span class="arrow">›</span>
-      </summary>
-      <div class="body">
-        <a class="crow" href="tel:19887120623"><span class="k">电话</span><span class="v">198 8712 0623</span><span class="go">›</span></a>
-        <a class="crow" href="mailto:james2900386029@163.com"><span class="k">邮箱</span><span class="v">james2900386029@163.com</span><span class="go">›</span></a>
-        <div class="crow"><span class="k">微信</span><span class="v">John19887120623</span></div>
-        <div class="crow"><span class="k">QQ</span><span class="v">2900386029</span></div>
-        <p class="note">电话可直接拨，邮箱可直接写；微信与 QQ 复制搜索。</p>
-      </div>
-    </details>
-
-    <!--
-      ═══ 新增板块模板（复制整块，改编号/标题/内容即可）═══
-      <details class="sec">
-        <summary>
-          <span class="num">05</span>
-          <span class="ttl">标 题</span>
-          <span class="cnt">2</span>
-          <span class="arrow">›</span>
-        </summary>
-        <div class="body">
-          <div class="item">
-            <span class="ic">字</span>
-            <div class="tx"><h3>条目标题 <em>标签</em></h3><p>一句说明。</p></div>
-          </div>
-        </div>
-      </details>
-      ══════════════════════════════════════════════════
-    -->
-
+<div class="banner">
+  <div class="inner">
+    <div class="bt">
+      <div class="k">ABOUT</div>
+      <h2>学的是怎么把话说清楚，<br>练的是怎么把情绪送到人心里。</h2>
+      <p>配音、录音、声音设计、音频导演，从演绎到后期一个人跟到底。
+        同时写前端、跑本地模型，能独立交付单文件离线应用。</p>
+      <p>有声剧本杀的角色演绎也好，自制网页和小工具也好，干的都是同一件事：
+        先想清楚给谁听，再决定怎么说。</p>
+    </div>
+    <div class="chiprow">
+      <span class="chip">普通话二级甲等</span>
+      <span class="chip">CET-4</span>
+      <span class="chip">自建站点</span>
+    </div>
   </div>
 </div>
 
-<footer>© 2026 JOHN LEE</footer>
+<section id="works" class="wrap">
+  <div class="s-head">
+    <div class="l">
+      <div class="k">Works</div>
+      <h2>作 品</h2>
+      <p>声音与站点，两件事都自己从头做。</p>
+    </div>
+  </div>
+  <div class="wgroup">
+    <div class="wg-head">
+      <span class="wg-k">01 / 网页与工具</span>
+      <span class="wg-c">2</span>
+    </div>
+    <div class="grid">
+      <a class="card" href="./huanlewu.html">
+        <div class="thumb t2"><span>01</span><em>九合一</em></div>
+        <div class="body">
+          <h3>约翰李的欢乐屋</h3>
+          <p>九个小游戏的合集站点，界面、动效、音效与规则全部自制，单文件运行。</p>
+          <div class="meta">站点 · 设计与开发</div>
+        </div>
+      </a>
+      <a class="card" href="./xuange.html">
+        <div class="thumb t3"><span>02</span><em>自建站点</em></div>
+        <div class="body">
+          <h3>玄学阁</h3>
+          <p>三面体玄学应用，17 个模块，单文件离线运行，图形、文案、音效全部自制。</p>
+          <div class="meta">站点 · 设计与开发</div>
+        </div>
+      </a>
+    </div>
+  </div>
 
-<script>
-/* 只做一件事：打开一个板块时，收起其它板块（想同时展开就删掉这段） */
-document.querySelectorAll('details.sec').forEach(d=>{
-  d.addEventListener('toggle', ()=>{
-    if(d.open) document.querySelectorAll('details.sec[open]').forEach(o=>{ if(o!==d) o.open=false; });
-  });
-});
-</script>
+  <div class="wgroup">
+    <div class="wg-head">
+      <span class="wg-k">02 / 声音作品</span>
+      <span class="wg-c">3</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="thumb t1"><span>03</span><em>已出版</em></div>
+        <div class="body">
+          <h3>逐光</h3>
+          <p>红色主题有声剧本杀。负责剪辑与配音，含全剧声音设计与角色演绎。</p>
+          <div class="meta">有声剧本杀 · 剪辑 / 配音</div>
+        </div>
+      </div>
+      <a class="card" href="https://xima.tv/1_bZJqSc?_sonic=0" target="_blank" rel="noopener">
+        <div class="thumb t4"><span>04</span><em>喜马拉雅 ↗</em></div>
+        <div class="body">
+          <h3>朱祁镇返乡记</h3>
+          <p>配音、录音、导演、剪辑，全流程独立完成。</p>
+          <div class="meta">音频剧 · 配音 / 录音 / 导演 / 剪辑</div>
+        </div>
+      </a>
+      <a class="card" href="https://xima.tv/1_hsBZT5?_sonic=0" target="_blank" rel="noopener">
+        <div class="thumb t5"><span>05</span><em>喜马拉雅 ↗</em></div>
+        <div class="body">
+          <h3>夜阑京华</h3>
+          <p>配音、录音、导演、剪辑，全流程独立完成。</p>
+          <div class="meta">音频剧 · 配音 / 录音 / 导演 / 剪辑</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  </section>
+
+<section id="skills" class="wrap">
+  <div class="s-head">
+    <div class="l">
+      <div class="k">Skills</div>
+      <h2>技 能</h2>
+      <p>声音在前，工具在后。</p>
+    </div>
+  </div>
+  <div class="skillgroups">
+    <div class="sg">
+      <div class="sg-k">音频制作</div>
+      <div class="chips">
+        <span class="chip k">普通话二级甲等</span>
+        <span class="chip">配音</span><span class="chip">录音</span><span class="chip">导演</span>
+        <span class="chip">声音设计</span><span class="chip">音频剪辑</span>
+      </div>
+    </div>
+    <div class="sg">
+      <div class="sg-k">软件工具</div>
+      <div class="chips">
+        <span class="chip">AU</span><span class="chip">PR</span><span class="chip">DaVinci</span>
+        <span class="chip">WPS</span>
+      </div>
+    </div>
+    <div class="sg">
+      <div class="sg-k">开发 & AI</div>
+      <div class="chips">
+        <span class="chip k">CET-4</span>
+        <span class="chip">前端 · 单文件网页</span><span class="chip">交互与动效</span>
+        <span class="chip">DSH</span><span class="chip">Ollama 本地模型</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="wrap">
+  <div class="s-head">
+    <div class="l">
+      <div class="k">Contact</div>
+      <h2>联 系</h2>
+      <p>电话可直拨，邮箱可直接写。</p>
+    </div>
+  </div>
+  <div class="contacts">
+    <a class="c" href="tel:19887120623">
+      <span class="k">TEL</span><span class="v">198 8712 0623</span><span class="go">拨号 →</span>
+    </a>
+    <a class="c" href="mailto:james2900386029@163.com">
+      <span class="k">MAIL</span><span class="v">james2900386029@163.com</span><span class="go">写邮件 →</span>
+    </a>
+    <div class="c">
+      <span class="k">WECHAT</span><span class="v">John19887120623</span><span class="go">复制搜索</span>
+    </div>
+    <div class="c">
+      <span class="k">QQ</span><span class="v">2900386029</span><span class="go">复制搜索</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="in">
+    <div><b>John Lee</b> · 声音 · 内容 · 技术</div>
+    <div>© 2026 JOHN LEE</div>
+  </div>
+</footer>
+
 </body>
 </html>
