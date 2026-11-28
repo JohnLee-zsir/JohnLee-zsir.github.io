@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>玄学阁 v1.26</title>
+<title>玄学阁 v1.29</title>
 <style>
 :root{
   --bg:#07070a; --bg2:#12111a; --ink:#efeade; --dim:#918b99;
@@ -603,7 +603,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 <div class="bar" id="bar">
   <button class="back" id="back">←</button>
   <span class="brand">玄学阁</span>
-  <span class="ver" id="ver">v1.26</span>
+  <span class="ver" id="ver">v1.29</span>
   <button class="finalbtn" id="finalBtn"><span>万 法 归 宗</span></button>
   <span class="sp"></span>
   <span class="dot d1" data-theme="dark"></span>
@@ -635,7 +635,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
     </label>
     <p class="sp-hint" id="spHint">勾选后轻点入阁 · 声音随之而起</p>
     <div class="sp-trigram">☰ ☱ ☲ ☳ ☴ ☵ ☶ ☷</div>
-    <div class="sp-ver">v1.26 · 玄学阁</div>
+    <div class="sp-ver">v1.29 · 玄学阁</div>
   </div>
 </div>
 
@@ -661,7 +661,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 <script>
 /* ================= 基础 ================= */
 const $ = s => document.querySelector(s);
-const VERSION = '1.26';
+const VERSION = '1.29';
 const LS = {
   get(k,d){ try{ const v=localStorage.getItem('xg_'+k); return v?JSON.parse(v):d; }catch(e){ return d; } },
   set(k,v){ try{ localStorage.setItem('xg_'+k, JSON.stringify(v)); }catch(e){} }
@@ -2755,7 +2755,8 @@ function renderSettings(){
         <div class="ct">玄 学 阁</div>
         <div class="cs">A SMALL PLACE FOR UNKNOWNS</div>
         <div class="s-crole"><span>企划 · 出品</span><b>John Lee</b></div>
-        <div class="s-crole"><span>设计 · 文案</span><b>帕瓦</b></div>
+        <div class="s-crole"><span>设计 · 文案</span><b>John Lee</b></div>
+        <div class="s-crole"><span>技术协助</span><b>Power</b></div>
         <div class="s-crole"><span>图形 · 图标</span><b>内联 SVG 手绘</b></div>
         <div class="s-crole"><span>音乐 · 音效</span><b>Web Audio 实时合成</b></div>
         <div class="s-crole"><span>依赖</span><b>无</b></div>
@@ -2766,7 +2767,9 @@ function renderSettings(){
     <div class="s-sec">
       <div class="s-title">版本记录</div>
       <div class="s-ver">
-        <div class="s-vitem"><div class="s-vhead"><b>v1.26</b><span>当前 · 2026-11</span></div>
+        <div class="s-vitem"><div class="s-vhead"><b>v1.27</b><span>当前 · 2026-11</span></div>
+          <ul><li>制作名单加入署名行</li></ul></div>
+        <div class="s-vitem"><div class="s-vhead"><b>v1.26</b><span>2026-11</span></div>
           <ul><li>切到后台自动静音：停调度并挂起音频上下文，回来自动接上</li></ul></div>
         <div class="s-vitem"><div class="s-vhead"><b>v1.25</b><span>2026-11</span></div>
           <ul><li>开屏闸门改严：必须填完生日并勾选协议，再点「入」才进入</li>
