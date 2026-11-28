@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>玄学阁 v1.29</title>
+<title>玄学阁 v1.30</title>
 <style>
 :root{
   --bg:#07070a; --bg2:#12111a; --ink:#efeade; --dim:#918b99;
@@ -51,7 +51,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 /* ===== 三面体 ===== */
 .splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;overflow:hidden;
   background:radial-gradient(80% 60% at 50% 38%, #171420, #06050a 72%);transition:opacity .8s, transform .8s}
-.splash.out{opacity:0;transform:scale(1.06);pointer-events:none}
+.splash.out{opacity:0;pointer-events:none}
 .sp-bg{position:absolute;inset:-20%;background:
   radial-gradient(closest-side, rgba(201,168,106,.16), transparent 70%) 50% 42%/40% 40% no-repeat,
   radial-gradient(closest-side, rgba(120,90,200,.14), transparent 70%) 20% 80%/50% 50% no-repeat;
@@ -106,6 +106,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   justify-content:center;perspective:1600px;overflow:hidden;padding-bottom:8px}
 .stage.hide{display:none}
 .prism{position:relative;width:min(84vw,380px);height:min(72vh,540px);transform-style:preserve-3d;
+  will-change:transform;backface-visibility:hidden;
   transition:transform .85s cubic-bezier(.2,.85,.2,1);cursor:grab;user-select:none}
 .prism:active{cursor:grabbing}
 .pface .sweep{position:absolute;left:0;right:0;top:0;height:2px;overflow:hidden;border-radius:14px 14px 0 0;
@@ -119,6 +120,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 .pface::after{content:"";position:absolute;right:0;top:0;bottom:0;width:10px;border-radius:0 14px 14px 0;
   background:linear-gradient(270deg,rgba(0,0,0,.3),transparent);pointer-events:none}
 .pface{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;
+  will-change:transform;transform:translateZ(0);-webkit-font-smoothing:antialiased;
   padding:18px 14px;border-radius:14px;border:1px solid var(--line);box-shadow:0 26px 60px rgba(0,0,0,.5);
   background:
     radial-gradient(120% 70% at 50% -10%, color-mix(in srgb, var(--fc,#c9a86a) 13%, transparent), transparent 62%),
@@ -590,7 +592,47 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
-@media (min-width:700px){ .prism{width:min(60vw,420px)} }
+@media (min-width:900px){
+  .prism{width:min(46vw,560px);height:clamp(420px, calc(100vh - 230px), 620px)}
+  .mod{max-width:760px;padding:6px 26px 34px}
+  .mheadText h2{font-size:22px}
+  .mheadText p{font-size:13px}
+  .finalbtn{height:34px;padding:0 22px;font-size:13px;letter-spacing:.26em}
+  .navbtn{width:58px;height:58px;font-size:27px}
+  .facetabs button{min-width:60px;height:42px;font-size:14px}
+  .mainbtn{height:58px;font-size:16px}
+  .pitem b{font-size:14.5px}
+  .pitem{padding:10px 13px}
+  .emblem{width:60px;height:60px;border-radius:18px}
+  .emblem svg{width:30px;height:30px}
+  .rescard,.tipcard{max-width:420px}
+}
+@media (min-width:1200px){
+  .prism{width:min(44vw,640px);height:clamp(440px, calc(100vh - 200px), 680px)}
+}
+@media (min-width:1600px){
+  .prism{width:min(40vw,700px);height:clamp(460px, calc(100vh - 190px), 720px)}
+}
+/* 桌面：各模块的关键器件放大，别在宽屏里缩成一小坨 */
+@media (min-width:900px){
+  .plist{justify-content:center}
+  .lines{width:220px;gap:9px}
+  .line{height:13px}
+  .coin{width:64px;height:64px}
+  .coins{height:78px;gap:22px}
+  .blocks{height:176px;gap:34px}
+  .block{width:64px;height:128px}
+  .tube-body{width:150px;height:220px}
+  .stick{width:10px}
+  .wheel{width:min(52vw,330px)}
+  .tcard{width:96px;height:158px}
+  .book{width:min(34vw,320px)}
+  .slip,.ticket,.rescard,.tread{max-width:420px}
+  .mainbtn{max-width:420px;height:56px}
+  .act{max-width:560px}
+  .gua-name b{font-size:19px}
+  .gua-name p{font-size:13px}
+}
 @media (max-height:700px){
   .prism{height:min(70vh,440px)} .book{width:min(48vw,220px)} .blocks{height:112px} .block{width:46px;height:92px}
   .tube-body{height:136px;width:100px} .tcard{width:62px;height:102px} .wheel{width:min(52vw,190px)}
@@ -603,7 +645,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 <div class="bar" id="bar">
   <button class="back" id="back">←</button>
   <span class="brand">玄学阁</span>
-  <span class="ver" id="ver">v1.29</span>
+  <span class="ver" id="ver">v1.30</span>
   <button class="finalbtn" id="finalBtn"><span>万 法 归 宗</span></button>
   <span class="sp"></span>
   <span class="dot d1" data-theme="dark"></span>
@@ -635,7 +677,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
     </label>
     <p class="sp-hint" id="spHint">勾选后轻点入阁 · 声音随之而起</p>
     <div class="sp-trigram">☰ ☱ ☲ ☳ ☴ ☵ ☶ ☷</div>
-    <div class="sp-ver">v1.29 · 玄学阁</div>
+    <div class="sp-ver">v1.30 · 玄学阁</div>
   </div>
 </div>
 
@@ -661,7 +703,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 <script>
 /* ================= 基础 ================= */
 const $ = s => document.querySelector(s);
-const VERSION = '1.29';
+const VERSION = '1.30';
 const LS = {
   get(k,d){ try{ const v=localStorage.getItem('xg_'+k); return v?JSON.parse(v):d; }catch(e){ return d; } },
   set(k,v){ try{ localStorage.setItem('xg_'+k, JSON.stringify(v)); }catch(e){} }
@@ -1601,7 +1643,9 @@ let rotDeg = 0;                 // 累计角度，可以一直往同一方向转
 
 function buildPrism(){
   const p = $('#prism');
-  const R3 = Math.round((Math.min(window.innerWidth*0.84, 380)) / (2*Math.sqrt(3)));
+  // 半径按棱柱实际宽度算，别写死 380（桌面端棱柱更宽，写死会导致三个面挤在一起）
+  const pw = p.clientWidth || Math.min(window.innerWidth*0.84, 380);
+  const R3 = Math.round(pw / (2*Math.sqrt(3)));
   p.innerHTML = FACES.map((f,i)=>{
     const ang = i*120;
     const fc = f.color || '#c9a86a';
@@ -2142,6 +2186,12 @@ function backToFaces(){
   buildPrism();
 }
 $('#back').onclick = backToFaces;
+
+let rzTimer = null;
+window.addEventListener('resize', ()=>{
+  clearTimeout(rzTimer);
+  rzTimer = setTimeout(()=>{ if(document.querySelector('#prism')) buildPrism(); }, 160);
+});
 
 
 /* ================= 模块：答案之书 ================= */
