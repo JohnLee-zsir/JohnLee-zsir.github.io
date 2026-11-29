@@ -132,8 +132,32 @@ section{padding:76px 0 0}
   letter-spacing:0;color:#fff}
 .chip .ico.au{background:#241043;color:#b892ff}
 .chip .ico.pr{background:#33124f;color:#cba6ff}
-.chip .ico.dv{background:linear-gradient(135deg,#ff6b6b,#ffd166 50%,#06d6a0);color:#131313}
-.chip .ico.wps{background:#c8102e;color:#fff}
+.chip .ico.ps{background:#001e36;color:#31a8ff}
+.chip .ico.lr{background:#00253a;color:#7ec9ff}
+.chip .ico.jy{background:#101820;color:#00d8c8}
+.chip .ico.py{background:#2b2a16;color:#ffd43b}
+.chip .ico.ht{background:#3a1e10;color:#ff9a52}
+.chip .ico.cs{background:#12213a;color:#6fb2ff}
+.chip .ico.xl{background:#0f3a24;color:#5ee08a}
+.chip .ico.pp{background:#3d1a12;color:#ff8a4c}
+.chip .ico.wd{background:#0d2a4d;color:#7cb6ff}
+.chip .ico.gh{background:#15171c;color:#e9e9e9}
+.chip .ico.ds{background:#1b1640;color:#b39cff}
+.chip .ico.ol{background:#1f1f1f;color:#cfcfcf}
+.chip em{font-style:normal;font-size:10.5px;color:var(--dim);letter-spacing:0}
+
+/* 奖项 */
+.awards{display:flex;flex-direction:column}
+.aw-row{display:flex;flex-wrap:wrap;align-items:baseline;padding:11px 0;border-bottom:1px dashed var(--line)}
+.aw-row:last-child{border-bottom:0;padding-bottom:0}
+.aw-row i{font-style:normal;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--dim);
+  width:46px;flex:none}
+.aw-row em{font-style:normal;font-size:12.5px;color:var(--ink2);line-height:1.9}
+.aw-row em+em::before{content:"／";margin:0 8px;color:#d0d1d5}
+
+/* 空作品位 */
+.empty-w{border:1px dashed var(--line);border-radius:var(--r);padding:36px 20px;text-align:center;
+  font-size:12.5px;color:var(--dim);background:#fff}
 .skillgroups{display:flex;flex-direction:column;gap:18px}
 .sg-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;color:var(--dim);margin-bottom:10px}
 
@@ -278,6 +302,28 @@ footer b{color:var(--ink);font-weight:700}
     </div>
   </div>
 
+  <div class="wgroup">
+    <button type="button" class="wg-head" aria-expanded="false" aria-controls="wgroup3">
+      <span class="wg-k">03 / 图像作品</span>
+      <span class="wg-c">0</span>
+      <span class="wg-x">展开</span>
+    </button>
+    <div class="wbody" id="wgroup3">
+      <div class="empty-w">筹备中，这里先空着。</div>
+    </div>
+  </div>
+
+  <div class="wgroup">
+    <button type="button" class="wg-head" aria-expanded="false" aria-controls="wgroup4">
+      <span class="wg-k">04 / 视频作品</span>
+      <span class="wg-c">0</span>
+      <span class="wg-x">展开</span>
+    </button>
+    <div class="wbody" id="wgroup4">
+      <div class="empty-w">筹备中，这里先空着。</div>
+    </div>
+  </div>
+
   </section>
 
 <section id="skills" class="wrap">
@@ -288,26 +334,48 @@ footer b{color:var(--ink);font-weight:700}
   </div>
   <div class="skillgroups">
     <div class="sg">
-      <div class="sg-k">音频制作</div>
+      <div class="sg-k">证书</div>
       <div class="chips">
         <span class="chip k">普通话二级甲等</span>
-        <span class="chip">配音</span><span class="chip">录音</span><span class="chip">导演</span>
-        <span class="chip">声音设计</span><span class="chip">音频剪辑</span>
+        <span class="chip k">大学英语四级 · CET-4</span>
       </div>
     </div>
+
+    <div class="sg">
+      <div class="sg-k">奖项</div>
+      <div class="awards">
+        <div class="aw-row"><i>2026</i><em>国际大学生配音大赛 · 二等奖</em><em>国家安全观宣讲（昆明片区）· 优秀奖</em><em>三下乡 · 优秀团队、优秀组织奖</em></div>
+        <div class="aw-row"><i>2025</i><em>国际大学生配音大赛 · 一等奖</em><em>合唱比赛 · 团长 · 一等奖</em><em>三下乡 · 优秀团队、优秀组织奖</em></div>
+        <div class="aw-row"><i>2024</i><em>青年榜样影响力 · 二等奖</em><em>云岭杯经典诵读 · 三等奖</em><em>有声之夜百校联赛 · 队长 · 优秀院校演播团队</em></div>
+        <div class="aw-row"><i>2023</i><em>青年榜样影响力选拔 · 三等奖</em><em>青年大学习 · 先进个人</em><em>军事技能训练 · 优秀学员</em></div>
+      </div>
+    </div>
+
+    <div class="sg">
+      <div class="sg-k">全媒体</div>
+      <div class="chips">
+        <span class="chip">拍摄</span><span class="chip">剪辑</span><span class="chip">配音</span><span class="chip">录音</span>
+        <span class="chip">文案</span><span class="chip">策划</span><span class="chip">导演</span><span class="chip">设计</span>
+      </div>
+    </div>
+
     <div class="sg">
       <div class="sg-k">软件工具</div>
       <div class="chips">
-        <span class="chip"><i class="ico au">Au</i>AU</span><span class="chip"><i class="ico pr">Pr</i>PR</span><span class="chip"><i class="ico dv">DR</i>DaVinci</span>
-        <span class="chip"><i class="ico wps">W</i>WPS</span>
-      </div>
-    </div>
-    <div class="sg">
-      <div class="sg-k">开发 & AI</div>
-      <div class="chips">
-        <span class="chip k">CET-4</span>
-        <span class="chip">前端 · 单文件网页</span><span class="chip">交互与动效</span>
-        <span class="chip">DSH</span><span class="chip">Ollama 本地模型</span>
+        <span class="chip"><i class="ico pr">Pr</i>PR<em>视频</em></span>
+        <span class="chip"><i class="ico au">Au</i>AU<em>音频</em></span>
+        <span class="chip"><i class="ico ps">Ps</i>PS<em>图像</em></span>
+        <span class="chip"><i class="ico lr">Lr</i>LR<em>图像调色</em></span>
+        <span class="chip"><i class="ico jy">剪</i>剪映<em>视频</em></span>
+        <span class="chip"><i class="ico py">Py</i>Python<em>编程</em></span>
+        <span class="chip"><i class="ico ht">&lt;/&gt;</i>HTML<em>网页</em></span>
+        <span class="chip"><i class="ico cs">{}</i>CSS<em>网页美化</em></span>
+        <span class="chip"><i class="ico xl">X</i>Excel<em>表格</em></span>
+        <span class="chip"><i class="ico pp">P</i>PPT<em>演示</em></span>
+        <span class="chip"><i class="ico wd">W</i>Word<em>文档</em></span>
+        <span class="chip"><i class="ico gh">GH</i>GitHub<em>开源</em></span>
+        <span class="chip"><i class="ico ds">DS</i>DSH<em>Agent</em></span>
+        <span class="chip"><i class="ico ol">O</i>Ollama<em>本地部署</em></span>
       </div>
     </div>
   </div>
