@@ -511,6 +511,12 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 .settings-page .s-consent{max-height:none;font-size:11.5px;line-height:1.95;color:var(--dim);margin-top:4px}
 .settings-page .s-consent b{color:var(--s-goldl)}
 .settings-page .s-consent h4{font-size:12px;color:var(--s-gold);margin:10px 0 4px;letter-spacing:1px}
+.settings-page .s-home{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 16px;border-radius:14px;border:1px solid var(--s-line2);background:rgba(255,255,255,.03);
+  text-decoration:none;color:var(--ink);transition:.2s}
+.settings-page .s-home:hover{border-color:var(--s-gold);background:rgba(201,168,106,.08)}
+.settings-page .s-home b{font-size:13px;font-weight:600;letter-spacing:1px;color:var(--s-goldl)}
+.settings-page .s-home span{font-family:ui-monospace,monospace;font-size:10px;color:var(--s-dim)}
 .settings-page .s-main{width:100%;padding:13px;border-radius:999px;border:0;cursor:pointer;
   background:linear-gradient(180deg,var(--s-goldl),var(--s-gold) 55%,var(--s-goldd));color:#2b2100;
   font-size:14px;font-weight:800;letter-spacing:3px;font-family:inherit;
@@ -847,7 +853,7 @@ tarot:{t:'塔罗',what:'三张牌：过去、现在、未来。',
 zodiac:{t:'星盘',what:'太阳、月亮、水星、金星。不上不下四颗，都跟地点无关。',
   how:['填生日和出生时间（存过一次就自动带）','点「排我的盘」'],
   read:'太阳是底色，月亮是私下的你，水星是说话，金星是喜欢人。',
-  limit:'太阳月亮低精度（误差约1°），水星金星用轨道近似。上升要出生地，老娘不糊弄，去掉了。'},
+  limit:'太阳月亮低精度（误差约1°），水星金星用轨道近似。上升要出生地，做不准就不做，去掉了。'},
 numer:{t:'生命灵数',what:'生日数字相加，得一个一位数。',
   how:['填生日','点「算一算」'],
   read:'1-9 各是一种底色，11 和 22 是特殊数。',limit:'只算灵数，不算姓名数。'},
@@ -2066,7 +2072,7 @@ function renderFinal(){
   if(!d.hasBirth){
     no.innerHTML = `<div class="fnotice">
       <div><b>少了生日，这四样算不了</b>
-        <p>星盘、生肖、称骨、生命灵数都要出生日期；星盘和称骨还要时辰。老娘不替你编，宁可不算。</p></div>
+        <p>星盘、生肖、称骨、生命灵数都要出生日期；星盘和称骨还要时辰。不替你编，宁可不算。</p></div>
       <button id="goBirth">去 填 生 日</button>
     </div>`;
     $('#goBirth').onclick = ()=> go('profile');
@@ -2884,6 +2890,12 @@ function renderSettings(){
       </div>
     </div>
 
+    <div class="s-sec">
+      <a class="s-home" href="https://johnlee-zsir.github.io/" target="_blank" rel="noopener">
+        <b>访问 John Lee 主页</b><span>johnlee-zsir.github.io ↗</span>
+      </a>
+    </div>
+
     <div class="act"><button class="s-main" id="setBack">回 到 三 面 体</button></div>
   </div>`;
 
@@ -3049,7 +3061,7 @@ function renderZodiac(){
       ${rows.map(([n,l])=>`<p style="margin-top:8px"><b>${n}在${signOfLon(l)}</b>　${PLANET_TEXT[key[n]]}<br>
         <span style="opacity:.8">${SIGN_TEXT[signOfLon(l)]}</span></p>`).join('')}
       <p style="opacity:.6;margin-top:10px">太阳、月亮用低精度公式（误差约 1°）；水星、金星用开普勒近似。
-        上升要出生地，老娘不糊弄，去掉了。靠近星座交界时可能有偏差，仅供参考。</p>
+        上升要出生地，做不准就不做，去掉了。靠近星座交界时可能有偏差，仅供参考。</p>
     </div>`;
     sfx('ok'); pushRec('zodiac','星盘', `太阳${signOfLon(sun)} 月亮${signOfLon(moon)}`);
   };

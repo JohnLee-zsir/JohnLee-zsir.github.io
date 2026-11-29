@@ -183,6 +183,11 @@ button:focus:not(:focus-visible){outline:none}
   #view-hub #dailyBox .daily-foot{display:none!important}
 }
 :root{--dim:#b0a17f}
+.home-link{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;
+  padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);
+  color:var(--gold-l);text-decoration:none;font-size:12.5px;font-weight:600;letter-spacing:1px}
+.home-link:hover{border-color:var(--gold);background:rgba(255,255,255,.07)}
+.home-link span{font-family:ui-monospace,monospace;font-size:10px;color:var(--dim);letter-spacing:0;font-weight:400}
 </style>
 </head>
 <body>
@@ -3950,7 +3955,8 @@ function openSettings(){
     '<button class="close ghost" id="newRunBtn">开始新的一局（保留目标与主题）</button>' +
     '<button class="close ghost" id="resetBtn">全部重置（含统计与目标）</button>' +
     '<button class="close" data-close>完成</button>' +
-    '<p style="font-size:10.5px;color:var(--dim);margin-top:14px;text-align:center">约翰李的欢乐屋 · v' + VERSION + ' · 虚拟积分，仅供娱乐</p>');
+    '<p style="font-size:10.5px;color:var(--dim);margin-top:14px;text-align:center">约翰李的欢乐屋 · v' + VERSION + ' · 虚拟积分，仅供娱乐</p>' +
+    '<a class="home-link" href="https://johnlee-zsir.github.io/" target="_blank" rel="noopener">访问 John Lee 主页<span>johnlee-zsir.github.io ↗</span></a>');
 
   bindVolume();
   bindTracks();

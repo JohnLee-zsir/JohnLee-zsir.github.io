@@ -115,6 +115,11 @@
   .plist b{color:#ffb9b9;font-weight:600}
   .volRow{display:flex;align-items:center;gap:14px;margin-top:26px;font-size:12px;letter-spacing:2px;opacity:.85}
   .volRow input{width:230px;accent-color:#ff3b3b;pointer-events:auto}
+  .setHome{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 4px;
+    padding:13px 16px;border-radius:12px;border:1px solid rgba(255,90,90,.26);background:rgba(255,70,70,.06);
+    color:#ffb3b3;text-decoration:none;font-size:12.5px;letter-spacing:.08em;pointer-events:auto}
+  .setHome:hover{border-color:rgba(255,90,90,.6);background:rgba(255,70,70,.12)}
+  .setHome i{font-style:normal;font-family:ui-monospace,monospace;font-size:10px;color:rgba(255,220,220,.45);letter-spacing:0}
 </style>
 </head>
 <body>
@@ -769,6 +774,7 @@ function showPause(){
       画面中的血腥、暴力表现仅为美术风格，与任何现实事件无关。
       游戏数据仅保存在本机浏览器，不收集、不上传任何个人信息。
       若第三方认为内容涉及侵权，请联系作者删除。</p>
+    <a class="setHome" href="https://johnlee-zsir.github.io/" target="_blank" rel="noopener">访问 John Lee 主页<i>johnlee-zsir.github.io ↗</i></a>
     <p class="cfoot">© 2026 John Lee · 保留所有权利</p>`;
   overlay.classList.remove('hidden');
   const slider = document.getElementById('volSlider');
